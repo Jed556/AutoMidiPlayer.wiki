@@ -1,5 +1,5 @@
 <details open="open">
-	<summary align="center"><h2>[[Home]]</h2></summary>
+	<summary><h2>[[Home]]</h2></summary>
 
 - [[What is Auto MIDI Player?|Home#what]]
 - [[Project History|Home#history]]
@@ -10,14 +10,14 @@
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[Disclaimer|Disclaimer]]</h2></summary>
+	<summary><h2>[[Disclaimer|Disclaimer]]</h2></summary>
 
 - [[Can this get me banned?|Disclaimer#ban]]
 
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[Getting Started|Getting-Started]]</h2></summary>
+	<summary><h2>[[Getting Started|Getting-Started]]</h2></summary>
 
 - [[Download|Getting-Started#download]]
 - [[Build from source|Getting-Started#build]]
@@ -27,7 +27,7 @@
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[How To Use|How-to-Use]]</h2></summary>
+	<summary><h2>[[How To Use|How-to-Use]]</h2></summary>
 
 - [[Basics|How-to-Use#basics]]
 - [[Add songs|How-to-Use#add]]
@@ -104,7 +104,7 @@
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[How it Works|How-it-Works]]</h2></summary>
+	<summary><h2>[[How it Works|How-it-Works]]</h2></summary>
 
 - [[Playback Pipeline|How-it-Works#pipeline]]
 
@@ -134,9 +134,9 @@
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[Support]]</h2></summary>
+	<summary><h2>[[Support]]</h2></summary>
 </details>
 
 <details open="open">
-	<summary align="center"><h2>[[FAQ General|FAQ-General]]</h2></summary>
+	<summary><h2>[[FAQ General|FAQ-General]]</h2></summary>
 </details>
