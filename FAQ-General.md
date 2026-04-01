@@ -1,6 +1,6 @@
 ## Where does this project come from?
 
-Auto MIDI Player began as a fork of GenshinLyreMidiPlayer and evolved into a standalone multi-game, full-featured project. See [[Project History|#history]] for more details.
+Auto MIDI Player began as a fork of GenshinLyreMidiPlayer and evolved into a standalone multi-game, full-featured project. See [[Project History|Home#history]] for more details.
 
 ## Cool name? Where did it come from?
 
