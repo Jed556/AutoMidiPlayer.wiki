@@ -1,10 +1,10 @@
-# Disclaimer
-
 This tool uses automated inputs and may be considered a third-party tool by some games.
 
 Use at your own risk. I'm not responsible for any account restrictions, bans, or other consequences that may result from using this application.
 
 This project is not affiliated with or endorsed by any game developers.
+
+<a name='ban'/>
 
 ## Can this get me banned?
 

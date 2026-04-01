@@ -1,4 +1,4 @@
-﻿# Supported Games, Instruments, and Keyboard Layouts
+﻿### Supported Games, Instruments, and Keyboard Layouts
 
 *This table is generated from the current instrument and layout definitions in the source code.*
 <table>

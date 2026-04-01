@@ -1,4 +1,6 @@
-# How to Use
+<a name='basics'/>
+
+# Basics
 
 <a name='add'/>
 
@@ -27,35 +29,49 @@ Already added a song? Check out the song list.
 
 To get the best sound, you might need to adjust some settings based on your MIDI file and instrument.
 
+<a name='tuning-transpose'/>
+
 ### Transposition
 Transpose to match instrument range.
 
 > No Preview yet
 
+<a name='tuning-key-offsets'/>
+
 ### Key Offsets
-Adjust the song’s key or pitch. **Default Key Offset** sets the base key for playback (essentially the song’s original MIDI or Listen Mode key), while **Key Offset** is a temporary tweak you can quickly change from the [Control Panel](#controls). A more detailed explanation in [[How it Works|How-it-Works]].
+Adjust the song’s key or pitch. **Default Key Offset** sets the base key for playback (essentially the song’s original MIDI or Listen Mode key), while **Key Offset** is a temporary tweak you can quickly change from the [Control Panel](#controls). A more detailed explanation in [[How it Works|How-it-Works#key-offset-vs]].
 
 > No Preview yet
+
+<a name='tuning-bpm'/>
 
 ### BPM Adjustments
 Set custom BPM where needed for stable timing.
 
 > No Preview yet
 
+<a name='tuning-speed'/>
+
 ### Speed Multiplier
 Adjust the overall speed of the playback.
 
 > No Preview yet
+
+<a name='tuning-merge'/>
 
 ### Merge Notes
 Combine notes that are close together for cleaner playback.
 
 > No Preview yet
 
+<a name='tuning-hold'/>
+
 ### Hold Notes
 Hold keyboard keys matching how notes are held.
 
 > No Preview yet
+
+<a name='tuning-reset'/>
 
 ### Reset to Defaults
 Quickly revert all settings to their original state.
@@ -65,6 +81,8 @@ Quickly revert all settings to their original state.
 You can set defaults for songs in the settings.
 
 The **Default Key Offset** setting defaults is determined by `Settings > Auto Detect Default Key`, see this in [Settings view](#settings-auto-detect-default-key).
+
+<a name='tuning-tips'/>
 
 ### Tips for Tuning
 
@@ -134,9 +152,11 @@ Here's some bonus accessibility buttons for you:
 
 > No Preview yet
 
-<a name='getting-ready'/>
+<a name='play'/>
 
-## Getting Ready to Play
+# Getting Ready to Play
+
+<a name='play-game'/>
 
 ### Selecting Game
 
@@ -144,15 +164,23 @@ Pick your target game at the bottom left. Running games show as "Running" and ar
 
 > No Preview yet
 
+<a name='play-instrument'/>
+
 ### Selecting Instrument
 
 Instruments are grouped by game, make sure to select your target game first so instruments are displayed for that game, then choose the instrument you want to play.
 
 > No Preview yet
 
+<a name='play-keyboard-layout'/>
+
 ### Keyboard Layout
 
 Choose the keyboard layout you use in-game. This ensures the MIDI notes are mapped to the correct keyboard keys for accurate playback. Each instrument has a collection of supported keyboard layouts, so some layouts may not be available for certain instruments.
+
+> No Preview yet
+
+<a name='play-listening'/>
 
 ### Listening
 
@@ -162,6 +190,10 @@ Listen Mode plays the MIDI file through your computer’s speakers without sendi
 
 Sometimes I would like to hear the sound of all MIDI notes so I added the toggle to play unplayable notes when transposition is set to ignore, you can turn this off if you want to only hear the playable notes.
 
+> No Preview yet
+
+<a name='play-notes'/>
+
 ### Notes
 
 The Notes section exposes the same per-song note settings you’ll find in the Song List view’s edit dialog, but with the advantage of adjusting them quickly while previewing or even during playback to get the best sound.
@@ -170,11 +202,17 @@ Don't forget the tips on using these settings in the [Tuning section](#tuning).
 
 > No Preview yet
 
+<a name='play-schedule'/>
+
 ### Schedule a Playback
 
 Optionally, set a specific start/stop time for your song.
 
-### MIDI Input
+> No Preview yet
+
+<a name='play-midi-input'/>
+
+### MIDI Device Input
 
 If you have a physical MIDI keyboard or controller, you can use it to trigger key presses in the game. This is great for live performances or testing specific parts of a song.
 
@@ -183,38 +221,50 @@ If you have a physical MIDI keyboard or controller, you can use it to trigger ke
 
 > No Preview yet
 
+<a name='play-play'/>
+
 ### Let's Play!
 
 You already know how the control panel works, turn off Listen Mode and hit that Play button!
 
 What? you already forgot? No worries, here's a link to the [Control Panel](#controls) section.
 
-## Settings
+<a name='settings'/>
+
+# Settings
 
 Here, you can configure global settings that affect how the app behaves during playback and in general.
 
-### Player
+<a name= 'settings-player'/>
+
+## Player
 
 These are advanced playback options applied globally.
 
-#### Auto Enable Listen Mode
+<a name='settings-auto-listen'/>
+
+### Auto Enable Listen Mode
 
 You can toggle **Auto Enable Listen Mode** to automatically preview songs when a game isn't running. Great for quick previews, saving you those precious clicks.
 
 <a name='settings-auto-detect-default-key'/>
 
-#### Auto Detect Default Key
+### Auto Detect Default Key
 You can also toggle **Auto Detect Default Key** to automatically set the best default key offset for newly added songs. This helps improve how out-of-range notes are remapped, especially for instruments with limited range.
 
 > [!NOTE]
 > You can override this by editing a song's default key offset in the queue or song list views.
 > Resetting a song will set its default key offset back to 0 if this setting is disabled.
 
-#### Keypress Method
+<a name='settings-keypress-method'/>
+
+### Keypress Method
 
 Choose between different APIs for sending keypresses to the game. The default method **Direct Input** is designed to work well with most games, but you can experiment with other methods if you encounter issues.
 
-#### Key-up
+<a name='settings-keyup'/>
+
+### Key-up Events
 
 By default, the app sends key-up events to simulate key presses. You can disable this if you want to hold keys down, but keep in mind that this may cause issues with some games or instruments that expect key releases.
 
@@ -223,13 +273,15 @@ You can also set a custom key hold duration to specify how long keys should be h
 > [!IMPORTANT]
 > If `Hold Notes` is enabled for a song, this setting is ignored and actual MIDI note durations are used.
 
-### Song Defaults
+## Song Defaults
 
 Set default settings applied to new songs. This is useful for maintaining consistent playback behavior across your song library without having to adjust settings for each song upon adding it.
 
 > Not yet implemented, but coming soon!
 
-### Hotkeys
+<a name='settings-hotkeys'/>
+
+## Hotkeys
 
 Of course, you can customize hotkeys to your liking. This includes playback controls like Play/Pause, Next/Previous Song, Speed Up/Down, and a Panic Hotkey (You don't want to get caught by your friend when you're pretending to play a song right? 🫣).
 
@@ -239,15 +291,19 @@ You can also assign a mouse button to instantly stop playback in case of misclic
 
 <a name='settings-locations'/>
 
-### Locations
+## Locations
 
-#### Game Executables
+<a name='settings-locations-game'/>
+
+### Game Executables
 
 Set the target game executable for playback. This is optional since the app can detect running processes automatically, but useful if you have multiple versions of the same game.
 
 > No Preview yet
 
-#### MIDI Folder
+<a name='settings-locations-midi'/>
+
+### MIDI Folder
 
 Set a default folder for syncing MIDI files.
 
@@ -256,13 +312,17 @@ Set a default folder for syncing MIDI files.
 
 > No Preview yet
 
-#### App Data Folder
+<a name='settings-folder-data'/>
+
+### App Data Folder
 
 Your saved songs, settings, and logs are stored in the App Data folder. You can open this folder directly from the app to back up your data or troubleshoot issues by sharing logs when reporting bugs.
 
 > No Preview yet
 
-### Updating
+<a name='settings-updates'/>
+
+## Updating
 
 In the **Version** section, you can:
 * Check your current version
@@ -270,10 +330,11 @@ In the **Version** section, you can:
 * Enable automatic update checks
 * Opt into beta versions (early features, but possibly less stable)
 
-
 > No Preview yet
 
-### Customization
+<a name='settings-customization'/>
+
+## Customization
 
 In the **Style** section, you can customize the app's appearance and behavior to your liking. You can choose between:
 * Light and Dark Modes

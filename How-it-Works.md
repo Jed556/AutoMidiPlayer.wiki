@@ -1,5 +1,3 @@
-# How it Works
-
 ## Contents
 1. <a href="#pipeline">Playback Pipeline</a>
 1. <a href="#key-offset">Key Offset Flow</a>
@@ -11,7 +9,7 @@
 
 <a name='pipeline'/>
 
-## Playback Pipeline
+# Playback Pipeline
 
 At a high level:
 
@@ -36,6 +34,10 @@ private int ApplyNoteSettings(string instrumentId, int noteId)
 
 <a name='key-offset'/>
 
+# Key Offsets
+
+<a name='key-offset-flow'/>
+
 ## Key Offset Flow
 
 When a MIDI note comes in, the player first applies the **effective key offset**.
@@ -52,7 +54,7 @@ public static int GetEffectiveKeyOffset(int keyOffset, int? defaultKeyOffset)
 
 After that, the app tries to map the final note to a real key for the selected game + instrument.
 
-<a name='default-vs-key'/>
+<a name='key-offset-vs'/>
 
 ## Default Key Offset vs Key Offset
 
@@ -125,12 +127,16 @@ Why this matters: `DefaultKey` becomes the song's center, and `KeyOffset` stays 
 
 <a name='transpose'/>
 
-## Transpose Flow (Ignore / Up / Down / Smart)
+# Transposition (Ignore / Up / Down / Smart)
 
-### Ignore
+<a name='transpose-ignore'/>
+
+## Ignore
 No transposition is applied. Out-of-range handling depends on playback settings.
 
-### Up / Down
+<a name='transpose-up-down'/>
+
+## Up / Down
 If a note is out of instrument range, it is first octave-folded toward the playable range.
 If it is still not a playable note, it moves semitone-by-semitone in the selected direction until it matches.
 
@@ -154,7 +160,9 @@ while (true)
 }
 ```
 
-### Smart
+<a name='transpose-smart'/>
+
+## Smart
 Smart mode tries to keep the musical feel better by choosing a note that is both playable and musically close.
 
 Yes, Smart mode internally evaluates multiple scale modes:
@@ -244,7 +252,7 @@ This helps avoid flattening dense passages into the very top or bottom playable 
 
 <a name='keypress-backends'/>
 
-## Keypress Backends (Windows APIs / Libraries)
+# Keypress Backends (Windows APIs / Libraries)
 
 The app supports three keypress backends from Settings:
 
@@ -264,7 +272,7 @@ Practical note:
 
 <a name='safety'/>
 
-## Playback Safety and Focus
+# Playback Safety and Focus
 
 Playback behavior is designed to avoid uncontrolled input:
 

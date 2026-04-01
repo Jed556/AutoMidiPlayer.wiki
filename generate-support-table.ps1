@@ -148,7 +148,7 @@ $sorted = $rows | Sort-Object @{Expression = { if ($gameOrder.ContainsKey($_.Gam
 $profileMergedGames = @('Heartopia', 'Sky')
 
 $lines = @()
-$lines += '# Supported Games, Instruments, and Keyboard Layouts'
+$lines += '### Supported Games, Instruments, and Keyboard Layouts'
 $lines += ''
 $lines += '*This table is generated from the current instrument and layout definitions in the source code.*'
 $lines += '<table>'

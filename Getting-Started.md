@@ -1,8 +1,6 @@
-# Getting Started
-
 Well, technically, you *could* manually press the keys in-game, but that’s tricky. Let’s get you set up!
 
-<a name='binary'/>
+<a name='download'/>
 
 ## Get the App
 
@@ -19,6 +17,8 @@ For advanced users, the package ending with `_net_install.zip` can be used if .N
 <a name='build'/>
 
 ## Build From Source
+
+<a name='requirements'/>
 
 ### Requirements
 * [Git](https://git-scm.com) for cloning the project
@@ -48,6 +48,64 @@ cd AutoMidiPlayer
 
 dotnet publish
 ```
+
+<a name='addding'/>
+
+## Add Notes/Keyboard Mappings
+The process for adding or adjusting notes and keyboard mappings has a few discrete steps. Below is a friendly checklist along with example snippets to help you get started.
+
+1. **Create or select a game folder**
+   - Go to `AutoMidiPlayer.WPF/Core/Games/` and either open the existing game directory or create a new one with the game's name.
+
+2. **Prepare layout & instruments subfolders**
+   - In the game folder make sure you have two items:
+     * `KeyboardLayout.cs` – holds any custom key‑assignment maps.
+     * `Instruments` directory – contains one `.cs` file for each instrument.
+   - Look at `Heartopia/` or `Genshin/` for real examples; the structure is identical.
+
+3. **Add or edit instrument config files**
+   - Inside `Instruments`, you can copy and paste an existing config (e.g. `Piano.cs`) and then adjust fields such as `game`, `name`, and the `notes` list.
+   - Specify additional `keyboardLayouts` if the instrument uses a different mapping.
+
+   ```csharp
+   public static readonly InstrumentConfig MyNewInstrument = new(
+       game: "MyGame",
+       name: "Special Harp",
+       notes: [ 60, 62, 64, 65, 67 ], // C4,D4,E4,F4,G4
+       keyboardLayouts: [ MyGameLayouts.QWERTY ]
+   );
+   ```
+
+4. **Create a keyboard layout (if necessary)**
+   - Edit `KeyboardLayout.cs` and add a `KeyboardLayoutConfig` with the characters that correspond to each note.
+
+   ```csharp
+   internal static readonly KeyboardLayoutConfig QWERTY = new(
+       name: "QWERTY",
+       keys: ['q','w','e','r','t','y','u']
+   );
+   ```
+
+5. **Register the game in `GameRegistry.cs`**
+   - Add a new `GameDefinition` entry to the `AllGames` list so the app knows about your game.  For example:
+
+   ```csharp
+   new GameDefinition(
+       id: "MyGame",
+       displayName: "My Game Title",
+       instrumentGameName: "MyGame",
+       imageResourcePath: "pack://application:,,,/Resources/MyGame.png",
+       processNames: ["MyGameExe"],
+       defaultExeName: "MyGame.exe",
+       defaultSearchPaths: [
+           @"C:\Program Files\MyGame\MyGame.exe",
+       ],
+       getLocation: () => Settings.MyGameLocation,
+       setLocation: v => Settings.Modify(s => s.MyGameLocation = v),
+       getIsActive: () => Settings.ActiveMyGame,
+       setIsActive: v => Settings.Modify(s => s.ActiveMyGame = v)
+   ),
+   ```
 
 <a name='first-song'/>
 

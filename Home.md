@@ -80,12 +80,14 @@ Auto MIDI Player works by:
 * Scheduling note playback and sending keyboard input events to the target game window.
 * Stopping or adapting playback when context changes.
 
-If you want a deeper breakdown of how everything works under the hood, check out [[How it Works|How-it-Works]].
+If you want a deeper breakdown of how everything works under the hood, check out **[[How it Works|How-it-Works]]**.
 
 Alright, enough talk, let’s get you playing a song.  
-Head over to [[Getting Started|Getting-Started]].
+Head over to **[[Getting Started|Getting-Started]]**.
 
 Already have the app?  
-Skip ahead to [[How To Use|How-To-Use]] for a full guide on playing songs.
+Skip ahead to **[[How To Use|How-To-Use]]** for a full guide on playing songs.
+
+And yeah—make sure to read the **[[Disclaimer|Disclaimer]]** before using the app 👀
 
 [GenshinLyreMidiPlayer]: https://github.com/sabihoshi/GenshinLyreMidiPlayer
