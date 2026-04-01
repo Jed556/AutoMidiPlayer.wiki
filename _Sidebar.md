@@ -1,5 +1,5 @@
 <details open="open">
-	<summary><h2>[[Home]]</h2></summary>
+    <summary><h2>[[Home]]</h2></summary>
 
 - [[What is Auto MIDI Player?|Home#what]]
 - [[Project History|Home#history]]
@@ -10,14 +10,14 @@
 </details>
 
 <details open="open">
-	<summary><h2>[[Disclaimer|Disclaimer]]</h2></summary>
+    <summary><h2>[[Disclaimer|Disclaimer]]</h2></summary>
 
 - [[Can this get me banned?|Disclaimer#ban]]
 
 </details>
 
 <details open="open">
-	<summary><h2>[[Getting Started|Getting-Started]]</h2></summary>
+    <summary><h2>[[Getting Started|Getting-Started]]</h2></summary>
 
 - [[Download|Getting-Started#download]]
 - [[Build from source|Getting-Started#build]]
@@ -27,14 +27,16 @@
 </details>
 
 <details open="open">
-	<summary><h2>[[How To Use|How-to-Use]]</h2></summary>
+    <summary><h2>[[How To Use|How-to-Use]]</h2></summary>
 
-- [[Basics|How-to-Use#basics]]
-- [[Add songs|How-to-Use#add]]
-- [[Song List & Edit|How-to-Use#song-list]]
+<b>[[Basics|How-to-Use#basics]]</b>
+
+<b>[[Add songs|How-to-Use#add]]</b>
+
+<b>[[Song List & Edit|How-to-Use#song-list]]</b>
 
 <details>
-	<summary><strong>Tuning</strong></summary>
+    <summary><b>Tuning</b></summary>
 
 - [[Tuning|How-to-Use#tuning]]
 - [[Transpose|How-to-Use#tuning-transpose]]
@@ -48,13 +50,16 @@
 
 </details>
 
-- [[Managing Tracks|How-to-Use#tracks]]
-- [[Listen Mode|How-to-Use#listen]]
-- [[The Queue|How-to-Use#queue]]
-- [[Control Panel|How-to-Use#controls]]
+<b>[[Managing Tracks|How-to-Use#tracks]]</b>
+
+<b>[[Listen Mode|How-to-Use#listen]]</b>
+
+<b>[[The Queue|How-to-Use#queue]]</b>
+
+<b>[[Control Panel|How-to-Use#controls]]</b>
 
 <details>
-	<summary><strong>Playing a Song</strong></summary>
+    <summary><b>Playing a Song</b></summary>
 
 - [[Playing a Song|How-to-Use#play]]
 - [[Selecting Game|How-to-Use#play-game]]
@@ -69,47 +74,47 @@
 </details>
 
 <details>
-	<summary><strong>Settings</strong></summary>
+    <summary><b>Settings</b></summary>
 
 - [[Settings|How-to-Use#settings]]
 
-<details>
-	<summary><strong>Player</strong></summary>
+    <details>
+        <summary><b>Player</b></summary>
 
-- [[Player|How-to-Use#settings-player]]
-- [[Auto Listen Mode|How-to-Use#settings-auto-listen]]
-- [[Auto Detect Default Key|How-to-Use#settings-auto-detect-default-key]]
-- [[Keypress Method|How-to-Use#settings-keypress-method]]
-- [[Key-up Events|How-to-Use#settings-keyup]]
+    - [[Player|How-to-Use#settings-player]]
+    - [[Auto Listen Mode|How-to-Use#settings-auto-listen]]
+    - [[Auto Detect Default Key|How-to-Use#settings-auto-detect-default-key]]
+    - [[Keypress Method|How-to-Use#settings-keypress-method]]
+    - [[Key-up Events|How-to-Use#settings-keyup]]
 
-</details>
+    </details>
 
-- [[Hotkeys|How-to-Use#settings-hotkeys]]
+    - [[Hotkeys|How-to-Use#settings-hotkeys]]
 
-<details>
-	<summary><strong>Locations</strong></summary>
+    <details>
+        <summary><b>Locations</b></summary>
 
-- [[Locations|How-to-Use#settings-locations]]
-- [[Game Executables|How-to-Use#settings-locations-game]]
-- [[MIDI Folder|How-to-Use#settings-locations-midi]]
-- [[App Data Folder|How-to-Use#settings-folder-data]]
+    - [[Locations|How-to-Use#settings-locations]]
+    - [[Game Executables|How-to-Use#settings-locations-game]]
+    - [[MIDI Folder|How-to-Use#settings-locations-midi]]
+    - [[App Data Folder|How-to-Use#settings-folder-data]]
 
-</details>
+    </details>
 
-- [[Updates|How-to-Use#settings-updates]]
-- [[Customization|How-to-Use#settings-customization]]
+    - [[Updates|How-to-Use#settings-updates]]
+    - [[Customization|How-to-Use#settings-customization]]
 
-</details>
+    </details>
 
 </details>
 
 <details open="open">
-	<summary><h2>[[How it Works|How-it-Works]]</h2></summary>
+    <summary><h2>[[How it Works|How-it-Works]]</h2></summary>
 
 - [[Playback Pipeline|How-it-Works#pipeline]]
 
 <details>
-	<summary><strong>Key Offset</strong></summary>
+    <summary><b>Key Offset</b></summary>
 
 - [[Key Offset|How-it-Works#key-offset]]
 - [[Key Offset Flow|How-it-Works#key-offset-flow]]
@@ -119,7 +124,7 @@
 </details>
 
 <details>
-	<summary><strong>Transposition</strong></summary>
+    <summary><b>Transposition</b></summary>
 
 - [[Transposition|How-it-Works#transpose]]
 - [[Transpose Ignore|How-it-Works#transpose-ignore]]
@@ -128,15 +133,20 @@
 
 </details>
 
-- [[Keypress Backends|How-it-Works#keypress-backends]]
-- [[Playback Safety and Focus|How-it-Works#safety]]
+<b>[[Keypress Backends|How-it-Works#keypress-backends]]</b>
+
+<b>[[Playback Safety and Focus|How-it-Works#safety]]</b>
 
 </details>
 
-<details open="open">
-	<summary><h2>[[Support]]</h2></summary>
-</details>
+<h2>[[Supported Games, Instruments, and Keyboards|Support]]</h2>
 
-<details open="open">
-	<summary><h2>[[FAQ General|FAQ-General]]</h2></summary>
+<details>
+    <summary><h2>[[FAQ General|FAQ-General]]</h2></summary>
+- [[Where does this project come from?|FAQ-General#supported]]
+- [[Cool name? Where did it come from?|FAQ-General#cool-name]]
+- [[Which games/instruments are supported?|FAQ-General#supported]]
+- [[Can this get me banned?|FAQ-General#ban-risk]]
+- [[What kinds of MIDI files work best?|FAQ-General#midi]]
+- [[Where should I ask for help?|FAQ-General#help]]
 </details>
