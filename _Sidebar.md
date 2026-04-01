@@ -91,6 +91,7 @@
 
     - [[Hotkeys|How-to-Use#settings-hotkeys]]
 
+
     <details>
         <summary><b>Locations</b></summary>
 
@@ -143,10 +144,12 @@
 
 <details>
     <summary><h2>[[FAQ General|FAQ-General]]</h2></summary>
+
 - [[Where does this project come from?|FAQ-General#supported]]
 - [[Cool name? Where did it come from?|FAQ-General#cool-name]]
 - [[Which games/instruments are supported?|FAQ-General#supported]]
 - [[Can this get me banned?|FAQ-General#ban-risk]]
 - [[What kinds of MIDI files work best?|FAQ-General#midi]]
 - [[Where should I ask for help?|FAQ-General#help]]
+
 </details>
