@@ -1,0 +1,275 @@
+# How it Works
+
+## Contents
+1. <a href="#pipeline">Playback Pipeline</a>
+1. <a href="#key-offset">Key Offset Flow</a>
+1. <a href="#default-vs-key">Default Key Offset vs Key Offset</a>
+1. <a href="#auto-key-detection">Auto-key Detection</a>
+1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
+1. <a href="#keypress-backends">Keypress Backends (Windows APIs / Libraries)</a>
+1. <a href="#safety">Playback Safety and Focus</a>
+
+<a name='pipeline'/>
+
+## Playback Pipeline
+
+At a high level:
+
+1. Song is loaded and MIDI tracks are parsed.
+2. Track filters and song settings are applied.
+3. For every note event, key offset and transpose are applied.
+4. Converted note is mapped to a key for the selected instrument/layout.
+5. Playback emits keyboard events at runtime.
+6. UI transport and queue state are updated continuously.
+
+Under the hood, note conversion happens in this order:
+
+```csharp
+private int ApplyNoteSettings(string instrumentId, int noteId)
+{
+    noteId -= SongSettings.GetEffectiveKeyOffset(Queue.OpenedFile?.Song);
+    return Settings.TransposeNotes && SongSettings.Transpose is not null
+        ? KeyboardPlayer.TransposeNote(instrumentId, ref noteId, SongSettings.Transpose.Value.Key)
+        : noteId;
+}
+```
+
+<a name='key-offset'/>
+
+## Key Offset Flow
+
+When a MIDI note comes in, the player first applies the **effective key offset**.
+
+```csharp
+public static int GetEffectiveKeyOffset(int keyOffset, int? defaultKeyOffset)
+{
+    if (defaultKeyOffset is null)
+        return Math.Clamp(keyOffset, MinKeyOffset, MaxKeyOffset);
+
+    return Math.Clamp(defaultKeyOffset.Value + keyOffset, MinKeyOffset, MaxKeyOffset);
+}
+```
+
+After that, the app tries to map the final note to a real key for the selected game + instrument.
+
+<a name='default-vs-key'/>
+
+## Default Key Offset vs Key Offset
+
+This is the most important part to avoid confusion:
+
+1. **Default Key Offset** (`Song.DefaultKey`)
+   This is the detected or assigned song key center (root reference).
+
+2. **Key Offset** (`Song.Key`)
+   This is your per-song adjustment value.
+
+3. **Effective Key Offset**
+   This is what playback actually uses:
+   `Effective = DefaultKey + KeyOffset` (when `DefaultKey` exists).
+
+If `DefaultKey` is `null` (legacy songs), `KeyOffset` behaves as an absolute value.
+
+Example:
+
+* `DefaultKey = +2 (D3)`
+* `KeyOffset = -1`
+* `EffectiveKeyOffset = +1 (C#3)`
+
+For new songs, auto-detect usually sets `DefaultKey`, and `KeyOffset` starts at `0`.
+
+Quick note:
+
+* In normal playback, the app uses `EffectiveKeyOffset`.
+* In listen mode preview, it intentionally applies only the relative `KeyOffset` when `DefaultKey` exists.
+
+<a name='auto-key-detection'/>
+
+## Auto-key Detection
+
+When **Auto Detect Default Key** is enabled, newly added songs can automatically get a detected default key center.
+
+Flow summary:
+
+1. Try MIDI key signature first.
+2. If missing, fall back to pitch-class profile analysis.
+3. Normalize detected tonic around C3-style signed offsets.
+4. Store result in `Song.DefaultKey` and reset `Song.Key` to `0` (relative mode).
+
+Core detection flow:
+
+```csharp
+private static bool TryDetectSongKeyOffset(Melanchall.DryWetMidi.Core.MidiFile midi, out int keyOffset)
+{
+    if (TryDetectFromKeySignature(midi, out keyOffset))
+        return true;
+
+    return TryDetectFromPitchClassProfile(midi, out keyOffset);
+}
+```
+
+Apply to newly loaded songs:
+
+```csharp
+if (!ShouldAutoDetectSongKey(song))
+    return;
+
+if (!TryDetectSongKeyOffset(loadedFile.Midi, out var detectedKey))
+    return;
+
+song.DefaultKey = detectedKey;
+song.Key = 0;
+```
+
+Why this matters: `DefaultKey` becomes the song's center, and `KeyOffset` stays as your relative adjustment on top.
+
+<a name='transpose'/>
+
+## Transpose Flow (Ignore / Up / Down / Smart)
+
+### Ignore
+No transposition is applied. Out-of-range handling depends on playback settings.
+
+### Up / Down
+If a note is out of instrument range, it is first octave-folded toward the playable range.
+If it is still not a playable note, it moves semitone-by-semitone in the selected direction until it matches.
+
+```csharp
+while (true)
+{
+    if (noteSet.Contains(noteId))
+        return noteId;
+
+    if (noteId < minNote)
+        noteId += 12;
+    else if (noteId > maxNote)
+        noteId -= 12;
+    else
+        noteId = direction switch
+        {
+            Transpose.Up => ++noteId,
+            Transpose.Down => --noteId,
+            _ => noteId
+        };
+}
+```
+
+### Smart
+Smart mode tries to keep the musical feel better by choosing a note that is both playable and musically close.
+
+Yes, Smart mode internally evaluates multiple scale modes:
+
+```csharp
+private static readonly int[][] SmartModes =
+[
+    [0, 2, 4, 5, 7, 9, 11], // ionian (major)
+    [0, 2, 3, 5, 7, 9, 10], // dorian
+    [0, 1, 3, 5, 7, 8, 10], // phrygian
+    [0, 2, 4, 6, 7, 9, 11], // lydian
+    [0, 2, 4, 5, 7, 9, 10], // mixolydian
+    [0, 2, 3, 5, 7, 8, 10], // aeolian (minor)
+    [0, 1, 3, 5, 6, 8, 10]  // locrian
+];
+```
+
+> [!IMPORTANT]
+> These are not user-selectable modes in the UI.
+> Smart mode automatically tests tonic + mode combinations and picks the best fit from note context.
+
+Selection step (simplified):
+
+```csharp
+for (var tonic = 0; tonic < 12; tonic++)
+{
+    for (var modeIndex = 0; modeIndex < SmartModes.Length; modeIndex++)
+    {
+        var score = 0.0;
+        foreach (var interval in SmartModes[modeIndex])
+            score += histogram[(tonic + interval) % 12];
+
+        if (score > bestScore)
+        {
+            bestScore = score;
+            bestTonic = tonic;
+            bestMode = modeIndex;
+        }
+    }
+}
+```
+
+High-level flow from `KeyboardPlayer.SmartTransposeNote(...)`:
+
+```csharp
+private static int SmartTransposeNote(IList<int> notes, HashSet<int> noteSet, int originalNote)
+{
+    if (noteSet.Contains(originalNote))
+        return originalNote;
+
+    var targetNote = FoldNoteIntoRangeByOctaves(originalNote, minNote, maxNote);
+
+    var (tonic, modeIndex) = DetectBestScale(notes, targetNote);
+    var scalePitchClasses = BuildScalePitchClassSet(tonic, modeIndex);
+
+    var scaleCandidates = notes.Where(note => scalePitchClasses.Contains(Mod12(note))).ToList();
+    var candidates = scaleCandidates.Count > 0 ? scaleCandidates : notes.ToList();
+
+    var best = candidates[0];
+    var bestScore = double.PositiveInfinity;
+
+    foreach (var candidate in candidates)
+    {
+        var targetDistance = Math.Abs(candidate - targetNote);
+        var octaveDistance = Math.Abs((candidate / 12) - (targetNote / 12));
+        var score = targetDistance + (octaveDistance * 0.15);
+
+        if (score < bestScore)
+        {
+            bestScore = score;
+            best = candidate;
+        }
+    }
+
+    return best;
+}
+```
+
+Why this feels more natural than simple up/down transposition:
+
+1. It first octave-folds extreme notes into the playable range.
+2. It estimates a best-fit scale/mode from current playable notes.
+3. It prefers notes inside that scale before falling back to all notes.
+4. It scores by pitch distance, with a small octave penalty to preserve contour.
+
+This helps avoid flattening dense passages into the very top or bottom playable notes.
+
+<a name='keypress-backends'/>
+
+## Keypress Backends (Windows APIs / Libraries)
+
+The app supports three keypress backends from Settings:
+
+1. **Input Simulator**
+   Uses the `InputSimulator` library for global keyboard injection.
+2. **Direct Input (SendInput)**
+   Uses Win32 `SendInput` API via P/Invoke.
+3. **Window Message (PostMessage)**
+   Sends `WM_KEYDOWN`/`WM_KEYUP` directly to the active game window.
+
+Practical note:
+
+* `Direct Input (SendInput)` is generally the default/recommended mode for games.
+* `Window Message (PostMessage)` is useful for games that block injected global input.
+* `Input Simulator` is the most general desktop-compatible path.
+
+
+<a name='safety'/>
+
+## Playback Safety and Focus
+
+Playback behavior is designed to avoid uncontrolled input:
+
+* Playback is scoped to intended usage context.
+* Switching away from target context can stop playback.
+* Listen mode and testing workflows allow pre-checking songs before use.
+
+See [[How To Use|How-To-Use]] and [[FAQ : General|FAQ-General]] for more guidance.
