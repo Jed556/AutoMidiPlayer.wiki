@@ -5,6 +5,7 @@
 1. <a href="#auto-key-detection">Auto-key Detection</a>
 1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
 1. <a href="#keypress-backends">Keypress Backends (Windows APIs / Libraries)</a>
+1. <a href="#advanced-file-handling">Advanced File Handling Scenarios</a>
 1. <a href="#safety">Playback Safety and Focus</a>
 
 <a name='pipeline'/>
@@ -268,6 +269,51 @@ Practical note:
 * `Direct Input (SendInput)` is generally the default/recommended mode for games.
 * `Window Message (PostMessage)` is useful for games that block injected global input.
 * `Input Simulator` is the most general desktop-compatible path.
+
+<a name='advanced-file-handling'/>
+
+# Advanced File Handling Scenarios
+
+This section documents the current advanced behavior for auto-scan, exclusions, duplicates, missing files, and realtime dialog refresh.
+
+## Scenario Matrix
+
+| Scenario | Trigger / Action | Result |
+|---|---|---|
+| New MIDI added in watched folder | Watcher gets a `Created` event (or user runs a manual scan) | App imports the file if it is not excluded and not already in the library by hash/path. |
+| MIDI deleted from watched folder | Watcher gets a `Deleted` event, then debounced scan runs | Song moves to Missing, is removed from active lists/queue, and duplicate or bad-file entries for that path are removed. |
+| MIDI renamed to non-MIDI extension | Watcher `Renamed` handler checks old and new path, then scans | Works like a delete for the old MIDI path; Missing/error lists are updated. |
+| Non-MIDI renamed to MIDI | Watcher `Renamed` event triggers scan | File becomes a new MIDI import option, if it passes exclusion and duplicate/hash checks. |
+| Configured MIDI folder renamed away (root folder name changed) | Parent-folder watcher sees rename/delete of the watched folder path, then debounced scan runs | Even if the configured path is temporarily missing, app still updates state, so songs from that folder move to Missing and are removed from active lists/queue. |
+| Configured MIDI folder renamed back to original path | Parent-folder watcher sees folder create/rename-back and sets up child watcher again | Auto-scan restores songs from disk (including same-hash Missing restore) with no manual refresh needed. |
+| Folder delete/rename under watched root | Watcher path filter allows directory events even if path no longer exists | Scan marks all songs in that folder subtree as Missing. |
+| Burst of file changes | Many watcher events happen in a short time | Debounce cancels older scans and runs only the newest scan. |
+| Manual song deletion from Song List (file still exists in MIDI folder) | User deletes song from library UI | File path is added to auto-import exclusion list (for files inside configured MIDI folder), song is removed from DB/lists, file stays on disk. |
+| Excluded file appears in "Removed but still in MIDI folder" | File exists on disk and is excluded | Appears in File Issues under "Removed but still in MIDI folder". |
+| Restore excluded file | User clicks Restore in File Issues | Exclusion is removed, file is imported back (if it still exists), and related Missing/duplicate entries are cleaned up. |
+| Delete excluded file from disk | User clicks Delete in File Issues and confirms | File is deleted from disk (if possible), exclusion is removed, and related Missing/duplicate/bad entries are refreshed. |
+| Missing song reappears at new path with same hash | Scan/import finds a hash match in Missing list | App restores the same song record with new path/hash, updates DB row, and removes it from Missing list. |
+| Duplicate discovered by file hash | New file hash matches an already imported track | Duplicate is tracked in duplicate conflict list instead of importing a second active song row. |
+| Duplicate dialog stays open while files change externally | File Issues dialog is open | Live timer refresh updates duplicate/Missing/removed sections while open, so stale data is reduced. |
+| Duplicate alternative file deleted while dialog is open | External delete removes one duplicate file path | Deleted duplicate entry is removed on refresh, so invalid choices no longer show. |
+| User selected duplicate entry but selected file no longer exists before apply | Dialog closes and duplicate apply runs | App falls back to the best available duplicate option in that group when possible. |
+| Current/original duplicate file is removed, alternatives still exist | Scan/dialog refresh runs fallback | App picks the best remaining option using filename similarity and keeps other alternatives in duplicate list. |
+| Current/original duplicate file removed and no alternatives remain | Scan/dialog refresh runs fallback | Duplicate group is removed; if original path was tracked in library, normal Missing flow applies. |
+| Remove one Missing entry from dialog | User clicks remove on one Missing row | DB rows with that path are removed safely, and the Missing UI entry is cleared. |
+| Remove one Bad MIDI entry from dialog | User clicks remove on one Bad MIDI row | Matching DB rows by path are removed and the Bad/Missing UI entries for that path are cleared. |
+| Remove All file errors | User clicks "Remove All" in File Issues | Missing and Bad rows are removed from DB by path and both lists are cleared in UI. |
+
+## Duplicate Fallback Rule
+
+When fallback is needed, the app chooses the candidate with the best filename similarity to the original path:
+
+1. Shared prefix length (higher is better)
+2. Shared filename token count (higher is better)
+3. Contains boost when one name contains the other
+4. Shorter filename-length difference as tie-breaker
+5. Alphabetical path order as final tie-breaker
+
+This is why fallback usually feels like "choose the closest file name".
 
 
 <a name='safety'/>

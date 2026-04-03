@@ -130,6 +130,8 @@
 
 <b>[[Keypress Backends|How-it-Works#keypress-backends]]</b>
 
+<b>[[Advanced File Handling|How-it-Works#advanced-file-handling]]</b>
+
 <b>[[Playback Safety and Focus|How-it-Works#safety]]</b>
 
 </details>
