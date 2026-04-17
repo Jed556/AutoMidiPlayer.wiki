@@ -6,9 +6,10 @@ Well, technically, you *could* manually press the keys in-game, but that’s tri
 
 Download the latest release from the project [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page, then run the executable.
 
-I recommend the package ending with `_portable.zip` to avoid issues on PCs that do not have .NET installed.
+I recommend the `AutoMidiPlayer_<version>_win-x64-portable.zip` package to avoid issues on PCs that do not have .NET installed.
+Extract it, then run `AutoMidiPlayer_<version>_win-x64.exe`.
 
-For advanced users, the package ending with `_net_install.zip` can be used if .NET is already installed on the device.
+For advanced users, the `AutoMidiPlayer_<version>_win-x64-net-install.zip` package can be used if .NET is already installed on the device.
 
 > [!NOTE]
 > If you get a SmartScreen popup, click on "More info" and then "Run anyway"
