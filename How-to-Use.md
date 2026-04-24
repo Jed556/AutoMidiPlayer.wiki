@@ -39,7 +39,7 @@ Transpose to match instrument range.
 <a name='tuning-key-offsets'/>
 
 ### Key Offsets
-Adjust the song’s key or pitch. **Default Key Offset** sets the base key for playback (essentially the song’s original MIDI or Listen Mode key), while **Key Offset** is a temporary tweak you can quickly change from the [Control Panel](#controls). A more detailed explanation in [[How it Works|How-it-Works#key-offset-vs]].
+Adjust the song’s key or pitch. **Base Key Offset** sets the song’s base key for playback (essentially the song’s original MIDI or Listen Mode key), while **Key Offset** is a temporary tweak you can quickly change from the [Control Panel](#controls). A more detailed explanation in [[How it Works|How-it-Works#base-vs-key]].
 
 > No Preview yet
 
@@ -80,7 +80,7 @@ Quickly revert all settings to their original state.
 
 You can set defaults for songs in the settings.
 
-The **Default Key Offset** setting defaults is determined by `Settings > Auto Detect Default Key`, see this in [Settings view](#settings-auto-detect-default-key).
+The **Base Key Offset** setting default is determined by `Settings > Auto Detect Base Key`, see this in [Settings view](#settings-auto-detect-base-key).
 
 <a name='tuning-tips'/>
 
@@ -88,8 +88,8 @@ The **Default Key Offset** setting defaults is determined by `Settings > Auto De
 
 1. Try adjusting transposition first to fit the instrument's range.
 2. Use key offsets to fix pitch issues to make the song sound correct by ear.
-  * For me, an instrument with a limited range like the **Heartopia Lute** sounds better when I use the **Auto Detect Default Key** feature along with a `Smart` transpose mode.
-  * And for the **Roblox Piano**, I usually leave the **Default Key Offset** at 0 and just set the transpose mode to `Up` or `Smart` to avoid obvious pitch changes.
+  * For me, an instrument with a limited range like the **Heartopia Lute** sounds better when I use the **Auto Detect Base Key** feature along with a `Smart` transpose mode.
+  * And for the **Roblox Piano**, I usually leave the **Base Key Offset** at 0 and just set the transpose mode to `Up` or `Smart` to avoid obvious pitch changes.
 3. Adjust BPM or speed multiplier if the timing feels off. These usually don't need to be changed.
 4. Some songs sound better when merged, check out the Hold Notes example from the OG ([GenshinLyreMidiPlayer #4](https://github.com/sabihoshi/GenshinLyreMidiPlayer/issues/4))
 5. Use Hold Notes for instruments that support sustained notes, like Sky instruments with the 𝄐 (Fermata) logo ...or if you just want to see the keys being held like a real piano.
@@ -249,12 +249,12 @@ You can toggle **Auto Enable Listen Mode** to automatically preview songs when a
 
 <a name='settings-auto-detect-default-key'/>
 
-### Auto Detect Default Key
-You can also toggle **Auto Detect Default Key** to automatically set the best default key offset for newly added songs. This helps improve how out-of-range notes are remapped, especially for instruments with limited range.
+### Auto Detect Base Key
+You can also toggle **Auto Detect Base Key** to automatically set the best song base key for newly added songs. This helps improve how out-of-range notes are remapped, especially for instruments with limited range.
 
 > [!NOTE]
-> You can override this by editing a song's default key offset in the queue or song list views.
-> Resetting a song will set its default key offset back to 0 if this setting is disabled.
+> You can override this by editing a song's base key offset in the queue or song list views.
+> Resetting a song will set its base key offset back to 0 if this setting is disabled.
 
 <a name='settings-keypress-method'/>
 

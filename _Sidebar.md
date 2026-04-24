@@ -78,7 +78,7 @@
     <summary><b>[[Player|How-to-Use#settings-player]]</b></summary>
 
   - [[Auto Listen Mode|How-to-Use#settings-auto-listen]]
-  - [[Auto Detect Default Key|How-to-Use#settings-auto-detect-default-key]]
+  - [[Auto Detect Base Key|How-to-Use#settings-auto-detect-base-key]]
   - [[Keypress Method|How-to-Use#settings-keypress-method]]
   - [[Key-up Events|How-to-Use#settings-keyup]]
 
@@ -114,7 +114,7 @@
   <summary><b>[[Key Offset|How-it-Works#key-offset]]</b></summary>
 
 - [[Key Offset Flow|How-it-Works#key-offset-flow]]
-- [[Default Key Offset vs Key Offset|How-it-Works#key-offset-vs]]
+- [[Base Key Offset vs Key Offset|How-it-Works#base-vs-key]]
 - [[Auto-key Detection|How-it-Works#auto-key-detection]]
 
 </details>

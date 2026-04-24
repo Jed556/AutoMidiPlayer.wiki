@@ -1,7 +1,7 @@
 ## Contents
 1. <a href="#pipeline">Playback Pipeline</a>
 1. <a href="#key-offset">Key Offset Flow</a>
-1. <a href="#default-vs-key">Default Key Offset vs Key Offset</a>
+1. <a href="#base-vs-key">Base Key Offset vs Key Offset</a>
 1. <a href="#auto-key-detection">Auto-key Detection</a>
 1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
 1. <a href="#keypress-backends">Keypress Backends (Windows APIs / Libraries)</a>
@@ -44,12 +44,12 @@ private int ApplyNoteSettings(string instrumentId, int noteId)
 When a MIDI note comes in, the player first applies the **effective key offset**.
 
 ```csharp
-public static int GetEffectiveKeyOffset(int keyOffset, int? defaultKeyOffset)
+public static int GetEffectiveKeyOffset(int keyOffset, int? baseKeyOffset)
 {
-    if (defaultKeyOffset is null)
+    if (baseKeyOffset is null)
         return Math.Clamp(keyOffset, MinKeyOffset, MaxKeyOffset);
 
-    return Math.Clamp(defaultKeyOffset.Value + keyOffset, MinKeyOffset, MaxKeyOffset);
+    return Math.Clamp(baseKeyOffset.Value + keyOffset, MinKeyOffset, MaxKeyOffset);
 }
 ```
 
@@ -57,47 +57,47 @@ After that, the app tries to map the final note to a real key for the selected g
 
 <a name='key-offset-vs'/>
 
-## Default Key Offset vs Key Offset
+## Base Key Offset vs Key Offset
 
 This is the most important part to avoid confusion:
 
-1. **Default Key Offset** (`Song.DefaultKey`)
-   This is the detected or assigned song key center (root reference).
+1. **Base Key Offset** (`Song.BaseKey`)
+    This is the detected or assigned song key center (root reference).
 
 2. **Key Offset** (`Song.Key`)
    This is your per-song adjustment value.
 
 3. **Effective Key Offset**
    This is what playback actually uses:
-   `Effective = DefaultKey + KeyOffset` (when `DefaultKey` exists).
+    `Effective = BaseKey + KeyOffset` (when `BaseKey` exists).
 
-If `DefaultKey` is `null` (legacy songs), `KeyOffset` behaves as an absolute value.
+If `BaseKey` is `null` (legacy songs), `KeyOffset` behaves as an absolute value.
 
 Example:
 
-* `DefaultKey = +2 (D3)`
+* `BaseKey = +2 (D3)`
 * `KeyOffset = -1`
 * `EffectiveKeyOffset = +1 (C#3)`
 
-For new songs, auto-detect usually sets `DefaultKey`, and `KeyOffset` starts at `0`.
+For new songs, auto-detect usually sets `BaseKey`, and `KeyOffset` starts at `0`.
 
 Quick note:
 
 * In normal playback, the app uses `EffectiveKeyOffset`.
-* In listen mode preview, it intentionally applies only the relative `KeyOffset` when `DefaultKey` exists.
+* In listen mode preview, it intentionally applies only the relative `KeyOffset` when `BaseKey` exists.
 
 <a name='auto-key-detection'/>
 
 ## Auto-key Detection
 
-When **Auto Detect Default Key** is enabled, newly added songs can automatically get a detected default key center.
+When **Auto Detect Base Key** is enabled, newly added songs can automatically get a detected song base key.
 
 Flow summary:
 
 1. Try MIDI key signature first.
 2. If missing, fall back to pitch-class profile analysis.
 3. Normalize detected tonic around C3-style signed offsets.
-4. Store result in `Song.DefaultKey` and reset `Song.Key` to `0` (relative mode).
+4. Store result in `Song.BaseKey` and reset `Song.Key` to `0` (relative mode).
 
 Core detection flow:
 
@@ -120,11 +120,11 @@ if (!ShouldAutoDetectSongKey(song))
 if (!TryDetectSongKeyOffset(loadedFile.Midi, out var detectedKey))
     return;
 
-song.DefaultKey = detectedKey;
+song.BaseKey = detectedKey;
 song.Key = 0;
 ```
 
-Why this matters: `DefaultKey` becomes the song's center, and `KeyOffset` stays as your relative adjustment on top.
+Why this matters: `BaseKey` becomes the song's center, and `KeyOffset` stays as your relative adjustment on top.
 
 <a name='transpose'/>
 
