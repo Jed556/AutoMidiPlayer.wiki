@@ -209,7 +209,7 @@
 <td>C5 C#5 D5 D#5 E5 F5 F#5 G5 G#5 A5 A#5 B5 C6 C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3</td>
 </tr>
 <tr>
-<td rowspan="1"><strong>NTE</strong></td>
+<td rowspan="2"><strong>Neverness to Everness</strong></td>
 <td>Piano (21 Key)</td>
 <td>21</td>
 <td>QWERTY</td>
@@ -217,12 +217,26 @@
 <td>C4 D4 E4 F4 G4 A4 B4 C3 D3 E3 F3 G3 A3 B3 C2 D2 E2 F2 G2 A2 B2</td>
 </tr>
 <tr>
-<td rowspan="1"><strong>Roblox</strong></td>
-<td>Piano</td>
+<td>Piano (36 Key)</td>
+<td>36</td>
+<td>QWERTY</td>
+<td>q Q w ^e e r R t T y ^u u a A s ^d d f F g G h ^j j z Z x ^c c v V b B n ^m m</td>
+<td>C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3 C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2</td>
+</tr>
+<tr>
+<td rowspan="2"><strong>Roblox</strong></td>
+<td>Piano (61 Key)</td>
 <td>61</td>
-<td>QWERTY (MIRP default)</td>
+<td>QWERTY</td>
 <td>1 ! 2 @ 3 4 $ 5 % 6 ^ 7 8 * 9 ( 0 q Q w W e E r t T y Y u i I o O p P a s S d D f g G h H j J k l L z Z x c C v V b B n m</td>
 <td>C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2 C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3 C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5 C#5 D5 D#5 E5 F5 F#5 G5 G#5 A5 A#5 B5 C6 C#6 D6 D#6 E6 F6 F#6 G6 G#6 A6 A#6 B6 C7</td>
+</tr>
+<tr>
+<td>Piano (88 Key)</td>
+<td>88</td>
+<td>QWERTY</td>
+<td>^1 ^2 ^3 ^4 ^5 ^6 ^7 ^8 ^9 ^0 ^q ^w ^e ^r ^t 1 ! 2 @ 3 4 $ 5 % 6 ^ 7 8 * 9 ( 0 q Q w W e E r t T y Y u i I o O p P a s S d D f g G h H j J k l L z Z x c C v V b B n m ^y ^u ^i ^o ^p ^a ^s ^d ^f ^g ^h ^j</td>
+<td>A0 A#0 B0 C1 C#1 D1 D#1 E1 F1 F#1 G1 G#1 A1 A#1 B1 C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2 C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3 C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5 C#5 D5 D#5 E5 F5 F#5 G5 G#5 A5 A#5 B5 C6 C#6 D6 D#6 E6 F6 F#6 G6 G#6 A6 A#6 B6 C7 C#7 D7 D#7 E7 F7 F#7 G7 G#7 A7 A#7 B7 C8</td>
 </tr>
 <tr>
 <td rowspan="36"><strong>Sky: Children of the Light</strong></td>

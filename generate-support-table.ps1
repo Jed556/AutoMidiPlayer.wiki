@@ -17,7 +17,8 @@ function Get-LayoutLabel([string]$layoutRef, [string]$nameFallback) {
     'SkyKeyboardLayouts\.QWERTY_15' { return 'QWERTY (15-note grid)' }
     'SkyKeyboardLayouts\.QWERTY_8' { return 'QWERTY (8-note grid)' }
     'SkyKeyboardLayouts\.QWERTY_4' { return 'QWERTY (4-note grid)' }
-    'RobloxKeyboardLayouts\.MirpDefault' { return 'QWERTY (MIRP default)' }
+    'RobloxKeyboardLayouts\.MirpDefault' { return 'QWERTY (61 Key)' }
+    'RobloxKeyboardLayouts\.MirpExtended' { return 'QWERTY (88 Key)' }
     default {
       if ([string]::IsNullOrWhiteSpace($nameFallback)) { return $layoutRef }
       return $nameFallback
