@@ -78,14 +78,18 @@ The process for adding or adjusting notes and keyboard mappings has a few discre
    ```
 
 4. **Create a keyboard layout (if necessary)**
-   - Edit `KeyboardLayout.cs` and add a `KeyboardLayoutConfig` with the characters that correspond to each note.
+   - Edit `KeyboardLayout.cs` and add a `KeyboardLayoutConfig` with string entries for each note.
+   - Use plain strings like `"q"` for normal keys, `"^a"` for Ctrl+A, and `"^"` for the caret key itself.
+   - Use a single uppercase character like `"A"` when you want Shift+A. Shifted symbols like `"!"` also work through the character map.
 
-   ```csharp
-   internal static readonly KeyboardLayoutConfig QWERTY = new(
-       name: "QWERTY",
-       keys: ['q','w','e','r','t','y','u']
-   );
-   ```
+      ```csharp
+      internal static readonly KeyboardLayoutConfig QWERTY = new(
+         name: "QWERTY",
+         keys: ["q", "w", "e", "r", "t", "y", "u"]
+      );
+      ```
+
+   If you need a Ctrl modifier, keep the same `keys` array and prefix the note with `^` in the entry, for example `"^a"`.
 
 5. **Register the game in `GameRegistry.cs`**
    - Add a new `GameDefinition` entry to the `AllGames` list so the app knows about your game.  For example:

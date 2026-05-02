@@ -49,8 +49,8 @@ Get-ChildItem -Path $gamesRoot -Recurse -Filter 'KeyboardLayout.cs' | Sort-Objec
     $varName = $m.Groups[1].Value
     $friendlyName = $m.Groups[2].Value
     $keysRaw = $m.Groups[3].Value
-    $chars = [regex]::Matches($keysRaw, "'([^']*)'") | ForEach-Object { $_.Groups[1].Value }
-    $keyMap = ($chars -join ' ')
+    $keys = [regex]::Matches($keysRaw, '"([^"]*)"') | ForEach-Object { $_.Groups[1].Value }
+    $keyMap = ($keys -join ' ')
     $layoutMap["$className.$varName"] = [pscustomobject]@{
       Name   = $friendlyName
       KeyMap = $keyMap

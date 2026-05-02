@@ -1,4 +1,4 @@
-﻿### Supported Games, Instruments, and Keyboard Layouts
+### Supported Games, Instruments, and Keyboard Layouts
 
 *This table is generated from the current instrument and layout definitions in the source code.*
 <table>
@@ -209,6 +209,14 @@
 <td>C5 C#5 D5 D#5 E5 F5 F#5 G5 G#5 A5 A#5 B5 C6 C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C3 C#3 D3 D#3 E3 F3 F#3 G3 G#3 A3 A#3 B3</td>
 </tr>
 <tr>
+<td rowspan="1"><strong>NTE</strong></td>
+<td>Piano (21 Key)</td>
+<td>21</td>
+<td>QWERTY</td>
+<td>q w e r t y u a s d f g h j z x c v b n m</td>
+<td>C4 D4 E4 F4 G4 A4 B4 C3 D3 E3 F3 G3 A3 B3 C2 D2 E2 F2 G2 A2 B2</td>
+</tr>
+<tr>
 <td rowspan="1"><strong>Roblox</strong></td>
 <td>Piano</td>
 <td>61</td>
@@ -221,14 +229,14 @@
 <td>Contrabass</td>
 <td>15</td>
 <td>QWERTY (15-note grid)</td>
-<td>y u i o p h j k l ; n m , . /</td>
+<td>n m , . / h j k l ; y u i o p</td>
 <td>C1 D1 E1 F1 G1 A1 B1 C2 D2 E2 F2 G2 A2 B2 C3</td>
 </tr>
 <tr>
 <td>Cello 𝄐</td>
 <td rowspan="3">15</td>
 <td rowspan="3">QWERTY (15-note grid)</td>
-<td rowspan="3">y u i o p h j k l ; n m , . /</td>
+<td rowspan="3">n m , . / h j k l ; y u i o p</td>
 <td rowspan="3">C2 D2 E2 F2 G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4</td>
 </tr>
 <tr>
@@ -241,7 +249,7 @@
 <td>Harp</td>
 <td rowspan="9">15</td>
 <td rowspan="9">QWERTY (15-note grid)</td>
-<td rowspan="9">y u i o p h j k l ; n m , . /</td>
+<td rowspan="9">n m , . / h j k l ; y u i o p</td>
 <td rowspan="9">C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5</td>
 </tr>
 <tr>
@@ -272,7 +280,7 @@
 <td>Piano</td>
 <td rowspan="13">15</td>
 <td rowspan="13">QWERTY (15-note grid)</td>
-<td rowspan="13">y u i o p h j k l ; n m , . /</td>
+<td rowspan="13">n m , . / h j k l ; y u i o p</td>
 <td rowspan="13">C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5 A5 B5 C6</td>
 </tr>
 <tr>
@@ -315,7 +323,7 @@
 <td>Xylophone</td>
 <td rowspan="2">15</td>
 <td rowspan="2">QWERTY (15-note grid)</td>
-<td rowspan="2">y u i o p h j k l ; n m , . /</td>
+<td rowspan="2">n m , . / h j k l ; y u i o p</td>
 <td rowspan="2">C5 D5 E5 F5 G5 A5 B5 C6 D6 E6 F6 G6 A6 B6 C7</td>
 </tr>
 <tr>
