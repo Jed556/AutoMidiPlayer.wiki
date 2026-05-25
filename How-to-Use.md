@@ -34,12 +34,20 @@ To get the best sound, you might need to adjust some settings based on your MIDI
 ### Transposition
 Transpose to match instrument range.
 
+**Smart Transpose** uses auto-correct pitch for instruments at or below the Auto-Correct Threshold in Settings.
+when it kicks in. When it does, the detected `BaseKey` is used as a pitch anchor.
+
 > No Preview yet
 
 <a name='tuning-key-offsets'/>
 
 ### Key Offsets
-Adjust the song’s key or pitch. **Base Key Offset** sets the song’s base key for playback (essentially the song’s original MIDI or Listen Mode key), while **Key Offset** is a temporary tweak you can quickly change from the [Control Panel](#controls). A more detailed explanation in [[How it Works|How-it-Works#base-vs-key]].
+Adjust the song's key or pitch. **Base Key Offset** sets the song's detected key center, while **Key Offset** is the quick per-song tweak you can change from the [Control Panel](#controls).
+
+When transpose is set to Smart, the Auto-Correct Threshold decides whether the app uses
+`BaseKey + KeyOffset` as an auto-corrected pitch anchor for instruments.
+
+More details in [[How it Works|How-it-Works#base-vs-key]].
 
 > No Preview yet
 
@@ -252,9 +260,20 @@ You can toggle **Auto Enable Listen Mode** to automatically preview songs when a
 ### Auto Detect Base Key
 You can also toggle **Auto Detect Base Key** to automatically set the best song base key for newly added songs. This helps improve how out-of-range notes are remapped, especially for instruments with limited range.
 
+This detected base key is also used for **auto-correct pitch** when Smart transpose is selected and the instrument is at or below the Auto Correct Threshold.
+
 > [!NOTE]
 > You can override this by editing a song's base key offset in the queue or song list views.
 > Resetting a song will set its base key offset back to 0 if this setting is disabled.
+
+<a name='settings-auto-correct-threshold'/>
+
+### Auto Correct Threshold
+Controls which instruments use auto-correct pitch when Smart transpose is selected.
+If transpose is not Smart, auto-correct is off.
+
+* Instruments with key counts **<= the threshold** use `BaseKey + KeyOffset`.
+* Instruments **above the threshold**, or non-Smart modes, use `KeyOffset` only (no base key shift).
 
 <a name='settings-keypress-method'/>
 

@@ -3,6 +3,7 @@
 1. <a href="#key-offset">Key Offset Flow</a>
 1. <a href="#base-vs-key">Base Key Offset vs Key Offset</a>
 1. <a href="#auto-key-detection">Auto-key Detection</a>
+1. <a href="#auto-correct">Auto-correct Pitch (Smart only)</a>
 1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
 1. <a href="#keypress-backends">Keypress Backends (Windows APIs / Libraries)</a>
 1. <a href="#advanced-file-handling">Advanced File Handling Scenarios</a>
@@ -26,7 +27,12 @@ Under the hood, note conversion happens in this order:
 ```csharp
 private int ApplyNoteSettings(string instrumentId, int noteId)
 {
-    noteId -= SongSettings.GetEffectiveKeyOffset(Queue.OpenedFile?.Song);
+    var instrumentKeyCount = Keyboard.GetNotes(instrumentId).Count;
+    var threshold = Settings.AutoCorrectThreshold;
+
+    noteId += instrumentKeyCount <= threshold
+        ? SongSettings.GetEffectiveKeyOffset(Queue.OpenedFile?.Song)
+        : SongSettings.KeyOffset;
     return Settings.TransposeNotes && SongSettings.Transpose is not null
         ? KeyboardPlayer.TransposeNote(instrumentId, ref noteId, SongSettings.Transpose.Value.Key)
         : noteId;
@@ -83,8 +89,8 @@ For new songs, auto-detect usually sets `BaseKey`, and `KeyOffset` starts at `0`
 
 Quick note:
 
-* In normal playback, the app uses `EffectiveKeyOffset`.
-* In listen mode preview, it intentionally applies only the relative `KeyOffset` when `BaseKey` exists.
+* In normal playback, the app uses `EffectiveKeyOffset` only when Smart transpose is selected and auto-correct is active; otherwise it uses `KeyOffset` only.
+* Listen mode uses the same conversion pipeline, but can optionally play unplayable notes when transpose is set to Ignore.
 
 <a name='auto-key-detection'/>
 
@@ -125,6 +131,35 @@ song.Key = 0;
 ```
 
 Why this matters: `BaseKey` becomes the song's center, and `KeyOffset` stays as your relative adjustment on top.
+Auto-correct uses this `BaseKey` as a pitch anchor for limited-range instruments when Smart transpose is selected.
+
+<a name='auto-correct'/>
+
+# Auto-correct Pitch (Smart only)
+
+Auto-correction is a Smart transpose feature. It only runs when the song's transpose mode is set to **Smart**.
+It uses the detected `BaseKey` as a pitch anchor for instruments before Smart chooses playable notes.
+
+Auto-correct turns on when:
+
+1. Transpose mode is **Smart**.
+2. The instrument has <= the Auto Correct Threshold key count.
+3. The song has a non-zero `BaseKey` (detected or manually set).
+
+When active, note conversion applies the **effective** key offset (`BaseKey + KeyOffset`).
+When Smart is not selected, auto-correct is off and only the **relative** `KeyOffset` is applied.
+
+Why use the detected key for small instruments:
+
+* Small-range instruments (15-22 keys) can only play a narrow slice of a song.
+* If that slice is centered on C3 (no `BaseKey`), the whole song can sound sharp/flat.
+* Using the detected `BaseKey` recenters the slice, so Smart transpose keeps the melody closer to the intended pitch.
+
+Auto Correct Threshold:
+
+* Lives in **Settings > Player**.
+* Only applies when transpose mode is **Smart**.
+* Default is **22 keys**, so 15/21/22-key instruments are corrected while wide-range instruments (36/61/88) are not.
 
 <a name='transpose'/>
 
@@ -165,6 +200,9 @@ while (true)
 
 ## Smart
 Smart mode tries to keep the musical feel better by choosing a note that is both playable and musically close.
+
+When Smart is selected, auto-correct can apply for limited-range instruments so the detected `BaseKey` is applied
+before scale selection.
 
 Yes, Smart mode internally evaluates multiple scale modes:
 
