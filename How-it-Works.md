@@ -5,8 +5,9 @@
 1. <a href="#auto-key-detection">Auto-key Detection</a>
 1. <a href="#auto-correct">Auto-correct Pitch (Smart only)</a>
 1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
-1. <a href="#keypress-backends">Keypress Backends (Windows APIs / Libraries)</a>
+1. <a href="#keypress-backends">Keypress Backends (Windows APIs)</a>
 1. <a href="#advanced-file-handling">Advanced File Handling Scenarios</a>
+1. <a href="#discovery-architecture">Online MIDI & Discovery Architecture</a>
 1. <a href="#safety">Playback Safety and Focus</a>
 
 <a name='pipeline'/>
@@ -291,22 +292,19 @@ This helps avoid flattening dense passages into the very top or bottom playable 
 
 <a name='keypress-backends'/>
 
-# Keypress Backends (Windows APIs / Libraries)
+# Keypress Backends (Windows APIs)
 
-The app supports three keypress backends from Settings:
+The app provides two keypress backends from **Settings > Player**:
 
-1. **Input Simulator**
-   Uses the `InputSimulator` library for global keyboard injection.
-2. **Direct Input (SendInput)**
-   Uses Win32 `SendInput` API via P/Invoke.
-3. **Window Message (PostMessage)**
-   Sends `WM_KEYDOWN`/`WM_KEYUP` directly to the active game window.
+1. **Direct Input (SendInput)** *(Default & Recommended)*
+   Uses the Win32 `SendInput` API via P/Invoke. It generates low-level hardware keyboard events (`INPUT` structures with `KEYBDINPUT`) containing virtual key codes and hardware scan codes. This is the fastest, lowest-latency path and works seamlessly with games using DirectInput or Raw Input.
+2. **Window Message (PostMessage)**
+   Sends Win32 `WM_KEYDOWN` and `WM_KEYUP` messages directly to the target window handle (`PostMessage(hWnd, ...)`). This bypasses the global Windows keyboard focus requirement and is useful for games that run in background/borderless windows or block global simulated hardware keystrokes.
 
 Practical note:
 
-* `Direct Input (SendInput)` is generally the default/recommended mode for games.
-* `Window Message (PostMessage)` is useful for games that block injected global input.
-* `Input Simulator` is the most general desktop-compatible path.
+* `Direct Input (SendInput)` should always be your first choice for games.
+* `Window Message (PostMessage)` is useful if your target game does not respond to injected global keystrokes.
 
 <a name='advanced-file-handling'/>
 
@@ -352,6 +350,77 @@ When fallback is needed, the app chooses the candidate with the best filename si
 5. Alphabetical path order as final tie-breaker
 
 This is why fallback usually feels like "choose the closest file name".
+
+
+<a name='discovery-architecture'/>
+
+# Online MIDI & Discovery Architecture
+
+The Discovery subsystem allows the app to act as an integrated browser, preview engine, and downloader for remote MIDI repositories without requiring external web browsers or file managers.
+
+```
+┌────────────────────────────────────────────────────────┐
+│                   Discover View UI                     │
+│    (Search, Filter, Sort, Pagination, Account Drawer)  │
+└───────────────────────────┬────────────────────────────┘
+                            │
+              ┌─────────────┴─────────────┐
+              ▼                           ▼
+    ┌──────────────────┐        ┌──────────────────┐
+    │ NanoMidiProvider │        │ MidiShowProvider │
+    └─────────┬────────┘        └─────────┬────────┘
+              │                           │
+              │                 ┌─────────┴─────────┐
+              │                 ▼                   ▼
+              │        ┌─────────────────┐ ┌─────────────────┐
+              │        │ MidiShowAccount │ │ MidiShowAccount │
+              │        │      Pool       │ │      Store      │
+              │        └────────┬────────┘ └─────────────────┘
+              │                 │ (Failover / Quotas)
+              ▼                 ▼
+    ┌──────────────────────────────────────────────┐
+    │           Multi-Tier Caching Layer           │
+    │ (NanoMidiCache, JSON disk cache, Thumbnails) │
+    └──────────────────────┬───────────────────────┘
+                           │
+             ┌─────────────┴─────────────┐
+             ▼                           ▼
+    ┌──────────────────┐        ┌──────────────────┐
+    │ In-App Synth     │        │ Library Import   │
+    │ Preview Player   │        │ & DB Sync        │
+    └──────────────────┘        └──────────────────┘
+```
+
+## Provider Abstraction (`IOnlineMidiProvider`)
+The core provider interface unifies disparate remote MIDI repositories under a shared contract:
+* `FetchPageAsync(page, query, ct)`: Paginated queries with debounced search terms.
+* `GetDetailsAsync(item, ct)`: Fetches per-track breakdowns, duration, BPM, and channel maps.
+* `DownloadMidiAsync(item, ct)`: Retrieves the raw MIDI byte stream and track titles.
+* Capability flags like `RequiresAccount` and `SupportsTags` let the UI dynamically adjust filter controls and account drawers per provider.
+
+## Account Management & Rotation (`MidiShowAccountPool`)
+For providers that enforce download quotas or anti-scraping risk controls (like MidiShow):
+1. **State Machine**: Each account tracks a lifecycle state (`Idle`, `SigningIn`, `Active`, `Limited`, `RiskControlled`, `AuthFailed`, `NotActivated`).
+2. **Graceful Failover**: If an active account receives a quota limit (HTTP 403 / points depleted) or a risk-control verification challenge, `MidiShowAccountPool` immediately marks it in a cooldown state and seamlessly rotates the pending download to the next eligible account.
+3. **Encrypted Storage**: Credentials and session cookies are serialized and protected via `ProtectedData.Protect` (Windows DPAPI) bound to `DataProtectionScope.CurrentUser`. Plaintext passwords or session cookies are never written to disk unencrypted.
+
+## Audio Synthesizer Preview Pipeline
+Before adding a song to the local library:
+* When the user clicks **Preview**, the app requests the preview stream and loads it into `MidiPreviewPlayerViewModel`.
+* A lightweight software MIDI synthesizer plays the track through system audio output completely decoupled from the game input pipeline.
+* Transport controls (Play/Pause, Seekbar, Duration) synchronize directly with the visual card state.
+
+## Caching and Rate Limit Protection
+* High-frequency browsing and search operations query the local `NanoMidiCache` and response caches to avoid hitting third-party rate limits.
+* Image thumbnails are cached on disk and loaded asynchronously into virtualized cards.
+* An automatic cache cleaner enforces the user's `Max Cache Size` setting in Settings.
+
+## Track Preservation & DB Import
+When a track is imported via "Add to Songs":
+1. Downloaded bytes are parsed using `DryWetMidi`.
+2. Extracted track chunk names (`SequenceTrackNameEvent`) are preserved.
+3. The song is persisted into the SQLite database.
+4. Auto-detect routines run if `Auto Detect Base Key` is enabled, calculating the initial pitch anchor.
 
 
 <a name='safety'/>

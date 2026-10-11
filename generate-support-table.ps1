@@ -17,8 +17,14 @@ function Get-LayoutLabel([string]$layoutRef, [string]$nameFallback) {
     'SkyKeyboardLayouts\.QWERTY_15' { return 'QWERTY (15-note grid)' }
     'SkyKeyboardLayouts\.QWERTY_8' { return 'QWERTY (8-note grid)' }
     'SkyKeyboardLayouts\.QWERTY_4' { return 'QWERTY (4-note grid)' }
+    'RobloxKeyboardLayouts\.QWERTY_61Key' { return 'QWERTY (61 Key)' }
+    'RobloxKeyboardLayouts\.QWERTY_88Key' { return 'QWERTY (88 Key)' }
     'RobloxKeyboardLayouts\.MirpDefault' { return 'QWERTY (61 Key)' }
     'RobloxKeyboardLayouts\.MirpExtended' { return 'QWERTY (88 Key)' }
+    'BPSRKeyboardLayouts\.QWERTY_61Key' { return 'QWERTY (61 Key)' }
+    'BPSRKeyboardLayouts\.QWERTY_88Key' { return 'QWERTY (88 Key)' }
+    'NTEKeyboardLayouts\.QWERTY_21Keys' { return 'QWERTY (21 Key)' }
+    'NTEKeyboardLayouts\.QWERTY_36Keys' { return 'QWERTY (36 Key)' }
     default {
       if ([string]::IsNullOrWhiteSpace($nameFallback)) { return $layoutRef }
       return $nameFallback
@@ -26,11 +32,30 @@ function Get-LayoutLabel([string]$layoutRef, [string]$nameFallback) {
   }
 }
 
-function Get-GameDisplayName([string]$game) {
-  switch ($game) {
-    'Sky' { return 'Sky: Children of the Light' }
-    default { return $game }
+$gameRegistryText = Get-Content -Raw -Path (Join-Path $gamesRoot 'GameRegistry.cs') -Encoding UTF8
+$gameDefinitions = [regex]::Matches($gameRegistryText, 'new\s+GameDefinition\s*\((.*?)\)', 'Singleline')
+$global:gameDisplayNameMap = @{}
+$global:gameOrderMap = @{}
+$orderIndex = 1
+
+foreach ($m in $gameDefinitions) {
+  $block = $m.Groups[1].Value
+  $displayNameMatch = [regex]::Match($block, 'displayName:\s*"([^"]+)"')
+  $instrumentGameNameMatch = [regex]::Match($block, 'instrumentGameName:\s*"([^"]+)"')
+  if ($displayNameMatch.Success -and $instrumentGameNameMatch.Success) {
+    $instGameName = $instrumentGameNameMatch.Groups[1].Value
+    $dispName = $displayNameMatch.Groups[1].Value
+    $global:gameDisplayNameMap[$instGameName] = $dispName
+    $global:gameOrderMap[$instGameName] = $orderIndex
+    $orderIndex++
   }
+}
+
+function Get-GameDisplayName([string]$game) {
+  if ($global:gameDisplayNameMap.ContainsKey($game)) {
+    return $global:gameDisplayNameMap[$game]
+  }
+  return $game
 }
 
 $layoutMap = @{}
@@ -42,7 +67,7 @@ Get-ChildItem -Path $gamesRoot -Recurse -Filter 'KeyboardLayout.cs' | Sort-Objec
 
   $layoutMatches = [regex]::Matches(
     $text,
-    'public\s+static\s+readonly\s+KeyboardLayoutConfig\s+(\w+)\s*=\s*new\(\s*name:\s*"([^"]+)"\s*,\s*keys:\s*\[(.*?)\]\s*\);',
+    'public\s+static\s+readonly\s+KeyboardLayoutConfig\s+(\w+)\s*=\s*new\(\s*name:\s*"([^"]+)"\s*,\s*keys:\s*\[(.*?)\](?:\s*,\s*[^)]*)?\s*\);',
     'Singleline'
   )
 
@@ -138,14 +163,7 @@ Get-ChildItem -Path $gamesRoot -Recurse -Filter '*.cs' | Where-Object { $_.FullN
   }
 }
 
-$gameOrder = @{
-  'Genshin Impact' = 1
-  'Heartopia'      = 2
-  'Roblox'         = 3
-  'Sky'            = 4
-}
-
-$sorted = $rows | Sort-Object @{Expression = { if ($gameOrder.ContainsKey($_.Game)) { $gameOrder[$_.Game] } else { 99 } } }, @{Expression = 'Order' }, @{Expression = 'LayoutOrder' }
+$sorted = $rows | Sort-Object @{Expression = { if ($global:gameOrderMap.ContainsKey($_.Game)) { $global:gameOrderMap[$_.Game] } else { 99 } } }, @{Expression = 'Order' }, @{Expression = 'LayoutOrder' }
 $profileMergedGames = @('Heartopia', 'Sky')
 
 $lines = @()

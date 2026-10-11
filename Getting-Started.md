@@ -4,12 +4,10 @@ Well, technically, you *could* manually press the keys in-game, but that’s tri
 
 ## Get the App
 
-Download the latest release from the project [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page, then run the executable.
-
-I recommend the `AutoMidiPlayer_<version>_win-x64-portable.zip` package to avoid issues on PCs that do not have .NET installed.
-Extract it, then run `AutoMidiPlayer_<version>_win-x64.exe`.
-
-For advanced users, the `AutoMidiPlayer_<version>_win-x64-net-install.zip` package can be used if .NET is already installed on the device.
+Download the latest release from the project [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page. You have several options:
+* **Installer** (`AutoMidiPlayer_<version>_setup.exe`): Guided installation with desktop and start menu shortcuts.
+* **Portable** (`AutoMidiPlayer_<version>_win-x64-portable.zip`): Recommended for a zero-install, standalone experience that includes all necessary runtimes. Extract it and run `AutoMidiPlayer.exe`.
+* **Framework-dependent** (`AutoMidiPlayer_<version>_win-x64-net-install.zip`): Compact package for systems that already have the .NET 10 Desktop Runtime installed.
 
 > [!NOTE]
 > If you get a SmartScreen popup, click on "More info" and then "Run anyway"
@@ -23,14 +21,14 @@ For advanced users, the `AutoMidiPlayer_<version>_win-x64-net-install.zip` packa
 
 ### Requirements
 * [Git](https://git-scm.com) for cloning the project
-* [.NET 8.0](https://dotnet.microsoft.com/download) SDK or later
+* [.NET 10.0](https://dotnet.microsoft.com/download) SDK or later
 
 #### Publish a single binary for Windows
 ```bat
 git clone https://github.com/Jed556/AutoMidiPlayer.git
 cd AutoMidiPlayer
 
-dotnet publish AutoMidiPlayer.WPF -r win-x64-c Release --self-contained false -p:PublishSingleFile=true
+dotnet publish AutoMidiPlayer.WPF -r win-x64 -c Release --self-contained false -p:PublishSingleFile=true
 ```
 > For other runtimes, visit the [RID Catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) and change the runtime value.
 
@@ -81,15 +79,41 @@ The process for adding or adjusting notes and keyboard mappings has a few discre
    - Edit `KeyboardLayout.cs` and add a `KeyboardLayoutConfig` with string entries for each note.
    - Use plain strings like `"q"` for normal keys, `"^a"` for Ctrl+A, and `"^"` for the caret key itself.
    - Use a single uppercase character like `"A"` when you want Shift+A. Shifted symbols like `"!"` also work through the character map.
+   - If the game has pre-composed chord keys, define them separately with `chordKeyStrokes`. These keys do not add entries to the one-key-per-note `keys` mapping.
 
       ```csharp
       internal static readonly KeyboardLayoutConfig QWERTY = new(
          name: "QWERTY",
-         keys: ["q", "w", "e", "r", "t", "y", "u"]
+         keys: ["q", "w", "e", "r", "t", "y", "u"],
+         sustainKey: VirtualKeyCode.SPACE // Optional: define pedal keys
       );
       ```
 
    If you need a Ctrl modifier, keep the same `keys` array and prefix the note with `^` in the entry, for example `"^a"`.
+
+   For chord keys, pass the corresponding virtual keys in a separate `chordKeyStrokes` list. The `keyIndex` used by each chord must match its position in that list:
+
+   ```csharp
+   internal static readonly KeyboardLayoutConfig QWERTYMelody = new(
+       name: "QWERTY (Melody)",
+       keys: ["a", "s", "d", "f", "g", "h", "j"],
+       chordKeyStrokes: [
+           new(VirtualKeyCode.VK_Q),
+           new(VirtualKeyCode.VK_W),
+           new(VirtualKeyCode.VK_E),
+       ]
+   );
+   ```
+
+   Then declare the chords on the instrument with pitch classes (`0` = C, `2` = D, etc.). Pitch classes are octave-independent, so `[0, 4, 7]` matches any C-major chord:
+
+   ```csharp
+   chordPads: [
+       new("C", [0, 4, 7], keyIndex: 0),
+       new("G", [2, 7, 11], keyIndex: 1),
+       new("Am", [0, 4, 9], keyIndex: 2),
+   ]
+   ```
 
 5. **Register the game in `GameRegistry.cs`**
    - Add a new `GameDefinition` entry to the `AllGames` list so the app knows about your game.  For example:
@@ -119,7 +143,7 @@ The process for adding or adjusting notes and keyboard mappings has a few discre
 You might be wondering… “so where’s the part where I actually play a song?” 😅  
 Don’t worry, this is it.
 
-1. Add a song from a MIDI file.
+1. Add a song from a MIDI file (or explore the **Discover** tab to download one in-app).
 2. Enable only the tracks you want.
 3. Select target game, instrument, and keyboard layout.
 4. Adjust speed or transpose if needed.

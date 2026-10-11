@@ -54,6 +54,7 @@ Or simply put, what are other MIDI players missing that I wanted?
 * Some tools have limited track management or no queueing features at all.
 * Usability can be poor due to clunky interfaces or unsafe playback behavior.
 * Some tools don’t let you preview songs before playing them in-game.
+* Many tools require manually hunting, downloading, and moving MIDI files around instead of letting you discover, preview, and import songs directly in-app.
 * Some tools aren’t actively maintained or open to contributions.
 * Some tools are closed source or paid, which limits accessibility and community involvement.
 * Some tools have a steep learning curve or require technical setup, making them hard for casual users to use.
@@ -74,7 +75,7 @@ When building Auto MIDI Player, I focused on:
 ## How Does It Work?
 
 Auto MIDI Player works by:
-* You, loading a MIDI file and exposing track-level controls.
+* You, loading a MIDI file (or discovering and downloading songs directly in-app) and exposing track-level controls.
 * Applying per-song settings such as key, speed, transpose, and BPM.
 * Translating playable MIDI notes into instrument-specific keyboard mappings.
 * Scheduling note playback and sending keyboard input events to the target game window.

@@ -33,6 +33,8 @@
 
 <b>[[Add songs|How-to-Use#add]]</b>
 
+<b>[[Discover Songs (Online MIDI)|How-to-Use#discover]]</b>
+
 <b>[[Song List & Edit|How-to-Use#song-list]]</b>
 
 <details>
@@ -50,6 +52,8 @@
 </details>
 
 <b>[[Managing Tracks|How-to-Use#tracks]]</b>
+
+<b>[[Piano Sheet|How-to-Use#sheet]]</b>
 
 <b>[[Listen Mode|How-to-Use#listen]]</b>
 
@@ -79,10 +83,13 @@
 
   - [[Auto Listen Mode|How-to-Use#settings-auto-listen]]
   - [[Auto Detect Base Key|How-to-Use#settings-auto-detect-base-key]]
+  - [[Auto Correct Threshold|How-to-Use#settings-auto-correct-threshold]]
   - [[Keypress Method|How-to-Use#settings-keypress-method]]
   - [[Key-up Events|How-to-Use#settings-keyup]]
 
   </details>
+
+  [[Song Defaults|How-to-Use#settings-defaults]]
 
   [[Hotkeys|How-to-Use#settings-hotkeys]]
 
@@ -93,13 +100,17 @@
 
   - [[Game Executables|How-to-Use#settings-locations-game]]
   - [[MIDI Folder|How-to-Use#settings-locations-midi]]
-  - [[App Data Folder|How-to-Use#settings-folder-data]]
+  - [[App Data & Storage|How-to-Use#settings-folder-data]]
 
   </details>
 
   [[Updates|How-to-Use#settings-updates]]
 
   [[Customization|How-to-Use#settings-customization]]
+
+  [[Diagnostics & Debug|How-to-Use#settings-diagnostics]]
+
+  [[About Page|How-to-Use#about]]
 
   </details>
 
@@ -132,6 +143,8 @@
 
 <b>[[Advanced File Handling|How-it-Works#advanced-file-handling]]</b>
 
+<b>[[Discovery Architecture|How-it-Works#discovery-architecture]]</b>
+
 <b>[[Playback Safety and Focus|How-it-Works#safety]]</b>
 
 </details>
@@ -144,6 +157,7 @@
 - [[Where does this project come from?|FAQ-General#supported]]
 - [[Cool name? Where did it come from?|FAQ-General#cool-name]]
 - [[Which games/instruments are supported?|FAQ-General#supported]]
+- [[How do I download songs in-app?|FAQ-General#discover]]
 - [[Can this get me banned?|FAQ-General#ban-risk]]
 - [[What kinds of MIDI files work best?|FAQ-General#midi]]
 - [[Where should I ask for help?|FAQ-General#help]]
