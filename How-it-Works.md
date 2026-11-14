@@ -1,436 +1,161 @@
+This page takes a look under the hood of the Svelte 5 / Tauri v2 / Rust rewrite on `rewrite-experimental`. The older .NET/WPF app works differently.
+
 ## Contents
-1. <a href="#pipeline">Playback Pipeline</a>
-1. <a href="#key-offset">Key Offset Flow</a>
-1. <a href="#base-vs-key">Base Key Offset vs Key Offset</a>
-1. <a href="#auto-key-detection">Auto-key Detection</a>
-1. <a href="#auto-correct">Auto-correct Pitch (Smart only)</a>
-1. <a href="#transpose">Transpose Flow (Ignore / Up / Down / Smart)</a>
-1. <a href="#keypress-backends">Keypress Backends (Windows APIs)</a>
-1. <a href="#advanced-file-handling">Advanced File Handling Scenarios</a>
-1. <a href="#discovery-architecture">Online MIDI & Discovery Architecture</a>
-1. <a href="#safety">Playback Safety and Focus</a>
+
+1. [The app's main pieces](#application-architecture)
+2. [Playback pipeline](#pipeline)
+3. [Key offsets and automatic detection](#key-offset)
+4. [Transposition](#transpose)
+5. [Note timing, merging, and chord pads](#note-timing)
+6. [Game keys and focus](#keypress-backends)
+7. [Library and file changes](#advanced-file-handling)
+8. [SoundFonts and live MIDI](#audio-and-live-midi)
+9. [Discovery status](#discovery-architecture)
+
+## Application Architecture
+
+The Svelte frontend handles the library, controls, Studio, Piano Sheet, Instrument page, and settings. Tauri commands and events connect it to Rust services:
+
+- `crates/amp-core` handles MIDI parsing, library data, pitch mapping, playback timing, synthesis, and ownership of notes and keys.
+- `src-tauri` connects those services to the desktop: MIDI devices, game process/window checks, tray actions, and media controls.
+
+Preferences live in `settings.json`. `AutoMidiPlayer.db` stores the library, queue/playlist records, and per-instrument song settings. Your game, instrument, and keyboard definitions are editable JSON files in `Games` and `KeyboardLayouts`. See [[Getting Started|Getting-Started]] for paths and examples.
+
+The frontend calls the native backend rather than supplying a browser-only player. Running Vite by itself doesn't provide library, settings, or playback services; use the Tauri app for those.
 
 <a name='pipeline'/>
 
-# Playback Pipeline
+## Playback Pipeline
 
-At a high level:
+Here's the journey from a MIDI file to a note in your game:
 
-1. Song is loaded and MIDI tracks are parsed.
-2. Track filters and song settings are applied.
-3. For every note event, key offset and transpose are applied.
-4. Converted note is mapped to a key for the selected instrument/layout.
-5. Playback emits keyboard events at runtime.
-6. UI transport and queue state are updated continuously.
+1. Parse the file's tracks, tempo changes, notes, controllers, and program changes.
+2. Load your selected instrument/layout and the song settings saved for that context.
+3. Apply track choices, volume, optional note merging, and playback speed.
+4. At each note, use the current key offset, transpose mode, and any enabled timeline marker to find a playable pitch.
+5. In game mode, press the matching key or chord button. In Listen Mode, play the raw or adapted pitch through the software synthesizer.
+6. Release notes at the right time, update the player display, and move through the queue.
 
-Under the hood, note conversion happens in this order:
-
-```csharp
-private int ApplyNoteSettings(string instrumentId, int noteId)
-{
-    var instrumentKeyCount = Keyboard.GetNotes(instrumentId).Count;
-    var threshold = Settings.AutoCorrectThreshold;
-
-    noteId += instrumentKeyCount <= threshold
-        ? SongSettings.GetEffectiveKeyOffset(Queue.OpenedFile?.Song)
-        : SongSettings.KeyOffset;
-    return Settings.TransposeNotes && SongSettings.Transpose is not null
-        ? KeyboardPlayer.TransposeNote(instrumentId, ref noteId, SongSettings.Transpose.Value.Key)
-        : noteId;
-}
-```
+Tempo events turn MIDI ticks into time; playback speed changes how quickly that time passes. Key markers can change the offset and transpose mode mid-song. Seeking or resuming restores notes that should still be held, without replaying old taps or chord-button attacks.
 
 <a name='key-offset'/>
 
-# Key Offsets
+## Key Offsets and Automatic Detection
+
+<a name='base-vs-key'/>
+
+### Base Key vs Key Offset
+
+**Base Key** supplies a detected correction toward C. **Key Offset** is your extra semitone adjustment. These values are offsets, rather than the MIDI pitch number of a root note.
+
+When Smart transpose is selected and Auto Correct covers the instrument's key count:
 
 <a name='key-offset-flow'/>
 
-## Key Offset Flow
-
-When a MIDI note comes in, the player first applies the **effective key offset**.
-
-```csharp
-public static int GetEffectiveKeyOffset(int keyOffset, int? baseKeyOffset)
-{
-    if (baseKeyOffset is null)
-        return Math.Clamp(keyOffset, MinKeyOffset, MaxKeyOffset);
-
-    return Math.Clamp(baseKeyOffset.Value + keyOffset, MinKeyOffset, MaxKeyOffset);
-}
+```text
+effective offset = Base Key offset + Key Offset
 ```
 
-After that, the app tries to map the final note to a real key for the selected game + instrument.
+Otherwise AMP uses only Key Offset. For example, a D-major signature produces a base correction of `-2`. With your Key Offset at `+1`, the effective correction becomes `-1` while Auto Correct is active.
 
-<a name='key-offset-vs'/>
-
-## Base Key Offset vs Key Offset
-
-This is the most important part to avoid confusion:
-
-1. **Base Key Offset** (`Song.BaseKey`)
-    This is the detected or assigned song key center (root reference).
-
-2. **Key Offset** (`Song.Key`)
-   This is your per-song adjustment value.
-
-3. **Effective Key Offset**
-   This is what playback actually uses:
-    `Effective = BaseKey + KeyOffset` (when `BaseKey` exists).
-
-If `BaseKey` is `null` (legacy songs), `KeyOffset` behaves as an absolute value.
-
-Example:
-
-* `BaseKey = +2 (D3)`
-* `KeyOffset = -1`
-* `EffectiveKeyOffset = +1 (C#3)`
-
-For new songs, auto-detect usually sets `BaseKey`, and `KeyOffset` starts at `0`.
-
-Quick note:
-
-* In normal playback, the app uses `EffectiveKeyOffset` only when Smart transpose is selected and auto-correct is active; otherwise it uses `KeyOffset` only.
-* Listen mode uses the same conversion pipeline, but can optionally play unplayable notes when transpose is set to Ignore.
+An enabled key marker supplies its own offset for that segment instead. It can also override the song's transpose mode.
 
 <a name='auto-key-detection'/>
 
-## Auto-key Detection
+### Where the detected key comes from
 
-When **Auto Detect Base Key** is enabled, newly added songs can automatically get a detected song base key.
+With **Auto Detect Base Key** enabled, new imports first use a MIDI key signature when available. Otherwise AMP estimates the tonic using pitch-class profiles. A successful detection sets the base correction and starts the extra Key Offset at zero.
 
-Flow summary:
-
-1. Try MIDI key signature first.
-2. If missing, fall back to pitch-class profile analysis.
-3. Normalize detected tonic around C3-style signed offsets.
-4. Store result in `Song.BaseKey` and reset `Song.Key` to `0` (relative mode).
-
-Core detection flow:
-
-```csharp
-private static bool TryDetectSongKeyOffset(Melanchall.DryWetMidi.Core.MidiFile midi, out int keyOffset)
-{
-    if (TryDetectFromKeySignature(midi, out keyOffset))
-        return true;
-
-    return TryDetectFromPitchClassProfile(midi, out keyOffset);
-}
-```
-
-Apply to newly loaded songs:
-
-```csharp
-if (!ShouldAutoDetectSongKey(song))
-    return;
-
-if (!TryDetectSongKeyOffset(loadedFile.Midi, out var detectedKey))
-    return;
-
-song.BaseKey = detectedKey;
-song.Key = 0;
-```
-
-Why this matters: `BaseKey` becomes the song's center, and `KeyOffset` stays as your relative adjustment on top.
-Auto-correct uses this `BaseKey` as a pitch anchor for limited-range instruments when Smart transpose is selected.
+Studio's **Detect Key Changes** is a separate action. It reads key-signature changes or analyzes time windows to create timeline markers. Adding a song doesn't automatically fill its timeline with markers.
 
 <a name='auto-correct'/>
 
-# Auto-correct Pitch (Smart only)
+### Auto Correct threshold
 
-Auto-correction is a Smart transpose feature. It only runs when the song's transpose mode is set to **Smart**.
-It uses the detected `BaseKey` as a pitch anchor for instruments before Smart chooses playable notes.
+Auto Correct applies the base correction only in **Smart** mode when the instrument's playable key count is at or below the threshold. The bundled value is 24 keys, but existing settings can differ and the app can choose an initial threshold from available instruments. Set it to zero to disable the base correction.
 
-Auto-correct turns on when:
-
-1. Transpose mode is **Smart**.
-2. The instrument has <= the Auto Correct Threshold key count.
-3. The song has a non-zero `BaseKey` (detected or manually set).
-
-When active, note conversion applies the **effective** key offset (`BaseKey + KeyOffset`).
-When Smart is not selected, auto-correct is off and only the **relative** `KeyOffset` is applied.
-
-Why use the detected key for small instruments:
-
-* Small-range instruments (15-22 keys) can only play a narrow slice of a song.
-* If that slice is centered on C3 (no `BaseKey`), the whole song can sound sharp/flat.
-* Using the detected `BaseKey` recenters the slice, so Smart transpose keeps the melody closer to the intended pitch.
-
-Auto Correct Threshold:
-
-* Lives in **Settings > Player**.
-* Only applies when transpose mode is **Smart**.
-* Default is **22 keys**, so 15/21/22-key instruments are corrected while wide-range instruments (36/61/88) are not.
+This is useful for small diatonic instruments. It still can't give the game pitches it doesn't have, so listen to the adapted result and adjust when needed.
 
 <a name='transpose'/>
 
-# Transposition (Ignore / Up / Down / Smart)
+## Transposition
+
+AMP uses the pitches defined by the selected instrument:
 
 <a name='transpose-ignore'/>
-
-## Ignore
-No transposition is applied. Out-of-range handling depends on playback settings.
-
 <a name='transpose-up-down'/>
-
-## Up / Down
-If a note is out of instrument range, it is first octave-folded toward the playable range.
-If it is still not a playable note, it moves semitone-by-semitone in the selected direction until it matches.
-
-```csharp
-while (true)
-{
-    if (noteSet.Contains(noteId))
-        return noteId;
-
-    if (noteId < minNote)
-        noteId += 12;
-    else if (noteId > maxNote)
-        noteId -= 12;
-    else
-        noteId = direction switch
-        {
-            Transpose.Up => ++noteId,
-            Transpose.Down => --noteId,
-            _ => noteId
-        };
-}
-```
-
 <a name='transpose-smart'/>
 
-## Smart
-Smart mode tries to keep the musical feel better by choosing a note that is both playable and musically close.
+| Mode | What happens |
+|---|---|
+| **Ignore** | Apply the offset, then skip notes outside the playable range or missing from the instrument. |
+| **Up** / **Down** | Fold notes into range by octaves; skip a pitch if it still isn't available. These modes currently share this octave-folding behavior. |
+| **Smart** | Fold by octaves, keep an exact playable match, or choose a nearby playable note using the instrument's inferred scale. |
 
-When Smart is selected, auto-correct can apply for limited-range instruments so the detected `BaseKey` is applied
-before scale selection.
+Smart checks seven musical modes internally: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, and Locrian. It builds candidates from the instrument's playable pitches around the target note, then favors nearby pitches with a small octave penalty. You don't have to choose these modes yourself.
 
-Yes, Smart mode internally evaluates multiple scale modes:
+**Raw** Listen Mode keeps the original pitches. **Adapted** follows the instrument mapping, so notes can change or disappear where the game can't play them.
 
-```csharp
-private static readonly int[][] SmartModes =
-[
-    [0, 2, 4, 5, 7, 9, 11], // ionian (major)
-    [0, 2, 3, 5, 7, 9, 10], // dorian
-    [0, 1, 3, 5, 7, 8, 10], // phrygian
-    [0, 2, 4, 6, 7, 9, 11], // lydian
-    [0, 2, 4, 5, 7, 9, 10], // mixolydian
-    [0, 2, 3, 5, 7, 8, 10], // aeolian (minor)
-    [0, 1, 3, 5, 6, 8, 10]  // locrian
-];
-```
+<a name='note-timing'/>
 
-> [!IMPORTANT]
-> These are not user-selectable modes in the UI.
-> Smart mode automatically tests tonic + mode combinations and picks the best fit from note context.
+## Note Timing, Merging, and Chord Pads
 
-Selection step (simplified):
+- **Hold Notes** follows MIDI note lengths instead of tapping every note. With holds enabled, **Tap Threshold** can still turn short notes into taps; **Keypress Delay** sets the tap length. Playback speed is taken into account.
+- **Overlap behavior** handles another note arriving on an already-held key. Retriggering can add the configured repress gap so the game recognizes a fresh attack.
+- **Merge Notes** joins overlapping or nearby notes of the same pitch within the same track and MIDI channel. It keeps the first attack and furthest release, averaging the attack velocities. Repeated notes can sound quite different afterward, so try it on a song where it helps.
+- **Auto Chord** can replace a group of at least three note attacks with a game's chord button when their pitch-class set matches exactly within the detection window. It needs matching instrument `chordPads` and layout `chordKeys`. Chord replacement affects game output; the synthesizer still plays note pitches.
 
-```csharp
-for (var tonic = 0; tonic < 12; tonic++)
-{
-    for (var modeIndex = 0; modeIndex < SmartModes.Length; modeIndex++)
-    {
-        var score = 0.0;
-        foreach (var interval in SmartModes[modeIndex])
-            score += histogram[(tonic + interval) % 12];
-
-        if (score > bestScore)
-        {
-            bestScore = score;
-            bestTonic = tonic;
-            bestMode = modeIndex;
-        }
-    }
-}
-```
-
-High-level flow from `KeyboardPlayer.SmartTransposeNote(...)`:
-
-```csharp
-private static int SmartTransposeNote(IList<int> notes, HashSet<int> noteSet, int originalNote)
-{
-    if (noteSet.Contains(originalNote))
-        return originalNote;
-
-    var targetNote = FoldNoteIntoRangeByOctaves(originalNote, minNote, maxNote);
-
-    var (tonic, modeIndex) = DetectBestScale(notes, targetNote);
-    var scalePitchClasses = BuildScalePitchClassSet(tonic, modeIndex);
-
-    var scaleCandidates = notes.Where(note => scalePitchClasses.Contains(Mod12(note))).ToList();
-    var candidates = scaleCandidates.Count > 0 ? scaleCandidates : notes.ToList();
-
-    var best = candidates[0];
-    var bestScore = double.PositiveInfinity;
-
-    foreach (var candidate in candidates)
-    {
-        var targetDistance = Math.Abs(candidate - targetNote);
-        var octaveDistance = Math.Abs((candidate / 12) - (targetNote / 12));
-        var score = targetDistance + (octaveDistance * 0.15);
-
-        if (score < bestScore)
-        {
-            bestScore = score;
-            best = candidate;
-        }
-    }
-
-    return best;
-}
-```
-
-Why this feels more natural than simple up/down transposition:
-
-1. It first octave-folds extreme notes into the playable range.
-2. It estimates a best-fit scale/mode from current playable notes.
-3. It prefers notes inside that scale before falling back to all notes.
-4. It scores by pitch distance, with a small octave penalty to preserve contour.
-
-This helps avoid flattening dense passages into the very top or bottom playable notes.
+These settings change playback data without rewriting your MIDI file. Live MIDI input doesn't use song-only merging, Auto Chord, key offsets, or timeline markers.
 
 <a name='keypress-backends'/>
 
-# Keypress Backends (Windows APIs)
+## Game Keys and Focus
 
-The app provides two keypress backends from **Settings > Player**:
+The rewrite uses one shared native keyboard-output service. Windows, macOS, and X11 use Enigo; Wayland uses an authorized keyboard portal session. The old WPF SendInput/PostMessage selector doesn't support this implementation, and background window-message playback isn't available in the rewrite.
 
-1. **Direct Input (SendInput)** *(Default & Recommended)*
-   Uses the Win32 `SendInput` API via P/Invoke. It generates low-level hardware keyboard events (`INPUT` structures with `KEYBDINPUT`) containing virtual key codes and hardware scan codes. This is the fastest, lowest-latency path and works seamlessly with games using DirectInput or Raw Input.
-2. **Window Message (PostMessage)**
-   Sends Win32 `WM_KEYDOWN` and `WM_KEYUP` messages directly to the target window handle (`PostMessage(hWnd, ...)`). This bypasses the global Windows keyboard focus requirement and is useful for games that run in background/borderless windows or block global simulated hardware keystrokes.
+On Windows, macOS, and X11, AMP checks the selected game's process/window profile and foreground focus. It tries to activate the game before playing. Switching away pauses playback and releases its keys. An administrator-level Windows game may need AMP running at the same level. macOS needs Accessibility permission, and profiles that filter by window title may also need Screen Recording permission to read it.
 
-Practical note:
-
-* `Direct Input (SendInput)` should always be your first choice for games.
-* `Window Message (PostMessage)` is useful if your target game does not respond to injected global keystrokes.
-
-<a name='advanced-file-handling'/>
-
-# Advanced File Handling Scenarios
-
-This section documents the current advanced behavior for auto-scan, exclusions, duplicates, missing files, and realtime dialog refresh.
-
-## Scenario Matrix
-
-| Scenario | Trigger / Action | Result |
-|---|---|---|
-| New MIDI added in watched folder | Watcher gets a `Created` event (or user runs a manual scan) | App imports the file if it is not excluded and not already in the library by hash/path. |
-| MIDI deleted from watched folder | Watcher gets a `Deleted` event, then debounced scan runs | Song moves to Missing, is removed from active lists/queue, and duplicate or bad-file entries for that path are removed. |
-| MIDI renamed to non-MIDI extension | Watcher `Renamed` handler checks old and new path, then scans | Works like a delete for the old MIDI path; Missing/error lists are updated. |
-| Non-MIDI renamed to MIDI | Watcher `Renamed` event triggers scan | File becomes a new MIDI import option, if it passes exclusion and duplicate/hash checks. |
-| Configured MIDI folder renamed away (root folder name changed) | Parent-folder watcher sees rename/delete of the watched folder path, then debounced scan runs | Even if the configured path is temporarily missing, app still updates state, so songs from that folder move to Missing and are removed from active lists/queue. |
-| Configured MIDI folder renamed back to original path | Parent-folder watcher sees folder create/rename-back and sets up child watcher again | Auto-scan restores songs from disk (including same-hash Missing restore) with no manual refresh needed. |
-| Folder delete/rename under watched root | Watcher path filter allows directory events even if path no longer exists | Scan marks all songs in that folder subtree as Missing. |
-| Burst of file changes | Many watcher events happen in a short time | Debounce cancels older scans and runs only the newest scan. |
-| Manual song deletion from Song List (file still exists in MIDI folder) | User deletes song from library UI | File path is added to auto-import exclusion list (for files inside configured MIDI folder), song is removed from DB/lists, file stays on disk. |
-| Excluded file appears in "Removed but still in MIDI folder" | File exists on disk and is excluded | Appears in File Issues under "Removed but still in MIDI folder". |
-| Restore excluded file | User clicks Restore in File Issues | Exclusion is removed, file is imported back (if it still exists), and related Missing/duplicate entries are cleaned up. |
-| Delete excluded file from disk | User clicks Delete in File Issues and confirms | File is deleted from disk (if possible), exclusion is removed, and related Missing/duplicate/bad entries are refreshed. |
-| Missing song reappears at new path with same hash | Scan/import finds a hash match in Missing list | App restores the same song record with new path/hash, updates DB row, and removes it from Missing list. |
-| Duplicate discovered by file hash | New file hash matches an already imported track | Duplicate is tracked in duplicate conflict list instead of importing a second active song row. |
-| Duplicate dialog stays open while files change externally | File Issues dialog is open | Live timer refresh updates duplicate/Missing/removed sections while open, so stale data is reduced. |
-| Duplicate alternative file deleted while dialog is open | External delete removes one duplicate file path | Deleted duplicate entry is removed on refresh, so invalid choices no longer show. |
-| User selected duplicate entry but selected file no longer exists before apply | Dialog closes and duplicate apply runs | App falls back to the best available duplicate option in that group when possible. |
-| Current/original duplicate file is removed, alternatives still exist | Scan/dialog refresh runs fallback | App picks the best remaining option using filename similarity and keeps other alternatives in duplicate list. |
-| Current/original duplicate file removed and no alternatives remain | Scan/dialog refresh runs fallback | Duplicate group is removed; if original path was tracked in library, normal Missing flow applies. |
-| Remove one Missing entry from dialog | User clicks remove on one Missing row | DB rows with that path are removed safely, and the Missing UI entry is cleared. |
-| Remove one Bad MIDI entry from dialog | User clicks remove on one Bad MIDI row | Matching DB rows by path are removed and the Bad/Missing UI entries for that path are cleared. |
-| Remove All file errors | User clicks "Remove All" in File Issues | Missing and Bad rows are removed from DB by path and both lists are cleared in UI. |
-
-## Duplicate Fallback Rule
-
-When fallback is needed, the app chooses the candidate with the best filename similarity to the original path:
-
-1. Shared prefix length (higher is better)
-2. Shared filename token count (higher is better)
-3. Contains boost when one name contains the other
-4. Shorter filename-length difference as tie-breaker
-5. Alphabetical path order as final tie-breaker
-
-This is why fallback usually feels like "choose the closest file name".
-
-
-<a name='discovery-architecture'/>
-
-# Online MIDI & Discovery Architecture
-
-The Discovery subsystem allows the app to act as an integrated browser, preview engine, and downloader for remote MIDI repositories without requiring external web browsers or file managers.
-
-```
-┌────────────────────────────────────────────────────────┐
-│                   Discover View UI                     │
-│    (Search, Filter, Sort, Pagination, Account Drawer)  │
-└───────────────────────────┬────────────────────────────┘
-                            │
-              ┌─────────────┴─────────────┐
-              ▼                           ▼
-    ┌──────────────────┐        ┌──────────────────┐
-    │ NanoMidiProvider │        │ MidiShowProvider │
-    └─────────┬────────┘        └─────────┬────────┘
-              │                           │
-              │                 ┌─────────┴─────────┐
-              │                 ▼                   ▼
-              │        ┌─────────────────┐ ┌─────────────────┐
-              │        │ MidiShowAccount │ │ MidiShowAccount │
-              │        │      Pool       │ │      Store      │
-              │        └────────┬────────┘ └─────────────────┘
-              │                 │ (Failover / Quotas)
-              ▼                 ▼
-    ┌──────────────────────────────────────────────┐
-    │           Multi-Tier Caching Layer           │
-    │ (NanoMidiCache, JSON disk cache, Thumbnails) │
-    └──────────────────────┬───────────────────────┘
-                           │
-             ┌─────────────┴─────────────┐
-             ▼                           ▼
-    ┌──────────────────┐        ┌──────────────────┐
-    │ In-App Synth     │        │ Library Import   │
-    │ Preview Player   │        │ & DB Sync        │
-    └──────────────────┘        └──────────────────┘
-```
-
-## Provider Abstraction (`IOnlineMidiProvider`)
-The core provider interface unifies disparate remote MIDI repositories under a shared contract:
-* `FetchPageAsync(page, query, ct)`: Paginated queries with debounced search terms.
-* `GetDetailsAsync(item, ct)`: Fetches per-track breakdowns, duration, BPM, and channel maps.
-* `DownloadMidiAsync(item, ct)`: Retrieves the raw MIDI byte stream and track titles.
-* Capability flags like `RequiresAccount` and `SupportsTags` let the UI dynamically adjust filter controls and account drawers per provider.
-
-## Account Management & Rotation (`MidiShowAccountPool`)
-For providers that enforce download quotas or anti-scraping risk controls (like MidiShow):
-1. **State Machine**: Each account tracks a lifecycle state (`Idle`, `SigningIn`, `Active`, `Limited`, `RiskControlled`, `AuthFailed`, `NotActivated`).
-2. **Graceful Failover**: If an active account receives a quota limit (HTTP 403 / points depleted) or a risk-control verification challenge, `MidiShowAccountPool` immediately marks it in a cooldown state and seamlessly rotates the pending download to the next eligible account.
-3. **Encrypted Storage**: Credentials and session cookies are serialized and protected via `ProtectedData.Protect` (Windows DPAPI) bound to `DataProtectionScope.CurrentUser`. Plaintext passwords or session cookies are never written to disk unencrypted.
-
-## Audio Synthesizer Preview Pipeline
-Before adding a song to the local library:
-* When the user clicks **Preview**, the app requests the preview stream and loads it into `MidiPreviewPlayerViewModel`.
-* A lightweight software MIDI synthesizer plays the track through system audio output completely decoupled from the game input pipeline.
-* Transport controls (Play/Pause, Seekbar, Duration) synchronize directly with the visual card state.
-
-## Caching and Rate Limit Protection
-* High-frequency browsing and search operations query the local `NanoMidiCache` and response caches to avoid hitting third-party rate limits.
-* Image thumbnails are cached on disk and loaded asynchronously into virtualized cards.
-* An automatic cache cleaner enforces the user's `Max Cache Size` setting in Settings.
-
-## Track Preservation & DB Import
-When a track is imported via "Add to Songs":
-1. Downloaded bytes are parsed using `DryWetMidi`.
-2. Extracted track chunk names (`SequenceTrackNameEvent`) are preserved.
-3. The song is persisted into the SQLite database.
-4. Auto-detect routines run if `Auto Detect Base Key` is enabled, calculating the initial pitch anchor.
-
+Wayland works differently: the RemoteDesktop portal can't identify or activate your game. Game keys need the authorized session opened by selecting a MIDI device on **Instrument**. They go to whichever application has focus. Returning to AMP suspends output and pauses backing game playback; ending or revoking the session stops authorization. AMP doesn't treat XWayland's active-window state as reliable Wayland focus information.
 
 <a name='safety'/>
 
-# Playback Safety and Focus
+Song notes, song pedals, live input, and local previews keep separate ownership. Stopping one source releases its notes without cutting off another source still holding the same pitch or key. Panic and app exit clear active output. Games can still differ in how they handle simulated input and note releases.
 
-Playback behavior is designed to avoid uncontrolled input:
+<a name='advanced-file-handling'/>
 
-* Playback is scoped to intended usage context.
-* Switching away from target context can stop playback.
-* Listen mode and testing workflows allow pre-checking songs before use.
+## Library and File Changes
 
-See [[How To Use|How-To-Use]] and [[FAQ : General|FAQ-General]] for more guidance.
+Your library references MIDI files at their original paths. Folder scans look through `.mid` and `.midi` files, read their metadata, and compare paths and file hashes. Filesystem watchers wait for a burst of changes to settle before rescanning.
+
+| What changes? | What AMP does |
+|---|---|
+| A new valid MIDI appears in the scan folder | Imports it unless it's excluded or another existing file already has the same hash. |
+| A known file's contents change | Refreshes its hash, duration, and native BPM while keeping the song record. |
+| The same content moves and the old path no longer exists | Can update the existing record to the new path, preserving its identity and settings. |
+| Two existing files have identical contents | Lists the extra file as a duplicate for review. |
+| A file can't be parsed | Lists an invalid-file issue instead of treating it as playable MIDI. |
+| A referenced file disappears | Marks it missing and reconciles unavailable library and queue entries. |
+| You remove a song but leave its file in the scan folder | Excludes it from automatic reimport until you restore it through File Issues. |
+| You restore or delete a File Issues entry | Applies that entry's action. Deleting a source file requires confirmation. |
+
+Manual scans and File Issues help you recover if automatic watching isn't available. A permission or traversal error is reported rather than treated as an empty folder. Changing a file's contents can prevent restoration by its old hash.
+
+<a name='audio-and-live-midi'/>
+
+## SoundFonts and Live MIDI
+
+The software synthesizer uses SoundFonts for Listen Mode. Their order and **gap filling** determine which font supplies a preset. Bundled choices are GeneralUser GS and Roland GM. Custom fonts stay at their original paths: removing one from AMP unregisters it without deleting the source file. AMP watches for missing or restored fonts so the available stack can refresh.
+
+On **Instrument**, picking a MIDI device remembers your choice and connects automatically. AMP also tries the remembered device at startup and after Refresh when it is available. Select **None** to stop input. Listen Mode routes it to the synthesizer, while game mode uses exact pitches from your selected instrument. Live input handles velocity, Note Off, sustain, sostenuto, and soft pedal. Program changes, pitch bend, aftertouch, other controllers, and SysEx are ignored.
+
+You can play live alongside a backing song. Changing pages, minimizing, or closing to the tray doesn't end the session. A disconnected device releases its output. After reconnecting, reselect it or use Refresh to connect again. With Hold Notes enabled, live holds follow Note Off. The song Tap Threshold can't apply because the note's length isn't known until you release it.
+
+See the [native MIDI notes](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/docs/native-midi-input.md) for platform requirements and the real-device acceptance checklist.
+
+<a name='discovery-architecture'/>
+
+## Discovery Status
+
+**Discover** and **New Playlist** show under-construction screens in this rewrite. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
+
+For now, use local MIDI imports, folder scanning, and the queue. [[How to Use|How-to-Use]] walks through the available controls.

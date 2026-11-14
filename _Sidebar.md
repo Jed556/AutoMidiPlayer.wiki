@@ -6,6 +6,7 @@
 - [[Problem Statement|Home#problem]]
 - [[Principles|Home#principles]]
 - [[How does it work?|Home#how]]
+- [[Special Thanks|Home#special-thanks]]
 
 </details>
 
@@ -23,6 +24,7 @@
 - [[Build from source|Getting-Started#build]]
 - [[Add notes/keyboard mappings|Getting-Started#addding]]
 - [[Play your first song|Getting-Started#first-song]]
+- [[Platform requirements|Getting-Started#platforms]]
 
 </details>
 
@@ -33,7 +35,7 @@
 
 <b>[[Add songs|How-to-Use#add]]</b>
 
-<b>[[Discover Songs (Online MIDI)|How-to-Use#discover]]</b>
+<b>[[Discover (WIP in Rewrite)|How-to-Use#discover]]</b>
 
 <b>[[Song List & Edit|How-to-Use#song-list]]</b>
 
@@ -46,12 +48,15 @@
 - [[Speed Multiplier|How-to-Use#tuning-speed]]
 - [[Merge Notes|How-to-Use#tuning-merge]]
 - [[Hold Notes|How-to-Use#tuning-hold]]
+- [[Auto Chord|How-to-Use#play-chords]]
 - [[Reset to Defaults|How-to-Use#tuning-reset]]
 - [[Tips & Tricks|How-to-Use#tuning-tips]]
 
 </details>
 
 <b>[[Managing Tracks|How-to-Use#tracks]]</b>
+
+<b>[[Studio and Key Changes|How-to-Use#studio]]</b>
 
 <b>[[Piano Sheet|How-to-Use#sheet]]</b>
 
@@ -69,6 +74,7 @@
 - [[Selecting Keyboard Layout|How-to-Use#play-keyboard-layout]]
 - [[Listening|How-to-Use#play-listening]]
 - [[Note Settings|How-to-Use#play-notes]]
+- [[Pedal Bindings|How-to-Use#play-pedal-bindings]]
 - [[Schedule a Playback|How-to-Use#play-schedule]]
 - [[MIDI Devices|How-to-Use#play-midi-input]]
 - [[Let's Play!|How-to-Use#play-play]]
@@ -91,9 +97,11 @@
 
   [[Song Defaults|How-to-Use#settings-defaults]]
 
+  [[Audio and SoundFonts|How-to-Use#settings-audio]]
+
   [[Hotkeys|How-to-Use#settings-hotkeys]]
 
-  </br>
+  <br/>
 
   <details>
     <summary><b>[[Locations|How-to-Use#settings-locations]]</b></summary>
@@ -107,6 +115,8 @@
   [[Updates|How-to-Use#settings-updates]]
 
   [[Customization|How-to-Use#settings-customization]]
+
+  [[System and Tray|How-to-Use#settings-system]]
 
   [[Diagnostics & Debug|How-to-Use#settings-diagnostics]]
 
@@ -143,7 +153,11 @@
 
 <b>[[Advanced File Handling|How-it-Works#advanced-file-handling]]</b>
 
-<b>[[Discovery Architecture|How-it-Works#discovery-architecture]]</b>
+<b>[[Note Timing and Chord Pads|How-it-Works#note-timing]]</b>
+
+<b>[[SoundFonts and Live MIDI|How-it-Works#audio-and-live-midi]]</b>
+
+<b>[[Discovery Status|How-it-Works#discovery-architecture]]</b>
 
 <b>[[Playback Safety and Focus|How-it-Works#safety]]</b>
 
@@ -154,7 +168,7 @@
 <details>
   <summary><h2>[[FAQ General|FAQ-General]]</h2></summary>
 
-- [[Where does this project come from?|FAQ-General#supported]]
+- [[Where does this project come from?|FAQ-General#history]]
 - [[Cool name? Where did it come from?|FAQ-General#cool-name]]
 - [[Which games/instruments are supported?|FAQ-General#supported]]
 - [[How do I download songs in-app?|FAQ-General#discover]]

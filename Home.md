@@ -10,13 +10,12 @@
   </p>
 </div>
 
-A friendly MIDI to key player for in-game instruments made using C# and WPF with Windows Mica design. This project is originally forked from **[sabihoshi/GenshinLyreMidiPlayer][GenshinLyreMidiPlayer]** and was later detached into its own repository to enable multi-game support and introduce features that don’t fit the original Genshin Impact–only use design.
+A friendly MIDI-to-key player for in-game instruments, now built with **Svelte 5, Tauri v2, and Rust**. Load a song, pick the tracks you want, and let AMP handle the keys. You can also listen through your speakers or play along with a MIDI keyboard.
 
 <div align="center">
   <i>If you liked this project, consider <a href="CONTRIBUTING.md">contributing</a> or giving a 🌟 star. Thank you~</i>
 </div>
-</br>
-</br>
+<br/>
 
 <a name='what'/>
 
@@ -75,7 +74,7 @@ When building Auto MIDI Player, I focused on:
 ## How Does It Work?
 
 Auto MIDI Player works by:
-* You, loading a MIDI file (or discovering and downloading songs directly in-app) and exposing track-level controls.
+* Loading a local MIDI file and showing its tracks so you can choose what to play.
 * Applying per-song settings such as key, speed, transpose, and BPM.
 * Translating playable MIDI notes into instrument-specific keyboard mappings.
 * Scheduling note playback and sending keyboard input events to the target game window.
@@ -87,8 +86,16 @@ Alright, enough talk, let’s get you playing a song.
 Head over to **[[Getting Started|Getting-Started]]**.
 
 Already have the app?  
-Skip ahead to **[[How To Use|How-To-Use]]** for a full guide on playing songs.
+Skip ahead to **[[How To Use|How-to-Use]]** for a full guide on playing songs.
 
 And yeah—make sure to read the **[[Disclaimer|Disclaimer]]** before using the app 👀
+
+<a name='special-thanks'/>
+
+## Special Thanks
+
+This project started as a fork of **[sabihoshi/GenshinLyreMidiPlayer][GenshinLyreMidiPlayer]** [v4.0.5](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v4.0.5), then grew into its own multi-game app. Huge thanks to sabihoshi for the original work!
+
+Special thanks to **[Lunaferlone](https://github.com/Lunaferlone)** for helping with QA and testing. Thank you for helping make AMP better! 💖
 
 [GenshinLyreMidiPlayer]: https://github.com/sabihoshi/GenshinLyreMidiPlayer

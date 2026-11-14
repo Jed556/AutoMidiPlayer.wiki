@@ -1,17 +1,50 @@
-Well, technically, you *could* manually press the keys in-game, but that’s tricky. Let’s get you set up!
+This guide covers the Svelte 5, Tauri v2, and Rust rewrite on `rewrite-experimental`. Older stable releases use the Windows-only .NET/WPF app, so make sure the instructions match the version you're running.
 
 <a name='download'/>
 
 ## Get the App
 
-Download the latest release from the project [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page. You have several options:
-* **Installer** (`AutoMidiPlayer_<version>_setup.exe`): Guided installation with desktop and start menu shortcuts.
-* **Portable** (`AutoMidiPlayer_<version>_win-x64-portable.zip`): Recommended for a zero-install, standalone experience that includes all necessary runtimes. Extract it and run `AutoMidiPlayer.exe`.
-* **Framework-dependent** (`AutoMidiPlayer_<version>_win-x64-net-install.zip`): Compact package for systems that already have the .NET 10 Desktop Runtime installed.
+Start with the project's [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page and check the release notes. The rewrite's packaging workflow supports these options; the packages available depend on the release:
+
+| Platform | Package | What to do |
+|---|---|---|
+| Windows x64 | `AutoMidiPlayer_v<version>_windows-x64-setup.exe` | Run the installer. |
+| Windows x64 | `AutoMidiPlayer_v<version>_windows-x64-portable.zip` | Extract everything, then run `Auto MIDI Player.exe`. Keep the `resources` folder alongside it. |
+| macOS | DMG for Intel x64 or Apple silicon arm64 | Pick the one matching your Mac. |
+| Linux x64 | AppImage or deb | Pick the format suitable for your distribution. |
+
 
 > [!NOTE]
 > If you get a SmartScreen popup, click on "More info" and then "Run anyway"
 > The reason this appears is because the application is not signed. Signing costs money which can get very expensive.
+
+<a name='first-song'/>
+
+## Play Your First Song
+
+1. Finish the first-run setup. If AMP finds legacy data, review the migration choice before importing it.
+2. Use **Import MIDI** to choose `.mid` or `.midi` files, or set a MIDI folder in **Settings → Locations** for folder scanning.
+3. Pick your game, instrument, and keyboard layout. Open the same instrument in the game and check that its bindings match.
+4. Open **Tracks** and enable the parts you want. A melody track is a good starting point; every track in a full arrangement can get busy!
+5. Turn on **Listen Mode** to try it through your speakers. **Raw** plays the original pitches; **Adapted** previews pitches mapped to your selected instrument.
+6. Ready to play in-game? Turn Listen Mode off, open the game's instrument screen, and press Play. On Windows, macOS, and X11, AMP tries to focus your selected game and pauses when that game loses focus.
+
+**Discover** and creating playlists are still under construction in the rewrite. Local MIDI files are the way to get started.
+
+Head over to [[How to Use|How-to-Use]] for track controls, note timing, SoundFonts, live MIDI input, and more.
+
+<a name='platforms'/>
+
+## A Quick Platform Check
+
+AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean that the game itself is available or tested on every platform, though.
+
+- **Windows:** the current build requests administrator permission at launch. Game input needs the appropriate privilege level, including when the game itself runs as administrator.
+- **macOS:** allow AMP in **System Settings → Privacy & Security → Accessibility** for game keys. Profiles that match a window title may also need Screen Recording permission to read it. Listen Mode and MIDI device discovery don't require game key output.
+- **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
+- **Linux Wayland:** game keys need the XDG RemoteDesktop keyboard portal and an authorized MIDI input session opened by selecting a device on **Instrument**. The portal sends keys to whichever app has focus and cannot check that it's your game. Returning to AMP suspends output. Try X11 or Listen Mode if your desktop doesn't provide the portal.
+
+See the [native MIDI input notes](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/docs/native-midi-input.md) for platform details. Automated builds and tests don't replace checking a real MIDI device or desktop session.
 
 <a name='build'/>
 
@@ -19,137 +52,120 @@ Download the latest release from the project [Releases](https://github.com/Jed55
 
 <a name='requirements'/>
 
-### Requirements
-* [Git](https://git-scm.com) for cloning the project
-* [.NET 10.0](https://dotnet.microsoft.com/download) SDK or later
+### What you'll need
 
-#### Publish a single binary for Windows
-```bat
-git clone https://github.com/Jed556/AutoMidiPlayer.git
+- [Git](https://git-scm.com).
+- [Node.js](https://nodejs.org) 24 or later and [pnpm](https://pnpm.io). The project's pnpm version is recorded in `package.json`.
+- A stable [Rust](https://www.rust-lang.org/tools/install) toolchain. On Windows, use MSVC and the C++ build tools.
+- The [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS, including WebView2 on Windows or WebKitGTK on Linux. Linux also needs the ALSA, udev, X11, and keyboard development libraries listed in the repository's release workflow.
+
+### Build and run
+
+```bash
+git clone --branch rewrite-experimental https://github.com/Jed556/AutoMidiPlayer.git
 cd AutoMidiPlayer
+pnpm install --frozen-lockfile
 
-dotnet publish AutoMidiPlayer.WPF -r win-x64 -c Release --self-contained false -p:PublishSingleFile=true
+# Run the desktop app (Vite + Rust)
+pnpm dev
+
+# Start Vite alone (native app services still require Tauri)
+pnpm dev:frontend
+
+# Build native packages for your current platform
+pnpm build
 ```
-> For other runtimes, visit the [RID Catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) and change the runtime value.
 
-#### Build the project (not necessary if you published)
-```bat
-git clone https://github.com/Jed556/AutoMidiPlayer.git
-cd AutoMidiPlayer
+`pnpm dev:frontend` starts Vite alone for frontend development. The app's library, settings, and playback require the Tauri backend, so it isn't a standalone browser app. Use `pnpm dev` to try the working desktop app.
 
-dotnet build
+`pnpm build` builds packages for your current platform. Release naming, signing, updater manifests, and the Windows portable ZIP are handled separately by the release workflow and packaging scripts.
+
+For development checks, the project uses:
+
+```bash
+pnpm build:frontend
+cargo test --workspace --lib --locked
+node --test tests/*.test.mjs
 ```
 
-#### Publish the project using defaults
-```bat
-git clone https://github.com/Jed556/AutoMidiPlayer.git
-cd AutoMidiPlayer
-
-dotnet publish
-```
+Pick the checks relevant to your change. The [release workflow](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/.github/workflows/release.yml) and [native MIDI workflow](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/.github/workflows/native-midi.yml) show the platform build matrix.
 
 <a name='addding'/>
 
-## Add Notes/Keyboard Mappings
-The process for adding or adjusting notes and keyboard mappings has a few discrete steps. Below is a friendly checklist along with example snippets to help you get started.
+## Add Games, Instruments, or Keyboard Mappings
 
-1. **Create or select a game folder**
-   - Go to `AutoMidiPlayer.WPF/Core/Games/` and either open the existing game directory or create a new one with the game's name.
+Mappings are JSON files now! So you can customize your installed app without rebuilding it. To contribute a bundled mapping, edit the matching files under `src-tauri/resources/defaults/` in the source tree.
 
-2. **Prepare layout & instruments subfolders**
-   - In the game folder make sure you have two items:
-     * `KeyboardLayout.cs` – holds any custom key‑assignment maps.
-     * `Instruments` directory – contains one `.cs` file for each instrument.
-   - Look at `Heartopia/` or `Genshin/` for real examples; the structure is identical.
+### Find your config folders
 
-3. **Add or edit instrument config files**
-   - Inside `Instruments`, you can copy and paste an existing config (e.g. `Piano.cs`) and then adjust fields such as `game`, `name`, and the `notes` list.
-   - Specify additional `keyboardLayouts` if the instrument uses a different mapping.
+Use **Settings → Locations** to open **Games Folder** or **Keyboard Layouts**. They live under this application-data root:
 
-   ```csharp
-   public static readonly InstrumentConfig MyNewInstrument = new(
-       game: "MyGame",
-       name: "Special Harp",
-       notes: [ 60, 62, 64, 65, 67 ], // C4,D4,E4,F4,G4
-       keyboardLayouts: [ MyGameLayouts.QWERTY ]
-   );
-   ```
+| Platform | Application-data root |
+|---|---|
+| Windows | `%LOCALAPPDATA%\Jed556\AutoMIDIPlayer` |
+| macOS | `~/Library/Application Support/Jed556/AutoMIDIPlayer` |
+| Linux | `$XDG_DATA_HOME/Jed556/AutoMIDIPlayer`, or `~/.local/share/Jed556/AutoMIDIPlayer` when unset |
 
-4. **Create a keyboard layout (if necessary)**
-   - Edit `KeyboardLayout.cs` and add a `KeyboardLayoutConfig` with string entries for each note.
-   - Use plain strings like `"q"` for normal keys, `"^a"` for Ctrl+A, and `"^"` for the caret key itself.
-   - Use a single uppercase character like `"A"` when you want Shift+A. Shifted symbols like `"!"` also work through the character map.
-   - If the game has pre-composed chord keys, define them separately with `chordKeyStrokes`. These keys do not add entries to the one-key-per-note `keys` mapping.
+AMP fills in missing bundled files at startup without overwriting existing ones. It watches your active config folders for changes and reports malformed or duplicate definitions. If a save is malformed, an already loaded valid mapping is kept where possible; a deleted mapping becomes unavailable.
 
-      ```csharp
-      internal static readonly KeyboardLayoutConfig QWERTY = new(
-         name: "QWERTY",
-         keys: ["q", "w", "e", "r", "t", "y", "u"],
-         sustainKey: VirtualKeyCode.SPACE // Optional: define pedal keys
-      );
-      ```
+Stop playback and live MIDI input before editing, keep IDs unique, and back up your custom files before resetting configurations.
 
-   If you need a Ctrl modifier, keep the same `keys` array and prefix the note with `^` in the entry, for example `"^a"`.
+### 1. Add a game
 
-   For chord keys, pass the corresponding virtual keys in a separate `chordKeyStrokes` list. The `keyIndex` used by each chord must match its position in that list:
+Create `Games/My Game/game.json`:
 
-   ```csharp
-   internal static readonly KeyboardLayoutConfig QWERTYMelody = new(
-       name: "QWERTY (Melody)",
-       keys: ["a", "s", "d", "f", "g", "h", "j"],
-       chordKeyStrokes: [
-           new(VirtualKeyCode.VK_Q),
-           new(VirtualKeyCode.VK_W),
-           new(VirtualKeyCode.VK_E),
-       ]
-   );
-   ```
+```json
+{
+  "id": "my-game",
+  "displayName": "My Game",
+  "processNames": ["MyGame"],
+  "icon": "icon.png",
+  "defaultInstrument": "my-harp",
+  "defaultLayout": "MyGame_QWERTY"
+}
+```
 
-   Then declare the chords on the instrument with pitch classes (`0` = C, `2` = D, etc.). Pitch classes are octave-independent, so `[0, 4, 7]` matches any C-major chord:
+Put the optional icon in the same folder. `processNames` identifies the executable; an optional `windowNames` array limits matches to exact window titles. You may need different executable names on another OS. A game profile can't make a game accept simulated keys if the game doesn't support them.
 
-   ```csharp
-   chordPads: [
-       new("C", [0, 4, 7], keyIndex: 0),
-       new("G", [2, 7, 11], keyIndex: 1),
-       new("Am", [0, 4, 9], keyIndex: 2),
-   ]
-   ```
+### 2. Add an instrument
 
-5. **Register the game in `GameRegistry.cs`**
-   - Add a new `GameDefinition` entry to the `AllGames` list so the app knows about your game.  For example:
+Create `Games/My Game/Instruments/Strings/MyHarp.json`:
 
-   ```csharp
-   new GameDefinition(
-       id: "MyGame",
-       displayName: "My Game Title",
-       instrumentGameName: "MyGame",
-       imageResourcePath: "pack://application:,,,/Resources/MyGame.png",
-       processNames: ["MyGameExe"],
-       defaultExeName: "MyGame.exe",
-       defaultSearchPaths: [
-           @"C:\Program Files\MyGame\MyGame.exe",
-       ],
-       getLocation: () => Settings.MyGameLocation,
-       setLocation: v => Settings.Modify(s => s.MyGameLocation = v),
-       getIsActive: () => Settings.ActiveMyGame,
-       setIsActive: v => Settings.Modify(s => s.ActiveMyGame = v)
-   ),
-   ```
+```json
+{
+  "id": "my-harp",
+  "name": "My Harp",
+  "category": "Strings",
+  "layoutStyle": "genshin",
+  "keys": [[60, 62, 64, 65, 67, 69, 71]],
+  "supportedLayouts": ["MyGame_QWERTY"]
+}
+```
 
-<a name='first-song'/>
+`keys` contains rows of MIDI pitches (`60` is C4). Their order pairs pitches with the keyboard bindings, so it doesn't have to run from lowest to highest. A `null` cell leaves a visual gap. Pitches must be unique and between 0 and 127. A flat `notes` array also works for older rewrite configs. Categories can come from the instrument's subfolder.
 
-## Play Your First Song
+### 3. Add a keyboard layout
 
-You might be wondering… “so where’s the part where I actually play a song?” 😅  
-Don’t worry, this is it.
+Create `KeyboardLayouts/MyGame_QWERTY.json`:
 
-1. Add a song from a MIDI file (or explore the **Discover** tab to download one in-app).
-2. Enable only the tracks you want.
-3. Select target game, instrument, and keyboard layout.
-4. Adjust speed or transpose if needed.
-5. Press Play!
+```json
+{
+  "id": "MyGame_QWERTY",
+  "name": "QWERTY",
+  "keys": [["q", "w", "e", "r", "t", "y", "u"]],
+  "sustainKey": "Space"
+}
+```
 
-> No Preview yet
+Match the instrument and keyboard matrices by row and column. A flat key array also works. Binding examples:
 
-But if your song doesn’t sound quite right or isn’t playing properly, don’t worry, that’s normal at first.
-Head over to [[How To Use|How-to-Use]] to learn how to properly configure songs and get the best playback.
+- `q`: a normal key.
+- `Q` or `!`: Shift+Q or Shift+1.
+- `^a`: Ctrl+A. `^` by itself means the caret key (Shift+6).
+- `Space` or `Enter`: named keys.
+
+Optional pedal fields are `sustainKey`, `sostenutoKey`, and `unaCordaKey`. Pedal bindings belong to the layout, so every instrument using it shares them.
+
+For a game instrument with chord buttons, add `chordPads` to its instrument JSON and `chordKeys` to its layout in the same order. For example, `{ "name": "C", "pitchClasses": [0, 4, 7] }` pairs with the first chord key. These stay separate from individual note keys. The bundled Lingering Euphonia and Ukulele files are useful examples.
+
+See [[Support]] for bundled mappings and [[How it Works|How-it-Works]] for what happens during playback.

@@ -2,249 +2,180 @@
 
 # Basics
 
+This guide follows the Svelte/Tauri rewrite on `rewrite-experimental`. The latest stable release may still use the older interface and feature set. See [[Getting Started|Getting-Started]] for installation and first-run setup.
+
+Ready to play? Start with a local MIDI file, check the tracks in Listen Mode, then choose your game and instrument. You can fine-tune the arrangement as you go.
+
 <a name='add'/>
 
 ## Prepare and Add a Song
 
-You have two easy ways to get songs into the player:
-1. **Open Local MIDI Files**: Click the **+** button at the top-left or drag and drop `.mid` files directly into the player. To import entire folders automatically, configure your `Settings > Locations > MIDI Folder` (see [Locations](#settings-locations)).
-2. **Browse Online Repositories**: Head to the **Discover** view to find and download thousands of community songs directly in-app without downloading them from a browser.
+1. Use **Import MIDI** in **Songs** to select one or more `.mid` or `.midi` files.
+2. For a whole library, choose **Settings > Locations > MIDI Library Folder**, then scan the folder. Enable **Auto Scan MIDI Folder** to keep the library synchronized with file changes.
+3. Select a song, choose the tracks you want, and preview it in [Listen Mode](#listen).
+
+Imported songs retain a link to their MIDI files. Keep those files available when moving or backing up your library. Press the **File Issues** (Warning Button) in the title bar to inspect missing, invalid, or removed library entries and restore eligible entries.
 
 <a name='discover'/>
 
 ## Discover Songs (Online MIDI)
 
-Don't have MIDI files on hand? The **Discover** view lets you browse, search, preview, and download songs directly inside Auto MIDI Player.
-
-### Available Repositories
-The app supports multiple online providers, selectable from the repository dropdown:
-* **nanoMIDI**: A free, open community repository. Requires **no account**—you can browse, search, preview, and download tracks immediately with a single click. Displays BPM, uploader, views, download counts, and file size.
-* **MidiShow**: A vast repository featuring thousands of community-uploaded arrangements. You can freely browse and search without an account; downloading requires configuring one or more MidiShow accounts. Displays categories, tags, star ratings, play counts, and full track channel breakdowns.
-
-### Searching and Filtering
-* **Search Bar**: Search songs by title, artist, arranger, or keywords with instant debounced queries.
-* **Categories**: When using MidiShow, filter results by genre (Anime/Game music, Pop, Classical, etc.).
-* **Sorting**: Sort listings by *Newest*, *Oldest*, *Downloads*, or *Most viewed*.
-
-### In-App Synthesizer Preview
-Before downloading a song or adding it to your library, click the **Preview** button on any song card. Auto MIDI Player uses its built-in software synthesizer to stream an audio preview directly in the app. You can monitor playback with the interactive progress bar and seek to any part of the song without sending inputs to any game.
-
-### Song Details and Track Breakdown
-Click on any song card to expand its detailed breakdown accordion:
-* Duration, BPM, note count, and file size.
-* Full track list detailing track numbers, MIDI channels, instruments/programs, and note density.
-* Tags, uploader notes, and rating distribution.
-
-### One-Click Library Import
-When you find a song you like, click **Add to Songs** (or the download button). Auto MIDI Player will:
-1. Download the MIDI file securely.
-2. Preserve original MIDI track names and metadata.
-3. Automatically import the track into your local song library and database.
-4. If configured, apply your [Song Defaults](#settings-defaults) and auto-detected base key.
-
-### Multi-Account Management (MidiShow)
-For MidiShow downloads, click the account icon at the top right of the Discover page to open the account management panel:
-* **Multiple Accounts**: Add multiple MidiShow accounts (via username/password or by importing browser session cookies).
-* **Automatic Failover**: When an account reaches its daily download quota or encounters temporary risk-control limits, the download engine automatically rotates to the next healthy account in your pool.
-* **Live Health Monitoring**: Real-time statuses for each account (*Active*, *Limited*, *RiskControlled*, *AuthFailed*, *NotActivated*).
-* **Security**: All credentials and tokens are encrypted locally on your computer using Windows Data Protection API (DPAPI).
-
-
+**Discover** currently shows an under-construction page in the rewrite. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI files using your browser and import them locally.
 
 <a name='song-list'/>
 
 ## Song List
 
-Already added a song? Check out the song list.
+Use **Songs** to search your library and load, play, queue, edit, or remove songs. Song edits are saved per song; changing one song does not retune the rest of the library.
 
-1. Select a song to load its settings.
-2. Remove songs you no longer need.
-3. Edit per-song settings without affecting others.
+The edit dialog also lets you keep different playback settings for each instrument. **Save** applies them to the selected instrument; open its arrow menu to save for the whole game or all games instead. Song details such as title, artist, and album are shared across these choices.
 
-> No Preview yet
+Sort by custom order, title, artist, date added, or duration. To drag songs into a custom order, select **Custom** and clear the search filter. The library remembers that order. Removing a song from the library does not delete its original MIDI file.
 
 <a name='tuning'/>
 
 ## Let's Tune It
 
-To get the best sound, you might need to adjust some settings based on your MIDI file and instrument.
+Start with one melodic track and preview the result using the selected game instrument. A small change can make a big difference, so try one setting at a time. You can edit song settings from the song's edit dialog or the **Studio > Song Settings** panel.
 
 <a name='tuning-transpose'/>
 
 ### Transposition
-Transpose to match instrument range.
 
-**Smart Transpose** uses auto-correct pitch for instruments at or below the Auto-Correct Threshold in Settings.
-when it kicks in. When it does, the detected `BaseKey` is used as a pitch anchor.
-
-> No Preview yet
+Choose **Ignore**, **Up**, **Down**, or **Smart** to control how notes are fitted to the instrument's playable pitches. **Ignore** leaves incompatible pitches unplayed in game output. **Smart** adapts notes to the selected instrument; compact instruments can also use pitch auto-correction according to the **Auto Correct Threshold** in Settings.
 
 <a name='tuning-key-offsets'/>
 
 ### Key Offsets
-Adjust the song's key or pitch. **Base Key Offset** sets the song's detected key center, while **Key Offset** is the quick per-song tweak you can change from the [Control Panel](#controls).
 
-When transpose is set to Smart, the Auto-Correct Threshold decides whether the app uses
-`BaseKey + KeyOffset` as an auto-corrected pitch anchor for instruments.
+**Key Offset** is the song's pitch adjustment. **Base Key Offset** provides the pitch anchor used by auto-correction when **Smart** transpose is selected and the instrument's key count is at or below the configured threshold. Outside that case, the normal key offset is used without the base-key shift.
 
-More details in [[How it Works|How-it-Works#base-vs-key]].
-
-> No Preview yet
+Use **Auto Detect Base Key** for new songs or edit the base key yourself. See [[How it Works|How-it-Works#base-vs-key]] for the pitch-processing details.
 
 <a name='tuning-bpm'/>
 
 ### BPM Adjustments
-Set custom BPM where needed for stable timing.
 
-> No Preview yet
+A song's BPM override changes playback tempo relative to its detected native BPM. Reset the override to return to the MIDI file's tempo. The **Speed** multiplier applies on top of this adjustment.
 
 <a name='tuning-speed'/>
 
 ### Speed Multiplier
-Adjust the overall speed of the playback.
 
-> No Preview yet
+Use **Speed** in the bottom control panel or song settings to slow down or speed up playback. Slowing a song can make dense passages easier to inspect and easier for a game to register.
 
 <a name='tuning-merge'/>
 
 ### Merge Notes
-Combine notes that are close together for cleaner playback.
 
-> No Preview yet
+**Merge Notes** joins overlapping or closely separated notes of the same pitch within the same MIDI track and channel. **Tolerance** sets the maximum gap between them. The first attack and the latest release are kept, so repeated attacks may become one longer note.
+
+Try this with repeated or fragmented notes, then compare the result in-game. It changes playback preparation without rewriting your MIDI file.
 
 <a name='tuning-hold'/>
 
-### Hold Notes
-Hold keyboard keys matching how notes are held.
+### Hold Notes and Tap Threshold
 
-> No Preview yet
+With **Hold Notes** off, notes use short key presses controlled by **Settings > Player > Keypress Delay**. With it on, notes longer than **Tap threshold** are held for their MIDI duration; notes at or below the threshold still use short presses. Classification takes playback speed into account.
+
+A threshold around **400–460 ms** is a suggested starting point. Adjust it for the game and arrangement: each game's instruments respond differently to held keys.
 
 <a name='tuning-reset'/>
 
 ### Reset to Defaults
-Quickly revert all settings to their original state.
 
-> No Preview yet
+In the song edit dialog, **Reset Defaults** restores the values you opened the dialog with and refreshes the base key: it rescans when **Auto Detect Base Key** is enabled, or clears the key offsets when it is disabled. Review the result and use **Save** to keep it. **Cancel** closes the dialog without saving your draft.
 
-You can set defaults for songs in the settings.
-
-The **Base Key Offset** setting default is determined by `Settings > Auto Detect Base Key`, see this in [Settings view](#settings-auto-detect-base-key).
+**New Song Defaults** in Settings controls newly imported songs. You can still edit existing songs individually.
 
 <a name='tuning-tips'/>
 
 ### Tips for Tuning
 
-1. Try adjusting transposition first to fit the instrument's range.
-2. Use key offsets to fix pitch issues to make the song sound correct by ear.
-  * For me, an instrument with a limited range like the **Heartopia Lute** sounds better when I use the **Auto Detect Base Key** feature along with a `Smart` transpose mode.
-  * And for the **Roblox Piano**, I usually leave the **Base Key Offset** at 0 and just set the transpose mode to `Up` or `Smart` to avoid obvious pitch changes.
-3. Adjust BPM or speed multiplier if the timing feels off. These usually don't need to be changed.
-4. Some songs sound better when merged, check out the Hold Notes example from the OG ([GenshinLyreMidiPlayer #4](https://github.com/sabihoshi/GenshinLyreMidiPlayer/issues/4))
-5. Use Hold Notes for instruments that support sustained notes, like Sky instruments with the 𝄐 (Fermata) logo ...or if you just want to see the keys being held like a real piano.
-6. Toggle tracks in [Tracks view](#tracks) on and off to find the best combination of parts for your song and instrument. Sometimes less is more!
-7. Don't be afraid to experiment with settings to find what sounds best for your specific song, instrument, and playing style.
+1. Choose the correct game, instrument, and keyboard layout before judging the result.
+2. Start with the main melody; add accompaniment tracks one at a time.
+3. Compare **Smart** with **Up** or **Down**, then adjust the key offset by ear.
+4. Test Hold Notes, tap threshold, and merging on a short passage before using them throughout a song. Some songs sound better when merged, check out the Hold Notes example from the OG ([GenshinLyreMidiPlayer #4](https://github.com/sabihoshi/GenshinLyreMidiPlayer/issues/4))
+5. Compare the adapted Listen Mode preview with actual game playback. SoundFont audio helps with preparation, but the game's own sounds and timing determine the final result.
 
 <a name='tracks'/>
 
 ## Manage Tracks
 
-In this view, you can enable or disable individual MIDI tracks to control which parts of a song get played. You’ll also see useful stats for each track such as playable notes, total notes, black keys, average duration, and frequency to help decide what to include. The total count of playable notes across all tracks gives a sense of the song's overall complexity.
+**Tracks** shows each MIDI track and its musical statistics. Enable the parts you want and mute noisy, redundant, percussion, or incompatible parts. You can change track selection during playback and use the Studio sidebar to mute or solo individual tracks.
 
-A rule of thumb is to:
-1. Enable only musical parts you want to hear.
-2. Disable noisy, redundant, or incompatible tracks.
-3. You can adjust tracks in real time while previewing to get the sound just right.
-
-> No Preview yet
+Track volume affects synthesized playback. Game output uses keyboard events, so a game's instrument may not respond to MIDI velocity or volume in the same way as a synthesizer.
 
 <a name='studio'/>
 
 ## Studio View
 
-The **Studio** view is an interactive workspace for inspecting and preparing a song before playback. Open a song from your library or queue, then select **Studio** from the navigation.
+Open a song and select **Studio** to inspect its notes on a piano roll.
 
-### Piano Roll
-
-The piano roll displays the song's MIDI notes on a timeline:
-
-* Scroll through the song and zoom the timeline to inspect dense or fast passages.
-* Follow the playhead while the song is playing.
-* Click or scrub on the piano roll to jump to a specific position.
-* Use the keyboard guide and note highlighting to compare the MIDI notes with the selected instrument's playable range.
+* Scrub the timeline, zoom, and follow or unlock the playhead to inspect a passage.
+* Use the display-mode selector to inspect automatic output adaptation, transposition, note-duration modifiers, or song defaults.
+* Use the **Tracks**, **Song Settings**, and **Timeline Markers** panels to prepare the song without leaving Studio.
 
 ### Key Changes
 
-Use the timeline controls to add key-change markers when a song modulates during playback. Markers can be selected, edited, or removed. When available, key changes can also be detected from the MIDI file automatically. The active key is shown in the Studio header and is used when the song is played from that point.
+Add a key-change marker at the playhead, update its key offset, or select and remove an existing marker. You can also detect key changes from the MIDI file. Enable **Key Change Markers** to apply them during playback; the Studio header identifies the active pitch setting.
 
-### Tracks and Song Settings
+Markers and song settings are saved with the song. They do not modify the source MIDI file.
 
-The **Tracks** drawer provides the same per-track enable/disable controls as the Tracks view. The **Song Settings** drawer provides quick access to key offset, playback speed, transpose mode, Hold Notes, and **Auto Chord Detection** without leaving the piano roll.
+![Studio walkthrough: key-change markers, side-panel settings, timeline scrubbing, and marker tools](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-studio-annotated.svg)
 
 <a name='sheet'/>
 
 ## Piano Sheet
 
-The **Piano Sheet** view turns any loaded song and its enabled tracks into a clean, human-readable text notation sheet mapped specifically to your selected instrument and keyboard layout.
+**Piano Sheet** generates text notation for the loaded song's enabled tracks using the selected instrument and keyboard layout.
 
-It's perfect if you want to:
-* Learn to play songs manually on your keyboard.
-* Share readable song sheets with friends or in Discord communities.
-* Study the rhythmic spacing and chord patterns of complex songs.
+* **Delimiter** controls rhythmic spacing; the default is `·`. Each delimiter represents a sixteenth-note step before shortening.
+* Simultaneous keys appear in brackets, such as `[QET]`.
+* **Bars** and **Beats** set line grouping, and **Shorten** reduces spacing.
+* The layout selector changes the active keyboard mapping.
+* **Legend** explains the notation and lists the current key-to-note bindings, including modifiers.
+* **Copy** copies the generated text to the clipboard. **Reset** restores the formatting defaults.
 
-### Formatting Options
-* **Delimiter**: Sets the character used to separate simultaneous notes / chords (default is `_`).
-* **Bars & Beats**: Controls the length and rhythmic split grouping per line so the sheet reads like traditional music measures.
-* **Shorten Factor**: Condenses extended rests or blank spaces for easier reading.
-* **Layout Mapping**: The sheet dynamically updates whenever you switch keyboard layouts (e.g., QWERTY, QWERTZ, AZERTY, or special instrument grids).
+The sheet highlights notes during playback, so you can follow along. Open the legend if a symbol looks unfamiliar, then use **Copy** when you are happy with the sheet.
 
-### Exporting
-Click the **Copy** button to copy the entire generated sheet text to your clipboard for instant sharing or saving.
-
-> No Preview yet
+![Piano Sheet walkthrough: delimiter and layout, grouping, symbol legend, and copying the result](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-sheet-annotated.svg)
 
 <a name='listen'/>
 
 ## Use Listen Mode
 
-Before jumping into the game, try Listen Mode to preview your song and make sure it sounds right. This mode plays the MIDI file through your computer’s speakers without sending any keyboard input to the game. It’s perfect for checking your track selection, key mapping, and timing before you start playing in-game.
+The headphones button in the bottom control panel toggles **Listen Mode**. Enabled, it plays through your device's speakers instead of sending game keys. Choose the synthesis mode under **Settings > Audio Synthesizer**:
 
-> No Preview yet
+* **Game Preview** adapts pitches to the selected instrument. **Play In-Game Durations** also applies Hold Notes, Tap threshold, and Keypress Delay; turning it off keeps MIDI note durations.
+* **Full Chromatic** plays original MIDI pitches for comparison with the adapted arrangement.
+
+Both modes use the configured SoundFonts. See [Audio and SoundFonts](#settings-audio) for changing sounds and fallback priority. A SoundFont preview does not reproduce a game's audio engine exactly, and Auto Chord's chord-pad substitution applies to game key output.
 
 <a name='queue'/>
 
 ## Use the Queue
 
-In the **Queue** view, you can:
-* Add or remove multiple songs to the queue for continuous playback.
-* Rearrange song order with drag-and-drop. *(Currently bugged, fix coming soon!)*
-* Similar to the song list, you can also edit per-song settings and remove songs in the **[Song List view](#song-list)**.
+Add songs from the library to the **Queue** for continuous playback. In the Queue view, you can play entries, edit their song settings, remove selected songs, or clear the queue. Queue removal leaves the library entries and MIDI files available.
 
-> No Preview yet
+Drag entries to rearrange playback order. Clear the queue's search filter before reordering. Use **Next**, **Previous**, **Shuffle**, and the loop control to choose how the queue plays.
 
 <a name='controls'/>
 
 ## Control Panel
 
-No matter which **view** you're in, the control panel is always there for quick access to playback controls and song settings.
+The bottom control panel remains available while you navigate:
 
-If you play music, you already know how a control panel works, but here’s a quick refresher:
+* **Play/Pause** starts or pauses the current song.
+* **Next/Previous** navigates the queue.
+* **Loop** cycles between off, repeating the queue, and repeating one song.
+* **Shuffle** changes queue playback order.
+* The **seek bar** moves to a different point in the song.
+* **Listen Mode** switches between local audio and game key output.
+* **Key Offset**, **Speed**, and **Transpose** adjust the active song.
+* **Pedals** enables or disables pedal events. Hover to view sustain, sostenuto, and soft-pedal activity.
 
-* **Play/Pause** buttons start or pause playback.
-* **Next/Previous** buttons moves between songs in the queue.
-* **Loop** button cycles between looping the current song, the entire queue, or just stopping as soon as the queue ends.
-* **Shuffle** button randomizes the order of songs in the queue for a fresh listening experience.
-* **Seek bar** lets you jump to a specific point in the song.
-
-> No Preview yet
-
-Here's some bonus accessibility buttons for you:
-* **Listen Mode** button quickly switches to previewing songs or sending keypresses.
-* **Key offset** dropdown adjusts pitch without going into song settings.
-* **Speed Up/Down** dropdown adjusts playback speed on the fly.
-* **Transpose** dropdown shifts the song up, down, or smartly for better instrument compatibility.
-* **Pedal Button** toggles pedal input on or off. Hover over it to see a real-time indicator of which pedals are currently held during playback.
-
-> No Preview yet
+Supported operating-system media controls and the tray menu also provide playback actions while the app is minimized.
 
 <a name='play'/>
 
@@ -254,101 +185,89 @@ Here's some bonus accessibility buttons for you:
 
 ### Selecting Game
 
-Pick your target game at the bottom left. Running games show as "Running" and aren’t greyed out, so you know which one is ready for playback.
-
-> No Preview yet
+Choose the target game with the game selector at the bottom left. Running games aren’t greyed out. Open the instrument interface in the game before starting playback.
 
 <a name='play-instrument'/>
 
 ### Selecting Instrument
 
-Instruments are grouped by game, make sure to select your target game first so instruments are displayed for that game, then choose the instrument you want to play.
+Select the instrument in **Instrument**. The available instruments depend on the selected game. Use the **In-game** and **Piano** stage controls to inspect the game layout and chromatic piano representation where available.
 
-> No Preview yet
+![Instrument walkthrough: instrument and layout selection, pedal controls, scheduling, and MIDI input](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-instrument-annotated.svg)
 
 <a name='play-keyboard-layout'/>
 
 ### Keyboard Layout
 
-Choose the keyboard layout you use in-game. This ensures the MIDI notes are mapped to the correct keyboard keys for accurate playback. Each instrument has a collection of supported keyboard layouts, so some layouts may not be available for certain instruments.
+Choose the layout that matches your in-game bindings. This is a good first thing to check if the notes sound wrong! Available layouts depend on the instrument. Check the displayed keys before playing, especially when the game uses Shift or Ctrl modifiers or a regional keyboard layout.
 
-> No Preview yet
+For custom game, instrument, and keyboard configuration, see [[Getting Started|Getting-Started]].
 
 <a name='play-pedal-bindings'/>
 
 ### Pedal Bindings
 
-Some instruments support three MIDI pedal controls:
+Supported instruments can map these MIDI controls to game keys:
 
-* **Sustain** (Damper, MIDI CC 64) holds notes while the pedal is active.
-* **Sostenuto** (MIDI CC 66) holds notes selected by the game while the pedal is active.
-* **Una Corda** or **Soft** (MIDI CC 67) activates the instrument's soft-pedal effect.
+* **Sustain / Damper** — CC 64.
+* **Sostenuto** — CC 66.
+* **Soft / Una Corda** — CC 67.
 
-To configure them:
+Choose the game, instrument, and layout, then click the gear beside **Pedals** in the Instrument footer. Record each game's pedal key in **Pedal Bindings**. Edits save immediately; **Clear** removes a binding, and **Reset** restores the bundled pedal bindings for that layout.
 
-1. Select the game, instrument, and keyboard layout.
-2. Open the instrument settings and find **Pedal Bindings**.
-3. Use each key field to press or enter the key used by the game for **Sustain**, **Sostenuto**, and **Una Corda**.
-4. Use the toggle in the section header to enable or disable pedal playback for the instrument.
-5. Use **Reset** to restore the default bindings and instrument pedal setting.
-
-The **Pedal** button in the control panel enables or disables pedal events for the current playback. Its live indicator shows the soft, sostenuto, and sustain pedals while a MIDI file is playing. Pedal controls are disabled when the selected instrument does not support them.
-
-> No Preview yet
+Bindings belong to the keyboard layout and are shared by instruments using that layout. Resetting pedal bindings preserves other layout fields. The Pedals toggle controls whether pedal events are enabled; the bottom player button provides the same playback toggle and a live activity display. These controls are disabled for instruments without pedal support.
 
 <a name='play-chords'/>
 
 ### Chord Support
 
-Some game instruments expose keys that play a complete chord. Auto MIDI Player can match simultaneous MIDI notes to those pre-composed game chords instead of pressing each note individually.
+For instruments with configured chord pads, enable **Auto Chord** in the Instrument footer or song settings. Adjust the onset tolerance beside the footer toggle to group MIDI notes that begin slightly apart.
 
-1. Select an instrument that supports chord pads.
-2. In the instrument settings, open **Auto Chord** and enable **Detect and play chords**.
-3. Adjust the **Chord onset tolerance (ms)** if the MIDI file's notes start slightly apart. A larger tolerance groups notes that begin within that interval.
-4. Start playback or use the Studio view to verify the detected chords.
+The detector compares pitch classes across enabled tracks with the instrument's supported chords. A match can press a game's chord pad instead of its individual notes, including supported inversions or octave arrangements. Unmatched notes use the normal mapping. The toggle is unavailable when the instrument has no chord pads.
 
-Chord detection matches the notes' pitch classes, so the same chord can be recognized across octaves and inversions when it is supported by the instrument. Notes that do not match a configured chord continue to use the normal keyboard layout mapping.
+Auto Chord is a song-playback feature; test its effect in the game. Increasing tolerance can combine attacks you intended to hear separately.
 
 <a name='play-listening'/>
 
 ### Listening
 
-This section is for testing and previewing songs before playing them in-game.
-
-Listen Mode plays the MIDI file through your computer’s speakers without sending any keyboard input to the game. It’s perfect for checking your track selection, key mapping, and timing before you start playing in-game. Turn this off when you're ready to play in-game.
-
-Sometimes I would like to hear the sound of all MIDI notes so I added the toggle to play unplayable notes when transposition is set to ignore, you can turn this off if you want to only hear the playable notes.
-
-> No Preview yet
+Turn on the headphones button before pressing Play to preview locally. Select **Game Preview** for an adapted arrangement or **Full Chromatic** to compare the source pitches. See [Listen Mode](#listen).
 
 <a name='play-notes'/>
 
 ### Notes
 
-The Notes section exposes the same per-song note settings you’ll find in the Song List view’s edit dialog, but with the advantage of adjusting them quickly while previewing or even during playback to get the best sound.
-
-Don't forget the tips on using these settings in the [Tuning section](#tuning).
-
-> No Preview yet
+Use the song edit dialog or **Studio > Song Settings** for per-song note, timing, and transposition controls. The Instrument footer provides quick Auto Chord and pedal controls. See [tuning](#tuning) for how those settings affect playback.
 
 <a name='play-schedule'/>
 
 ### Schedule a Playback
 
-Optionally, set a specific start/stop time for your song.
+Open **Schedule** in the Instrument footer and enter a local time in 24-hour format. **Start Timer** captures the action at the time you arm it:
 
-> No Preview yet
+* If a song is playing, the timer will **pause** playback.
+* If playback is paused, the timer will **play** the loaded song or available queue. A playable song is required.
+
+A time that has already passed is scheduled for the next day. The countdown continues when you navigate to another page, and **Cancel** cancels it. Leave the app running; the timer is a session timer and is not restored after exit. Game output still requires the usual platform permissions and game-focus conditions.
+
+![Scheduled playback walkthrough: local time, Now, Start Timer, and reopening the timer](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-schedule-annotated.svg)
 
 <a name='play-midi-input'/>
 
 ### MIDI Device Input
 
-If you have a physical MIDI keyboard or controller, you can use it to trigger key presses in the game. This is great for live performances or testing specific parts of a song.
+Connect a MIDI keyboard or controller and choose it from **MIDI Input** in the Instrument footer. Selecting a device starts input automatically. **Refresh Devices** rescans ports and retries the selected available device; selecting **None** disconnects it. The selected device is remembered and available selections are started when the app initializes.
+
+* In **Listen Mode**, the controller plays the SoundFont synthesizer. Full Chromatic uses original pitches; Game Preview uses the selected instrument's exact playable pitches.
+* With Listen Mode off, it sends the selected instrument's mapped game keys. Live input uses exact pitches rather than the song's key offsets, markers, or Smart transpose.
+* **Hold Notes** uses MIDI Note Off to end live holds. With Hold Notes off, live notes use Keypress Delay. The tap threshold does not apply to live input because future note lengths are unknown.
+* Velocity and sustain, sostenuto, and soft pedals are supported. Program changes, pitch bend, aftertouch, other controllers, and SysEx are ignored.
+* You can play along with a backing song. Navigating, minimizing, or hiding the app in the tray keeps an active input session running. Disconnecting a device, Panic, or exiting releases its notes.
 
 > [!NOTE]
 > I don't have a MIDI device to test this feature, so it may be buggy. If you have one and want to help test or improve this feature, contributions are welcome! 💖
 
-> No Preview yet
+On Windows, macOS, and Linux X11, keep the selected game in the foreground for game output. macOS may request Accessibility access. Wayland uses the desktop's keyboard-sharing portal: approve it when requested, keep the intended game focused, and return to AMP or end the desktop session to suspend output. See [[FAQ General|FAQ-General]] for platform troubleshooting.
 
 <a name='play-play'/>
 
@@ -362,9 +281,9 @@ What? you already forgot? No worries, here's a link to the [Control Panel](#cont
 
 # Settings
 
-Here, you can configure global settings that affect how the app behaves during playback and in general.
+Use the Settings navigation to jump between Player, Audio, Hotkeys, New Song Defaults, Style, System, Updates, Locations, Storage, Crash Reporting, Alerts, and Debug.
 
-<a name= 'settings-player'/>
+<a name='settings-player'/>
 
 ## Player
 
@@ -374,140 +293,123 @@ These are advanced playback options applied globally.
 
 ### Auto Enable Listen Mode
 
-You can toggle **Auto Enable Listen Mode** to automatically preview songs when a game isn't running. Great for quick previews, saving you those precious clicks.
+Enable this to preview songs locally when the selected game is not running. Check the headphones button before playing to confirm the active output mode.
 
+<a name='settings-auto-detect-base-key'/>
 <a name='settings-auto-detect-default-key'/>
 
 ### Auto Detect Base Key
-You can also toggle **Auto Detect Base Key** to automatically set the best song base key for newly added songs. This helps improve how out-of-range notes are remapped, especially for instruments with limited range.
 
-This detected base key is also used for **auto-correct pitch** when Smart transpose is selected and the instrument is at or below the Auto Correct Threshold.
-
-> [!NOTE]
-> You can override this by editing a song's base key offset in the queue or song list views.
-> Resetting a song will set its base key offset back to 0 if this setting is disabled.
+Under **New Song Defaults**, enable this to detect the base key when importing songs or resetting song settings. You can override the saved base key in a song's settings.
 
 <a name='settings-auto-correct-threshold'/>
 
 ### Auto Correct Threshold
-Controls which instruments use auto-correct pitch when Smart transpose is selected.
-If transpose is not Smart, auto-correct is off.
 
-* Instruments with key counts **<= the threshold** use `BaseKey + KeyOffset`.
-* Instruments **above the threshold**, or non-Smart modes, use `KeyOffset` only (no base key shift).
+This controls which instruments receive pitch auto-correction with **Smart** transpose. Instruments at or below the selected key count use the base-key pitch anchor; **Off** disables this correction. See [Key Offsets](#tuning-key-offsets).
 
 <a name='settings-keypress-method'/>
 
 ### Keypress Method
 
-Choose between two APIs for sending keypresses to the game:
-* **Direct Input (SendInput)** *(Default & Recommended)*: Uses Win32 `SendInput` for low-level global key injection. This is the most reliable, lowest-latency option for modern games and anti-cheat systems.
-* **Window Message (PostMessage)**: Sends `WM_KEYDOWN` and `WM_KEYUP` messages directly to the active game window. Use this for games that intercept or block injected global keystrokes.
+The native app uses the platform's keyboard simulation backend. Windows SendInput, macOS input permissions, X11, and Wayland portal requirements differ; the earlier Windows keypress-method selector is not present in the current Settings page. See [[FAQ General|FAQ-General]] for the relevant platform setup.
 
 <a name='settings-keyup'/>
 
-### Key-up Events
+### Key-up Events and Overlaps
 
-By default, the app sends key-up events to simulate clean key presses. You can customize the **Key Hold Duration (ms)** slider to specify how long keys should be held down before being released. This helps songs and instruments that require longer keypresses for proper audio triggering.
+**Enable Key-up** controls release events for short presses. **Keypress Delay** sets the delay between press and release. Held song notes follow Hold Notes and the tap threshold as described [above](#tuning-hold).
 
-> [!IMPORTANT]
-> If `Hold Notes` is enabled for an active song, this setting is bypassed and the actual MIDI note durations from the file are used.
+**Overlap Behavior** determines what happens when another note needs a key that is already held: **Keep held** ignores overlapping presses, while **Release and re-press** retriggers the key and keeps it held until the overlapping notes end. **Re-press Gap** sets the gap used for retriggering.
+
+<a name='settings-audio'/>
+
+## Audio and SoundFonts
+
+Choose **Game Preview** or **Full Chromatic**, adjust master volume, and optionally enable volume normalization for synthesized playback. These controls affect Listen Mode audio.
+
+The bundled SoundFonts are **GeneralUser GS** and **Roland GM**. Use **Add** to register a custom `.sf2` from its existing location. Keep that source file available; AMP references its original path. Removing a custom SoundFont unregisters it without deleting the source.
+
+With **Gap Filling** disabled, select one SoundFont. With it enabled, drag the SoundFonts into priority order so later fonts fill missing instruments or notes. Missing or deleted files are reflected in the available list.
+
+![Audio walkthrough: adapted and raw mode, in-game durations, SoundFont priority, gap filling, and normalization](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-audio-annotated.svg)
 
 <a name='settings-defaults'/>
 
-## Song Defaults
+## New Song Defaults
 
-Configure default settings applied automatically whenever a new song is imported into your library (via local folder sync, manual file opening, or the Discover tab):
-
-* **Default Base Key Offset**: Set the default pitch anchor (-12 to +12 semitones) for new tracks, or let auto-detection determine it if `Auto Detect Base Key` is turned on.
-* **Default Key Offset**: Set the initial per-song tweak applied on top of the base key.
-* **Default Merge Notes**: When enabled, nearby notes occurring within a short time frame are automatically combined for newly imported songs.
-* **Merge Tolerance (ms)**: The millisecond threshold for merging close notes.
+Set the starting key offsets, transpose mode, playback speed, key-change-marker preference, Hold Notes and tap threshold, Merge Notes and tolerance, and Auto Chord for newly imported songs. Reset controls restore the app's default choices. Edit existing songs individually to change their saved playback settings.
 
 <a name='settings-hotkeys'/>
 
 ## Hotkeys
 
-Customize hotkeys to control playback without switching to the player window. Supported actions include Play/Pause, Next/Previous Song, Speed Up/Down, and a Panic Hotkey (instantly stops all playback and releases all keys).
-
-You can also assign a mouse button (**Left Click**, **Right Click**, or **Middle Click**) to instantly stop playback on mouse click.
-
-> No Preview yet
+Enable and customize **Play/Pause**, **Next**, **Previous**, **Speed Up**, **Speed Down**, and **Panic**. Panic stops output and releases held notes and keys. You can also choose **Left Click**, **Right Click**, or **Any Click** for the mouse-stop action, or leave it disabled. Availability of system-wide shortcuts and mouse detection depends on the operating system and desktop session.
 
 <a name='settings-locations'/>
 
-## Locations & Storage
+## Locations
 
 <a name='settings-locations-game'/>
 
-### Game Executables
+### Game Locations
 
-Set the target game executable for playback. Running games are detected automatically, but configuring an explicit executable path ensures the correct client is targeted if you have multiple game installations.
+Set an installation or executable location for a supported game when needed by its profile. Running-game detection also uses the profile's process and window rules; a location does not remove those matching requirements.
 
-> No Preview yet
+The configuration controls let you open the app's game and keyboard-layout folders, reload configurations, or reset bundled configurations. Back up custom configuration changes before resetting them.
 
 <a name='settings-locations-midi'/>
 
-### MIDI Folder
+### MIDI Library Folder
 
-Set a default folder for syncing local MIDI files.
-
-* New `.mid` files added to this folder will automatically appear in your song list.
-* The application monitors this directory for file creations, renames, and deletions. Deleted library songs whose files still reside in this folder can be inspected and restored under **File Issues**.
-
-> No Preview yet
+Choose the root folder for your MIDI collection. Scan it on demand or enable automatic scanning. The library can then reflect file additions, renames, and removals. Use **File Issues** when files are missing or a removed library entry needs attention.
 
 <a name='settings-folder-data'/>
 
-### App Data & Storage Management
+## Storage
 
-Your saved songs database, per-song configurations, downloaded tracks, and logs are stored in the App Data folder (`%LOCALAPPDATA%\AutoMidiPlayer`).
+The application data folder contains the library database, saved settings, game/layout configurations, logs, and other app-owned data:
 
-The app provides live disk usage indicators and storage maintenance controls:
-* **App Data**: Database, configuration, and log file size.
-* **Online MIDI Folder**: Total size of downloaded songs from Discover.
-* **Discover Cache**: Total size of cached song cards, search queries, and thumbnail images.
-* **Auto-clean cache**: Automatically purges stale cache data to keep disk usage lean.
-* **Max cache size**: Configurable slider to limit the maximum disk space used by Discovery cache before older files are removed.
+| Platform | Data folder |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Jed556\AutoMIDIPlayer` |
+| macOS | `~/Library/Application Support/Jed556/AutoMIDIPlayer` |
+| Linux | `$XDG_DATA_HOME/Jed556/AutoMIDIPlayer`, or `~/.local/share/Jed556/AutoMIDIPlayer` when unset |
 
-> No Preview yet
+**Storage** shows disk usage and provides cache cleanup and **Clear Data**. Read Clear Data's confirmation carefully: it clears library records, settings, queue, custom game/layout configurations, and app-owned downloads/cache, then returns to setup. Original MIDI files outside app storage and installed SoundFonts are preserved.
+
+Discover-related cache controls refer to that feature's storage; the Discover page itself remains under construction.
 
 <a name='settings-updates'/>
 
-## Updating
+## Updates
 
-In the **Version** section, you can:
-* View your current application version and distribution type.
-* Check for updates on demand or set an automatic check frequency (*10 Minutes*, *Hourly*, *Daily*, *Weekly*, or *On Launch*).
-* **Download in Background**: Automatically downloads new updates silently in the background when available so they are ready to install with zero wait time.
-* **Beta Channel**: Opt into beta releases to test newly supported games, instruments, and features early.
-
-> No Preview yet
+View the current version, check for updates, choose an automatic check frequency, enable background downloads, or include beta releases. When an update is available, open its update dialog to review and install it. Package type, platform, and release assets determine the available update path.
 
 <a name='settings-customization'/>
 
-## Customization
+## Style
 
-In the **Style** section, you can customize the app's appearance:
-* **Theme**: Light, Dark, or follow Windows system theme.
-* **Accent Colors**: Choose from vibrant Mica accent colors (Green, Blue, Purple, Red, Orange, Pink, Teal, Yellow, Indigo, Cyan).
-* **Animations**: Toggle smooth UI transitions and animations.
+Choose **Light**, **Dark**, or **System** theme, the interface language, accent color, and animation timing. Current translations include English and Simplified Chinese.
 
-> No Preview yet
+<a name='settings-system'/>
+
+## System and Tray
+
+**System** shows runtime and platform information and controls **Minimize to Tray** and **Close to Tray**. When enabled and a tray icon is available, those actions hide the window while the app keeps running.
+
+Use the tray menu for **Play/Pause**, **Next**, **Show Window**, and **Exit**. Choose **Exit** to quit completely. Launching AMP again brings the existing instance forward.
 
 <a name='settings-diagnostics'/>
 
-## Diagnostics & Debug
+## Diagnostics and Debug
 
-* **Crash Log Verbosity**: Set logging verbosity (*Errors*, *Warnings + Errors*, or *All Steps*) to diagnose playback or window detection issues.
-* **Sentry Crash Reporting**: Anonymous error telemetry helps find and fix edge cases across different PC configurations. No personal data or keystroke information is ever sent.
+**Crash Reporting** controls optional diagnostic telemetry. In **Debug**, unlock controls to choose log verbosity, log played notes, open or clear logs, and use diagnostic tools. Log detail and diagnostic reports depend on those settings; review logs before attaching them to a public issue.
+
+When reporting a problem, include the app version, platform, selected game/instrument/layout, reproduction steps, and a small MIDI example when relevant. State whether the issue occurs in Listen Mode, game output, or live MIDI input.
 
 <a name='about'/>
 
 ## About Page
 
-Accessible from the navigation footer, the **About** view provides:
-* Application branding, version details, and distribution mode (installer vs. portable).
-* Links to repository release notes, issue tracker, and wiki documentation.
-* Third-party licenses, trademarks, and GNU General Public License v3.0 attribution.
-* Real-time list of GitHub open-source contributors.
+The **About** page provides application and version information, release notes, issue and feature-request links, the wiki, third-party licenses, project attribution, and contributor credits.

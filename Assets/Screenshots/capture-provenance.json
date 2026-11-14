@@ -1,0 +1,122 @@
+{
+  "source": "Current Svelte renderer with self-authored AMP Demo fixture; no native backend, real user data, device, or game input. Captured for documentation only.",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "instrument": [
+    {
+      "class": "inst-top-bar svelte-a1kkb6",
+      "box": {
+        "x": 96,
+        "y": 42,
+        "width": 1344,
+        "height": 82,
+        "top": 42,
+        "right": 1440,
+        "bottom": 124,
+        "left": 96
+      }
+    },
+    {
+      "class": "inst-bottom-bar svelte-a1kkb6",
+      "box": {
+        "x": 96,
+        "y": 766,
+        "width": 1344,
+        "height": 44,
+        "top": 766,
+        "right": 1440,
+        "bottom": 810,
+        "left": 96
+      }
+    },
+    {
+      "class": "instrument-toggle-btn pedal-toggle-btn svelte-a1kkb6 enabled",
+      "box": {
+        "x": 216.703125,
+        "y": 776.5,
+        "width": 57.703125,
+        "height": 23,
+        "top": 776.5,
+        "right": 274.40625,
+        "bottom": 799.5,
+        "left": 216.703125
+      }
+    },
+    {
+      "class": "bottom-right-controls svelte-a1kkb6",
+      "box": {
+        "x": 1165.890625,
+        "y": 776,
+        "width": 254.109375,
+        "height": 24,
+        "top": 776,
+        "right": 1420,
+        "bottom": 800,
+        "left": 1165.890625
+      }
+    },
+    {
+      "class": "instrument-toggle-btn scheduled-playback-btn svelte-a1kkb6",
+      "box": {
+        "x": 1165.890625,
+        "y": 776,
+        "width": 72.046875,
+        "height": 24,
+        "top": 776,
+        "right": 1237.9375,
+        "bottom": 800,
+        "left": 1165.890625
+      }
+    },
+    {
+      "class": "midi-input-group svelte-a1kkb6",
+      "box": {
+        "x": 1255.9375,
+        "y": 776,
+        "width": 164.0625,
+        "height": 24,
+        "top": 776,
+        "right": 1420,
+        "bottom": 800,
+        "left": 1255.9375
+      }
+    }
+  ],
+  "studio": [
+    {
+      "class": "studio-toolbar svelte-1cuc5z3",
+      "box": {
+        "x": 96,
+        "y": 42,
+        "width": 1048,
+        "height": 20.375,
+        "top": 42,
+        "right": 1144,
+        "bottom": 62.375,
+        "left": 96
+      }
+    },
+    {
+      "class": "studio-sidebar svelte-163147d",
+      "box": {
+        "x": 1144,
+        "y": 42,
+        "width": 296,
+        "height": 768,
+        "top": 42,
+        "right": 1440,
+        "bottom": 810,
+        "left": 1144
+      }
+    }
+  ],
+  "audio": {
+    "x": 380,
+    "y": 423.3125,
+    "width": 1032,
+    "height": 386.234375
+  },
+  "errors": []
+}
