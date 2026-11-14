@@ -10,13 +10,33 @@ Start with the project's [Releases](https://github.com/Jed556/AutoMidiPlayer/rel
 |---|---|---|
 | Windows x64 | `AutoMidiPlayer_v<version>_windows-x64-setup.exe` | Run the installer. |
 | Windows x64 | `AutoMidiPlayer_v<version>_windows-x64-portable.zip` | Extract everything, then run `Auto MIDI Player.exe`. Keep the `resources` folder alongside it. |
-| macOS | DMG for Intel x64 or Apple silicon arm64 | Pick the one matching your Mac. |
+| macOS | DMG for Intel x64 or Apple silicon arm64 | Pick the one matching your Mac, then see [First launch on macOS](#macos-first-launch). |
 | Linux x64 | AppImage or deb | Pick the format suitable for your distribution. |
 
 
 > [!NOTE]
 > If you get a SmartScreen popup, click on "More info" and then "Run anyway"
 > The reason this appears is because the application is not signed. Signing costs money which can get very expensive.
+
+<a name='macos-first-launch'/>
+
+### First launch on macOS
+
+The macOS builds aren't notarized by Apple (that needs a paid Apple Developer membership), so Gatekeeper blocks the first launch with a message like *"Apple could not verify Auto MIDI Player is free of malware"*. You only need to do this once per install:
+
+1. Drag **Auto MIDI Player** from the DMG into **Applications**, then open it once and dismiss the warning.
+2. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the Auto MIDI Player message. Confirm with your password.
+
+Or, from Terminal:
+
+```sh
+xattr -cr "/Applications/Auto MIDI Player.app"
+```
+
+On macOS 14 and earlier, you can also right-click the app and choose **Open**.
+
+> [!IMPORTANT]
+> Because the app isn't signed with an Apple Developer certificate, macOS may treat each update as a new app. If game keys stop working after an update, open **System Settings → Privacy & Security → Accessibility**, remove Auto MIDI Player with **−**, then add it again (or toggle it off and on).
 
 <a name='first-song'/>
 
@@ -40,7 +60,7 @@ Head over to [[How to Use|How-to-Use]] for track controls, note timing, SoundFon
 AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean that the game itself is available or tested on every platform, though.
 
 - **Windows:** the current build requests administrator permission at launch. Game input needs the appropriate privilege level, including when the game itself runs as administrator.
-- **macOS:** allow AMP in **System Settings → Privacy & Security → Accessibility** for game keys. Profiles that match a window title may also need Screen Recording permission to read it. Listen Mode and MIDI device discovery don't require game key output.
+- **macOS:** allow AMP in **System Settings → Privacy & Security → Accessibility** for game keys. Re-check this after updating, since unsigned updates can lose the permission (see [First launch on macOS](#macos-first-launch)). Profiles that match a window title may also need Screen Recording permission to read it. Listen Mode and MIDI device discovery don't require game key output.
 - **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
 - **Linux Wayland:** game keys need the XDG RemoteDesktop keyboard portal and an authorized MIDI input session opened by selecting a device on **Instrument**. The portal sends keys to whichever app has focus and cannot check that it's your game. Returning to AMP suspends output. Try X11 or Listen Mode if your desktop doesn't provide the portal.
 
