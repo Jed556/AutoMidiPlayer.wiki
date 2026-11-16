@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 // vector callouts and embed the matching screenshot for reliable image links.
 const examples = [
   {
-    name: 'instrument', title: 'Instrument — get ready to play', width: 1440, height: 900,
+    name: 'instrument', title: 'Instrument - get ready to play', width: 1440, height: 900,
     notes: [
       { point: [440, 88], box: [182, 48, 195, 67], title: 'Choose your instrument and layout', text: 'Match these to the instrument and bindings in your game.' },
       { point: [333, 735], box: [210, 771, 96, 34], title: 'Pedals and bindings', text: 'Toggle pedals here; use the gear to edit layout bindings.' },
@@ -13,7 +13,7 @@ const examples = [
     ],
   },
   {
-    name: 'schedule', title: 'Schedule — set it, then keep AMP open', width: 1440, height: 900,
+    name: 'schedule', title: 'Schedule - set it, then keep AMP open', width: 1440, height: 900,
     notes: [
       { point: [1010, 733], box: [1070, 715, 120, 34], title: 'Choose the time', text: 'Use 24-hour local time; a past time means the next day.' },
       { point: [1219, 641], box: [1194, 715, 49, 34], title: 'Now fills in the current time', text: 'Adjust the hour and minute before starting the timer.' },
@@ -22,7 +22,7 @@ const examples = [
     ],
   },
   {
-    name: 'studio', title: 'Studio — see the notes and shape the song', width: 1440, height: 900,
+    name: 'studio', title: 'Studio - see the notes and shape the song', width: 1440, height: 900,
     notes: [
       { point: [628, 99], box: [550, 58, 49, 27], title: 'Mid-song key changes', text: 'Markers can change key offset and transposition by section.' },
       { point: [1300, 260], box: [1160, 43, 272, 55], title: 'Tracks, song settings, and markers', text: 'Use the side panel to choose parts and fine-tune playback.' },
@@ -31,7 +31,7 @@ const examples = [
     ],
   },
   {
-    name: 'sheet', title: 'Piano Sheet — turn notes into keyboard notation', width: 1440, height: 900,
+    name: 'sheet', title: 'Piano Sheet - turn notes into keyboard notation', width: 1440, height: 900,
     notes: [
       { point: [444, 96], box: [107, 52, 321, 63], title: 'Choose the notation', text: 'Set the delimiter and the keyboard layout used for the sheet.' },
       { point: [738, 114], box: [460, 51, 264, 65], title: 'Group and space the notes', text: 'Adjust bars, beats, and shortening to make it easier to read.' },
@@ -40,7 +40,7 @@ const examples = [
     ],
   },
   {
-    name: 'audio', title: 'Listen Mode — make the preview yours', width: 1032, height: 387,
+    name: 'audio', title: 'Listen Mode - make the preview yours', width: 1032, height: 387,
     notes: [
       { point: [480, 80], box: [16, 111, 478, 94], title: 'Choose pitches and note lengths', text: 'Compare adapted or raw MIDI, then try in-game durations.' },
       { point: [992, 150], box: [521, 184, 494, 126], title: 'Arrange the SoundFont stack', text: 'Drag earlier fonts to give them priority over later ones.' },
@@ -65,26 +65,26 @@ function wrap(value, limit) {
 
 for (const example of examples) {
   const png = await readFile(new URL(`rewrite-${example.name}.png`, import.meta.url));
-  const header = 70;
-  const legend = 188;
+  const header = 68;
+  const legend = 146;
   const totalHeight = header + example.height + legend;
   const callouts = example.notes.map((note, index) => {
     const [x, y, width, height] = note.box;
     const [cx, cy] = note.point;
     const tx = Math.max(x, Math.min(cx, x + width));
     const ty = Math.max(y, Math.min(cy, y + height));
-    return `<path d="M${cx},${cy} L${tx},${ty}" stroke="#ffca64" stroke-width="2.5" fill="none"/>
-<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="6" fill="none" stroke="#ffca64" stroke-width="2.5"/>
-<circle cx="${cx}" cy="${cy}" r="17" fill="#ffca64" stroke="#171717" stroke-width="2"/>
+    return `<path d="M${cx},${cy} L${tx},${ty}" stroke="#1DB954" stroke-width="2.5" fill="none"/>
+<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="6" fill="none" stroke="#1DB954" stroke-width="2.5"/>
+<circle cx="${cx}" cy="${cy}" r="17" fill="#1DB954" stroke="#171717" stroke-width="2"/>
 <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#171717">${index + 1}</text>`;
   }).join('\n');
   const columns = 2;
   const columnWidth = example.width / columns;
   const legends = example.notes.map((note, index) => {
-    const x = 26 + (index % columns) * columnWidth;
-    const y = header + example.height + 30 + Math.floor(index / columns) * 80;
+    const x = 20 + (index % columns) * columnWidth;
+    const y = header + example.height + 30 + Math.floor(index / columns) * 68;
     const description = wrap(note.text, Math.floor((columnWidth - 85) / 7.5));
-    return `<circle cx="${x + 13}" cy="${y + 5}" r="13" fill="#ffca64"/>
+    return `<circle cx="${x + 13}" cy="${y + 5}" r="13" fill="#1DB954"/>
 <text x="${x + 13}" y="${y + 10}" text-anchor="middle" font-size="15" font-weight="700" fill="#171717">${index + 1}</text>
 <text x="${x + 39}" y="${y + 2}" font-size="17" font-weight="700" fill="#f5f5f5">${xml(note.title)}</text>
 <text x="${x + 39}" y="${y + 25}" font-size="15" fill="#c3c3c3">${description.map((line, i) => `<tspan x="${x + 39}" dy="${i ? 20 : 0}">${xml(line)}</tspan>`).join('')}</text>`;
@@ -92,18 +92,26 @@ for (const example of examples) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${example.width}" height="${totalHeight}" viewBox="0 0 ${example.width} ${totalHeight}" role="img" aria-labelledby="title description">
 <title id="title">${xml(example.title)}</title>
 <desc id="description">Current rewrite renderer with AMP Demo data. Numbered annotations explain the controls. No native or hardware verification is implied.</desc>
+<defs>
+<clipPath id="rounded-illustration" clipPathUnits="userSpaceOnUse">
+<rect width="${example.width}" height="${totalHeight}" rx="20"/>
+</clipPath>
+${example.name === 'audio' ? `<clipPath id="square-audio-top"><rect y="8" width="${example.width}" height="${example.height - 8}"/></clipPath>` : ''}
+</defs>
+<g clip-path="url(#rounded-illustration)">
 <rect width="100%" height="100%" fill="#171717"/>
 <g font-family="Arial, sans-serif">
-<text x="24" y="30" fill="#f5f5f5" font-size="24" font-weight="700">${xml(example.title)}</text>
-<text x="24" y="53" fill="#bdbdbd" font-size="14">Current rewrite interface · demo data · MIDI disconnected</text>
+<text x="20" y="34" dominant-baseline="middle" fill="#f5f5f5" font-size="24" font-weight="700">${xml(example.title)}</text>
 <g transform="translate(0 ${header})">
-<image width="${example.width}" height="${example.height}" href="data:image/png;base64,${png.toString('base64')}"/>
+${example.name === 'audio' ? `<rect width="${example.width}" height="8" fill="#1f1f1f"/>` : ''}
+<image width="${example.width}" height="${example.height}"${example.name === 'audio' ? ' clip-path="url(#square-audio-top)"' : ''} href="data:image/png;base64,${png.toString('base64')}"/>
 ${callouts}
 </g>
 ${legends}
 </g>
+</g>
 </svg>
 `;
   await writeFile(new URL(`rewrite-${example.name}-annotated.svg`, import.meta.url), svg);
-  console.log(`Annotated rewrite-${example.name}.png`);
+  console.log(`Generated rewrite-${example.name}-annotated.svg`);
 }

@@ -130,10 +130,5 @@ if ($unused.Count) {
     $labels = @($unused | ForEach-Object { "``$_``" })
     $lines.AddRange([string[]]@('', "Other bundled layouts not selected by a current instrument: $($labels -join ', ')."))
 }
-$lines.AddRange([string[]]@('', '## Updating This Page', '',
-    'Run the wiki''s generator with PowerShell 7 after changing bundled instruments or layouts. If your source checkout is not beside the wiki folder, pass its defaults directory explicitly:', '',
-    '```powershell',
-    './generate-support-table.ps1 -DefaultsRoot "../AutoMidiPlayer/src-tauri/resources/defaults"',
-    '```'))
 [System.IO.File]::WriteAllText([System.IO.Path]::GetFullPath($OutputPath), ($lines -join "`n") + "`n", [System.Text.UTF8Encoding]::new($false))
 Write-Output "Generated $OutputPath from $($games.Count) games and $($layouts.Count) keyboard layouts."
