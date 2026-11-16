@@ -1,4 +1,4 @@
-This page takes a look under the hood of the Svelte 5 / Tauri v2 / Rust rewrite on `rewrite-experimental`. The older .NET/WPF app works differently.
+This page takes a look under the hood of AMP's Svelte 5 / Tauri v2 / Rust desktop app. The legacy .NET/WPF app works differently.
 
 ## Contents
 
@@ -111,7 +111,7 @@ These settings change playback data without rewriting your MIDI file. Live MIDI 
 
 ## Game Keys and Focus
 
-The rewrite uses one shared native keyboard-output service. Windows, macOS, and X11 use Enigo; Wayland uses an authorized keyboard portal session. The old WPF SendInput/PostMessage selector doesn't support this implementation, and background window-message playback isn't available in the rewrite.
+AMP uses one shared native keyboard-output service. Windows, macOS, and X11 use Enigo; Wayland uses an authorized keyboard portal session. The old WPF SendInput/PostMessage selector doesn't support this implementation, and background window-message playback isn't available in the current app.
 
 On Windows, macOS, and X11, AMP checks the selected game's process/window profile and foreground focus. It tries to activate the game before playing. Switching away pauses playback and releases its keys. An administrator-level Windows game may need AMP running at the same level. macOS needs Accessibility permission, and profiles that filter by window title may also need Screen Recording permission to read it.
 
@@ -150,12 +150,12 @@ On **Instrument**, picking a MIDI device remembers your choice and connects auto
 
 You can play live alongside a backing song. Changing pages, minimizing, or closing to the tray doesn't end the session. A disconnected device releases its output. After reconnecting, reselect it or use Refresh to connect again. With Hold Notes enabled, live holds follow Note Off. The song Tap Threshold can't apply because the note's length isn't known until you release it.
 
-See the [native MIDI notes](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/docs/native-midi-input.md) for platform requirements and the real-device acceptance checklist.
+See the [native MIDI notes](https://github.com/Jed556/AutoMidiPlayer/blob/main/docs/native-midi-input.md) for platform requirements and the real-device acceptance checklist.
 
 <a name='discovery-architecture'/>
 
 ## Discovery Status
 
-**Discover** and **New Playlist** show under-construction screens in this rewrite. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
+**Discover** and **New Playlist** show under-construction screens. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
 
 For now, use local MIDI imports, folder scanning, and the queue. [[How to Use|How-to-Use]] walks through the available controls.

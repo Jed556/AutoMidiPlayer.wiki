@@ -1,6 +1,6 @@
 # Documentation Screenshots
 
-These images show the current rewrite's Svelte interface with a small, self-authored **AMP Demo** song. They are renderer walkthrough captures, not native game or MIDI-device acceptance tests. MIDI input is set to **None**; no real user library, device, or game input was used.
+These images show AMP's Svelte interface with a small, self-authored **AMP Demo** song. They are renderer walkthrough captures, not native game or MIDI-device acceptance tests. MIDI input is set to **None**; no real user library, device, or game input was used.
 
 The `*-annotated.svg` files are the images embedded in the README and Wiki. They embed the original screenshot, keep the numbered callouts editable, and use a rounded clipping mask with transparent outer corners. The source PNGs stay separate from these annotated versions. The audio screenshot is cropped to the real **Audio Synthesizer** section. `capture-provenance.json` records the capture date, app version, and other details.
 

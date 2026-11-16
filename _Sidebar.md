@@ -35,7 +35,7 @@
 
 <b>[[Add songs|How-to-Use#add]]</b>
 
-<b>[[Discover (WIP in Rewrite)|How-to-Use#discover]]</b>
+<b>[[Discover (WIP)|How-to-Use#discover]]</b>
 
 <b>[[Song List & Edit|How-to-Use#song-list]]</b>
 

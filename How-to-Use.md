@@ -2,7 +2,7 @@
 
 # Basics
 
-This guide follows the Svelte/Tauri rewrite on `rewrite-experimental`. The latest stable release may still use the older interface and feature set. See [[Getting Started|Getting-Started]] for installation and first-run setup.
+See [[Getting Started|Getting-Started]] for installation and first-run setup.
 
 Ready to play? Start with a local MIDI file, check the tracks in Listen Mode, then choose your game and instrument. You can fine-tune the arrangement as you go.
 
@@ -20,7 +20,7 @@ Imported songs retain a link to their MIDI files. Keep those files available whe
 
 ## Discover Songs (Online MIDI)
 
-**Discover** currently shows an under-construction page in the rewrite. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI files using your browser and import them locally.
+**Discover** currently shows an under-construction page. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI files using your browser and import them locally.
 
 <a name='song-list'/>
 

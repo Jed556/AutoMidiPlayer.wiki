@@ -4,7 +4,7 @@
 
 ## Where does this project come from?
 
-AMP started as a fork of [sabihoshi/GenshinLyreMidiPlayer](https://github.com/sabihoshi/GenshinLyreMidiPlayer) and grew into its own multi-game player. The desktop rewrite now uses Svelte 5, Tauri v2, and Rust. See [[Project History|Home#history]] for the story.
+AMP started as a fork of [sabihoshi/GenshinLyreMidiPlayer](https://github.com/sabihoshi/GenshinLyreMidiPlayer) and grew into its own multi-game player. The desktop app uses Svelte 5, Tauri v2, and Rust. See [[Project History|Home#history]] for the story.
 
 <a name='cool-name'/>
 
@@ -24,13 +24,13 @@ See [[Support|Support]] for the instruments and keyboard layouts. A game profile
 
 ## Why doesn't my app look like the wiki?
 
-This wiki follows the `rewrite-experimental` desktop app. Older releases use the C#/WPF version, so the screens and features can differ. Check your version in **About** and the [release notes](https://github.com/Jed556/AutoMidiPlayer/releases) first. A few screens are still being brought over to the rewrite too.
+This wiki documents the current desktop app, built with Svelte 5, Tauri v2, and Rust. Older C#/WPF releases have a different interface and feature set. Check your version in **About** and the [release notes](https://github.com/Jed556/AutoMidiPlayer/releases) if the screens differ.
 
 <a name='discover'/>
 
 ## How do I download songs directly in the app?
 
-**Discover is still under construction in the rewrite.** Online search, previews, and downloads aren't available through that page yet. Download a `.mid` or `.midi` file yourself, then use **Import MIDI** in Songs. [[How To Use|How-to-Use#add]] has the steps.
+**Discover is still under construction.** Online search, previews, and downloads aren't available through that page yet. Download a `.mid` or `.midi` file yourself, then use **Import MIDI** in Songs. [[How To Use|How-to-Use#add]] has the steps.
 
 <a name='midi'/>
 

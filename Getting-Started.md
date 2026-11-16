@@ -1,10 +1,10 @@
-This guide covers the Svelte 5, Tauri v2, and Rust rewrite on `rewrite-experimental`. Older stable releases use the Windows-only .NET/WPF app, so make sure the instructions match the version you're running.
+AMP is built with Svelte 5, Tauri v2, and Rust. Older releases used the Windows-only .NET/WPF app, so make sure the instructions match the version you're running.
 
 <a name='download'/>
 
 ## Get the App
 
-Start with the project's [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page and check the release notes. The rewrite's packaging workflow supports these options; the packages available depend on the release:
+Start with the project's [Releases](https://github.com/Jed556/AutoMidiPlayer/releases) page and check the release notes. The packaging workflow supports these options; the packages available depend on the release:
 
 | Platform | Package | What to do |
 |---|---|---|
@@ -49,7 +49,7 @@ On macOS 14 and earlier, you can also right-click the app and choose **Open**.
 5. Turn on **Listen Mode** to try it through your speakers. **Raw** plays the original pitches; **Adapted** previews pitches mapped to your selected instrument.
 6. Ready to play in-game? Turn Listen Mode off, open the game's instrument screen, and press Play. On Windows, macOS, and X11, AMP tries to focus your selected game and pauses when that game loses focus.
 
-**Discover** and creating playlists are still under construction in the rewrite. Local MIDI files are the way to get started.
+**Discover** and creating playlists are still under construction. Local MIDI files are the way to get started.
 
 Head over to [[How to Use|How-to-Use]] for track controls, note timing, SoundFonts, live MIDI input, and more.
 
@@ -64,7 +64,7 @@ AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean
 - **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
 - **Linux Wayland:** game keys need the XDG RemoteDesktop keyboard portal and an authorized MIDI input session opened by selecting a device on **Instrument**. The portal sends keys to whichever app has focus and cannot check that it's your game. Returning to AMP suspends output. Try X11 or Listen Mode if your desktop doesn't provide the portal.
 
-See the [native MIDI input notes](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/docs/native-midi-input.md) for platform details. Automated builds and tests don't replace checking a real MIDI device or desktop session.
+See the [native MIDI input notes](https://github.com/Jed556/AutoMidiPlayer/blob/main/docs/native-midi-input.md) for platform details. Automated builds and tests don't replace checking a real MIDI device or desktop session.
 
 <a name='build'/>
 
@@ -82,7 +82,7 @@ See the [native MIDI input notes](https://github.com/Jed556/AutoMidiPlayer/blob/
 ### Build and run
 
 ```bash
-git clone --branch rewrite-experimental https://github.com/Jed556/AutoMidiPlayer.git
+git clone --branch main https://github.com/Jed556/AutoMidiPlayer.git
 cd AutoMidiPlayer
 pnpm install --frozen-lockfile
 
@@ -108,7 +108,7 @@ cargo test --workspace --lib --locked
 node --test tests/*.test.mjs
 ```
 
-Pick the checks relevant to your change. The [release workflow](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/.github/workflows/release.yml) and [native MIDI workflow](https://github.com/Jed556/AutoMidiPlayer/blob/rewrite-experimental/.github/workflows/native-midi.yml) show the platform build matrix.
+Pick the checks relevant to your change. The [release workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/release.yml) and [native MIDI workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/native-midi.yml) show the platform build matrix.
 
 <a name='addding'/>
 

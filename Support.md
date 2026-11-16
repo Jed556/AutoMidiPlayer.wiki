@@ -1,6 +1,6 @@
 # Supported Games, Instruments, and Keyboard Layouts
 
-Looking for the right instrument or bindings? These tables come from the rewrite's bundled JSON files under `src-tauri/resources/defaults/`. Your own edited configurations can differ.
+Looking for the right instrument or bindings? These tables come from AMP's bundled JSON files under `src-tauri/resources/defaults/`. Your own edited configurations can differ.
 
 The list describes bundled mappings, not a promise that every game or MIDI device has been tested on every operating system. See [[Getting Started|Getting-Started]] for platform requirements.
 
