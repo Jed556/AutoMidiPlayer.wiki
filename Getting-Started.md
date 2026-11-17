@@ -59,6 +59,9 @@ Head over to [[How to Use|How-to-Use]] for track controls, note timing, SoundFon
 
 AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean that the game itself is available or tested on every platform, though.
 
+> [!NOTE]
+> macOS and Linux support should work in theory, however it isn't tested due to my system's limitations, so help in testing would be appreciated!
+
 - **Windows:** the current build requests administrator permission at launch. Game input needs the appropriate privilege level, including when the game itself runs as administrator.
 - **macOS:** allow AMP in **System Settings → Privacy & Security → Accessibility** for game keys. Re-check this after updating, since unsigned updates can lose the permission (see [First launch on macOS](#macos-first-launch)). Profiles that match a window title may also need Screen Recording permission to read it. Listen Mode and MIDI device discovery don't require game key output.
 - **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
