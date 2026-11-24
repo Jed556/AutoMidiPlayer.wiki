@@ -4,33 +4,38 @@
 
 See [[Getting Started|Getting-Started]] for installation and first-run setup.
 
-Ready to play? Start with a local MIDI file, check the tracks in Listen Mode, then choose your game and instrument. You can fine-tune the arrangement as you go.
+Ready to play? Start with a local MIDI or Guitar Pro file, check the tracks in Listen Mode, then choose your game, instrument, and input mode. You can fine-tune the arrangement as you go.
 
 <a name='add'/>
 
 ## Prepare and Add a Song
 
-1. Use **Import MIDI** in **Songs** to select one or more `.mid` or `.midi` files.
-2. For a whole library, choose **Settings > Locations > MIDI Library Folder**, then scan the folder. Enable **Auto Scan MIDI Folder** to keep the library synchronized with file changes.
+AMP supports standard **MIDI** files (`.mid`, `.midi`) and **Guitar Pro** tabs (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`).
+
+1. Use **Import MIDI / Guitar Pro files** (**+**) in **Songs** — or drag and drop supported files directly onto **Songs** or a playlist — to import one or more songs.
+2. For a whole library, choose **Settings > Locations > MIDI Library Folder**, then scan the folder. Enable **Auto Scan MIDI Folder** to keep the library synchronized with file changes across both MIDI and Guitar Pro files.
 3. Select a song, choose the tracks you want, and preview it in [Listen Mode](#listen).
 
-Imported songs retain a link to their MIDI files. Keep those files available when moving or backing up your library. Press the **File Issues** (Warning Button) in the title bar to inspect missing, invalid, or removed library entries and restore eligible entries.
+Imported songs retain a link to their source files. Keep those files available when moving or backing up your library. Press the **File Issues** (Warning Button) in the title bar to inspect missing, invalid, or removed library entries and restore eligible entries.
+
+> [!TIP]
+> **Guitar Pro files** work across Tracks, Studio, Piano Sheet, Listen Mode, and game playback just like MIDI files. When playing a guitar instrument in **Chords** or **Mixed** mode, AMP also reads written chord marks and brush/strum directions from Guitar Pro files for more accurate chord choices and up/down strumming.
 
 <a name='discover'/>
 
 ## Discover Songs (Online MIDI)
 
-**Discover** currently shows an under-construction page. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI files using your browser and import them locally.
+**Discover** currently shows an under-construction page. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI or Guitar Pro files using your browser and import them locally.
 
 <a name='song-list'/>
 
-## Song List
+## Song List and Playlists
 
-Use **Songs** to search your library and load, play, queue, edit, or remove songs. Song edits are saved per song; changing one song does not retune the rest of the library.
+Use **Songs** to search your library, organize songs into **Playlists** or **Liked Songs**, and load, play, queue, edit, or remove songs. Song edits are saved per song; changing one song does not retune the rest of the library.
 
 The edit dialog also lets you keep different playback settings for each instrument. **Save** applies them to the selected instrument; open its arrow menu to save for the whole game or all games instead. Song details such as title, artist, and album are shared across these choices.
 
-Sort by custom order, title, artist, date added, or duration. To drag songs into a custom order, select **Custom** and clear the search filter. The library remembers that order. Removing a song from the library does not delete its original MIDI file.
+Sort by custom order, title, artist, date added, or duration. To drag songs into a custom order, select **Custom** and clear the search filter. The library remembers that order. Removing a song from the library does not delete its original file.
 
 <a name='tuning'/>
 
@@ -150,7 +155,7 @@ The headphones button in the bottom control panel toggles **Listen Mode**. Enabl
 * **Game Preview** adapts pitches to the selected instrument. **Play In-Game Durations** also applies Hold Notes, Tap threshold, and Keypress Delay; turning it off keeps MIDI note durations.
 * **Full Chromatic** plays original MIDI pitches for comparison with the adapted arrangement.
 
-Both modes use the configured SoundFonts. See [Audio and SoundFonts](#settings-audio) for changing sounds and fallback priority. A SoundFont preview does not reproduce a game's audio engine exactly, and Auto Chord's chord-pad substitution applies to game key output.
+Both modes use the configured SoundFonts. See [Audio and SoundFonts](#settings-audio) for changing sounds and fallback priority. A SoundFont preview does not reproduce a game's audio engine exactly, and chord-pad or guitar-wheel arrangements apply to game key/mouse output.
 
 <a name='queue'/>
 
@@ -219,13 +224,64 @@ Bindings belong to the keyboard layout and are shared by instruments using that 
 
 <a name='play-chords'/>
 
-### Chord Support
+### Chord Pads Mode (Pad-Only Chords)
 
-For instruments with configured chord pads, enable **Auto Chord** in the Instrument footer or song settings. Adjust the onset tolerance beside the footer toggle to group MIDI notes that begin slightly apart.
+Instruments with dedicated chord pads — such as **Genshin Impact → Ukulele** and **Lingering Euphonia** — offer a separate **Chords** input mode that uses only chord pads instead of individual melody keys.
 
-The detector compares pitch classes across enabled tracks with the instrument's supported chords. A match can press a game's chord pad instead of its individual notes, including supported inversions or octave arrangements. Unmatched notes use the normal mapping. The toggle is unavailable when the instrument has no chord pads.
+1. Select the instrument in **Instrument** (for example, **Genshin Impact → Ukulele**).
+2. In the top-right **Mode** selector, switch from **Keyboard** to **Chords** (pause playback before switching modes). AMP automatically selects the chord-pad layout (such as **QWERTY (Chords)**).
+3. Open the matching chord-pad mode in your game so the in-game keys match AMP's pads (for Genshin's Ukulele and Lingering Euphonia: `C = q`, `Dm = w`, `Em = e`, `F = r`, `G = t`, `Am = y`, `G7 = u`).
+4. Adjust **Strum tolerance** (`ms`, 0–500 ms) in the bottom-left footer if chord attacks in your song begin slightly apart.
+5. Click any pad on screen to preview its chord audio, then turn off Listen Mode and press **Play**.
 
-Auto Chord is a song-playback feature; test its effect in the game. Increasing tolerance can combine attacks you intended to hear separately.
+During playback in pad-only **Chords** mode, AMP matches exact chord pitch classes within the strum tolerance to their corresponding pad. For beats that do not exactly match a defined chord, AMP automatically picks the best-fitting pad from the instrument's chord palette using the beat's sounding notes, bass note, and neighboring-beat context. Switch **Mode** back to **Keyboard** whenever you want to play individual melody notes again.
+
+![Chord Pads walkthrough: Keyboard/Chords mode toggle, pad-only layout with key bindings, piano strip preview, and strum tolerance](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-chord-pads-annotated.svg)
+
+<a name='play-guitar'/>
+
+### Guitar Modes (Keyboard, Chords, Frets, and Mixed)
+
+Guitar instruments with chord and fret wheels — such as **Neverness to Everness (NTE) → Guitar** — provide up to four input modes in the top-right **Mode** switcher:
+
+| Mode | Layout | How it plays |
+| --- | --- | --- |
+| **Keyboard** | `NTE_QWERTY_Guitar` | 36-key chromatic keyboard mode (`E3–D#6`), matching NTE's piano-style guitar layout. |
+| **Chords** | `NTE_Chord_Wheel` | 24 chords across 4 radial wheel pages (6 chords per page). Supports down-strums (right-click), up-strums (left-click), and individual string plucking (`6` high E down to `1` low E). |
+| **Frets** | `NTE_Fret_Wheel` | Frets **I–XXIV** across pages 1–4 plus **Open** strings (fret 0) on page 5. Selects one shared fret for all six strings, then plucks string keys `6–1`. |
+| **Mixed** | `NTE_Chord_Wheel` + `NTE_Fret_Wheel` | Automatically switches between **Chords** and **Frets** during playback using the configured mode key (`Z` in NTE). |
+
+#### Setup and Synchronization
+
+1. Select **Neverness to Everness → Guitar**, then choose **Keyboard**, **Chords**, **Frets**, or **Mixed** in the top-right **Mode** selector. Pause playback before changing modes.
+2. Open the matching guitar screen in NTE before pressing Play.
+   - **Keyboard** requires opening NTE's chromatic/keyboard guitar mode manually in-game.
+   - Switching directly between **Chords** and **Frets** while NTE is running focuses the game and sends its configured `Z` key. Switching while the game is closed updates AMP only.
+3. In **Chords**, **Frets**, or **Mixed** mode, synchronize the wheel page using **`[R] Previous`**, the **page dots**, or **`Next [T]`** below the wheel so AMP matches the page currently visible in NTE. Clicking these controls updates AMP's tracked page **without** sending keys to the game.
+4. In **Mixed** mode, also set **Current game mode** (`Chords` or `Frets`) below the wheel to match the mode currently visible in NTE before starting playback.
+5. In **Chords** and **Mixed** modes, adjust **Strum tolerance** (`ms`) in the bottom-left footer to control how closely spaced note starts are grouped into a single strum.
+6. Turn off Listen Mode and press **Play**. During playback, AMP automatically navigates to the required page via the shortest wrapped route and reuses the selected chord or fret for repeated attacks.
+
+![Guitar Chords walkthrough: input mode switcher, radial Chord Wheel and center strings, page synchronization bar, and strum tolerance](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-guitar-chords-annotated.svg)
+
+![Guitar Frets and Mixed walkthrough: Frets and Mixed modes, radial Fret Wheel I–XXIV and Open, 5-page sync bar, and Current game mode selector](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-guitar-frets-annotated.svg)
+
+#### Switching Between Wheel and Fretboard Views
+
+Use the **View** toggle (**In-game** / **Guitar**) at the top right to switch between:
+
+* **In-game**: The interactive radial **Chord Wheel** or **Fret Wheel** with 6 clickable center strings and page/mode sync controls. Click any wedge or center string to preview its sound.
+* **Guitar**: A six-string, 24-fret **Fretboard** (`E4` string 1 down to `E2` string 6) with chord badges (in Chords mode), active chord/fret status (including `↓` / `↑` strum arrows), finger markers, and a live **String / fret** readout.
+
+![Guitar Fretboard walkthrough: View switcher, 24-fret board across strings 1–6, active chord or fret indicator, and String / fret readout](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-guitar-fretboard-annotated.svg)
+
+#### Guitar Limitations and Calibration
+
+* **Windows-only mouse output:** Radial wheel cursor movement and strum clicks are currently supported on Windows only.
+* **Manual re-synchronization:** AMP does not read the game screen. Re-sync the current page (and **Current game mode** in Mixed mode) if you change pages or modes directly in-game, reopen the instrument, or interrupt a page switch.
+* **Shared-fret constraint:** In **Frets** mode, simultaneous notes at the same onset must fit on distinct strings at one shared fret. Notes that cannot be voiced together — or cannot be reached within page/mode transition timings at the current speed — are skipped (reported beneath the fretboard) or pause playback. Lower playback **Speed** for dense passages.
+* **Guitar Pro advantage:** Importing `.gp` / `.gpx` / `.gp5` / `.gp4` / `.gp3` tabs provides written chord marks and brush/strum directions, which AMP uses to pick matching chord shapes and choose down-strums vs. up-strums.
+* **Screen calibration and timing:** Wheel coordinates and timings are stored in `KeyboardLayouts/NTE_Chord_Wheel.json` (and string/mode keys in `NTE_Fret_Wheel.json`). Coordinates use thousandths of the foreground game window's client width and height (`[693, 255]` means 69.3% across, 25.5% down). Defaults target a 16:9 game area; adjust them if your aspect ratio or UI layout differs, then reload configs in **Settings → Locations**.
 
 <a name='play-listening'/>
 
@@ -237,7 +293,7 @@ Turn on the headphones button before pressing Play to preview locally. Select **
 
 ### Notes
 
-Use the song edit dialog or **Studio > Song Settings** for per-song note, timing, and transposition controls. The Instrument footer provides quick Auto Chord and pedal controls. See [tuning](#tuning) for how those settings affect playback.
+Use the song edit dialog or **Studio > Song Settings** for per-song note, timing, and transposition controls. The Instrument footer provides quick **Strum tolerance** (for chord-capable modes) and **Pedals** controls. See [tuning](#tuning) for how those settings affect playback.
 
 <a name='play-schedule'/>
 
@@ -338,7 +394,7 @@ With **Gap Filling** disabled, select one SoundFont. With it enabled, drag the S
 
 ## New Song Defaults
 
-Set the starting key offsets, transpose mode, playback speed, key-change-marker preference, Hold Notes and tap threshold, Merge Notes and tolerance, and Auto Chord for newly imported songs. Reset controls restore the app's default choices. Edit existing songs individually to change their saved playback settings.
+Set the starting key offsets, transpose mode, playback speed, key-change-marker preference, Hold Notes and tap threshold, and Merge Notes and tolerance for newly imported songs. Reset controls restore the app's default choices. Edit existing songs individually to change their saved playback settings.
 
 <a name='settings-hotkeys'/>
 

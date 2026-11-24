@@ -13,7 +13,7 @@
   </p>
 </div>
 
-A friendly MIDI-to-key player for in-game instruments, now built with **Svelte 5, Tauri v2, and Rust**. Load a song, pick the tracks you want, and let AMP handle the keys. You can also listen through your speakers or play along with a MIDI keyboard.
+A friendly MIDI and Guitar Pro player for in-game instruments, built with **Svelte 5, Tauri v2, and Rust**. Load a song, pick the tracks you want, and let AMP handle the keys, chord pads, or guitar wheel. You can also listen through your speakers or play along with a MIDI keyboard.
 
 <div align="center">
   <i>If you liked this project, consider <a href="CONTRIBUTING.md">contributing</a> or giving a 🌟 star. Thank you~</i>
@@ -24,15 +24,15 @@ A friendly MIDI-to-key player for in-game instruments, now built with **Svelte 5
 
 ## Again, What Is Auto MIDI Player?
 
-Auto MIDI Player converts MIDI notes into keyboard input patterns that work with supported in-game instruments.
+Auto MIDI Player converts MIDI and Guitar Pro song files into keyboard and guitar-wheel input patterns that work with supported in-game instruments.
 
-It is made for practical playback, song management, and configurable per-song behavior. The goal is to make MIDI playback easier to use, easier to control, and more flexible for different games.
+It is made for practical playback, song management, and configurable per-song behavior. The goal is to make in-game instrument playback easier to use, easier to control, and more flexible across different games.
 
-### What are MIDI Files?
+### What Files Does It Play?
 
-MIDI files (.mid) are a set of instructions that play various instruments on what are called tracks.
+AMP plays both **MIDI** files (`.mid`, `.midi`) and **Guitar Pro** tabs (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`). Both formats store musical notes, timing, and separate instrument tracks rather than recorded audio.
 
-In Auto MIDI Player, you can enable specific tracks that you want it to play. It converts the notes on the track into keyboard inputs for the game. For example, if you have a track with piano notes, it will convert those notes into the corresponding keys on your keyboard that play the piano in the game. This allows you to play songs automatically without having to press the keys yourself.
+In Auto MIDI Player, you can enable specific tracks that you want it to play. It converts the notes on the track into keyboard inputs, chord-pad presses, or guitar chord/fret wheel actions for the game. For Guitar Pro tabs, AMP also reads written chord marks and strum/brush directions to drive guitar playback more accurately.
 
 <a name='purpose'/>
 
@@ -77,10 +77,10 @@ When building Auto MIDI Player, I focused on:
 ## How Does It Work?
 
 Auto MIDI Player works by:
-* Loading a local MIDI file and showing its tracks so you can choose what to play.
+* Loading a local MIDI or Guitar Pro file and showing its tracks so you can choose what to play.
 * Applying per-song settings such as key, speed, transpose, and BPM.
-* Translating playable MIDI notes into instrument-specific keyboard mappings.
-* Scheduling note playback and sending keyboard input events to the target game window.
+* Translating playable notes into instrument-specific keyboard mappings, chord pads, or guitar chord/fret wheel actions.
+* Scheduling note playback and sending input events to the target game window.
 * Stopping or adapting playback when context changes.
 
 If you want a deeper breakdown of how everything works under the hood, check out **[[How it Works|How-it-Works]]**.

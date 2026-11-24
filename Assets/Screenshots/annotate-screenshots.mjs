@@ -48,6 +48,42 @@ const examples = [
       { point: [495, 342], box: [15, 296, 463, 75], title: 'Balance the combined audio', text: 'Volume Normalization evens out quiet and loud passages.' },
     ],
   },
+  {
+    name: 'guitar-chords', title: 'Guitar Chords - radial wheel and page sync', width: 1440, height: 900,
+    notes: [
+      { point: [1092, 134], box: [1143, 82, 281, 34], title: 'Switch input modes', text: 'Pick Keyboard, Chords, Frets, or Mixed; pause playback first.' },
+      { point: [505, 315], box: [572, 203, 392, 392], title: 'Chord wheel and center strings', text: 'Shows the 6 chords on this page and lights up active strings.' },
+      { point: [555, 615], box: [620, 596, 295, 38], title: 'Synchronize the game page', text: 'Match the page visible in-game; AMP turns pages automatically.' },
+      { point: [380, 742], box: [118, 770, 215, 36], title: 'Adjust strum tolerance', text: 'Groups slightly staggered note starts into one chord strum.' },
+    ],
+  },
+  {
+    name: 'guitar-frets', title: 'Guitar Frets and Mixed - fret wheel and mode sync', width: 1440, height: 900,
+    notes: [
+      { point: [1092, 134], box: [1143, 82, 281, 34], title: 'Choose Frets or Mixed mode', text: 'Frets uses one shared fret; Mixed switches Chords and Frets.' },
+      { point: [518, 315], box: [585, 201, 366, 366], title: 'Fret wheel (frets I–XXIV and Open)', text: 'Four pages cover frets I–XXIV; page 5 selects Open strings.' },
+      { point: [540, 588], box: [607, 569, 321, 38], title: 'Sync the current page', text: 'Select the fret page visible in-game before starting playback.' },
+      { point: [920, 622], box: [673, 608, 189, 29], title: 'Confirm Current game mode', text: 'Tell Mixed mode whether the game is on Chords or Frets.' },
+    ],
+  },
+  {
+    name: 'guitar-fretboard', title: 'Guitar view - fretboard and string/fret readout', width: 1440, height: 900,
+    notes: [
+      { point: [1175, 67], box: [1228, 50, 196, 34], title: 'Switch In-game and Guitar views', text: 'Toggle between the radial wheel and the live 24-fret board.' },
+      { point: [768, 220], box: [112, 305, 1312, 248], title: 'Six-string fretboard (frets 0–24)', text: 'Displays active string and fret positions across E4 to E2.' },
+      { point: [1310, 225], box: [1374, 278, 52, 26], title: 'Active chord or fret status', text: 'Shows the active chord (with strum arrow) or fret number.' },
+      { point: [768, 665], box: [112, 568, 1312, 52], title: 'String / fret readout', text: 'Live per-string fret numbers from high E (1) to low E (6).' },
+    ],
+  },
+  {
+    name: 'chord-pads', title: 'Chord Pads - dedicated chord-only pad mode', width: 1440, height: 900,
+    notes: [
+      { point: [1215, 140], box: [1278, 82, 146, 34], title: 'Switch Keyboard and Chords', text: 'Chords opens the pad-only layout; Keyboard restores melody keys.' },
+      { point: [768, 220], box: [211, 283, 1114, 160], title: 'Chord pads with key bindings', text: 'Click any pad to preview; AMP maps beats to the best matching pad.' },
+      { point: [768, 660], box: [122, 456, 1292, 150], title: 'Chromatic piano strip preview', text: 'Highlights the notes of active chords across the instrument range.' },
+      { point: [380, 742], box: [118, 770, 215, 36], title: 'Adjust strum tolerance', text: 'Sets the window for grouping simultaneous notes into a chord.' },
+    ],
+  },
 ];
 
 function xml(value) {

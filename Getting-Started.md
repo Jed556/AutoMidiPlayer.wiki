@@ -43,15 +43,15 @@ On macOS 14 and earlier, you can also right-click the app and choose **Open**.
 ## Play Your First Song
 
 1. Finish the first-run setup. If AMP finds legacy data, review the migration choice before importing it.
-2. Use **Import MIDI** to choose `.mid` or `.midi` files, or set a MIDI folder in **Settings → Locations** for folder scanning.
-3. Pick your game, instrument, and keyboard layout. Open the same instrument in the game and check that its bindings match.
+2. Use **Import MIDI / Guitar Pro files** (**+**) in **Songs** (or drag and drop files) to add `.mid`, `.midi`, `.gp`, `.gpx`, `.gp5`, `.gp4`, or `.gp3` files, or set a MIDI folder in **Settings → Locations** for folder scanning.
+3. Pick your game, instrument, mode (such as **Keyboard**, **Chords**, **Frets**, or **Mixed** where available), and layout. Open the matching instrument and mode in the game and check that its bindings match.
 4. Open **Tracks** and enable the parts you want. A melody track is a good starting point; every track in a full arrangement can get busy!
 5. Turn on **Listen Mode** to try it through your speakers. **Raw** plays the original pitches; **Adapted** previews pitches mapped to your selected instrument.
 6. Ready to play in-game? Turn Listen Mode off, open the game's instrument screen, and press Play. On Windows, macOS, and X11, AMP tries to focus your selected game and pauses when that game loses focus.
 
-**Discover** and creating playlists are still under construction. Local MIDI files are the way to get started.
+**Discover** (online search/downloads) is still under construction. Local MIDI and Guitar Pro files are the way to get started.
 
-Head over to [[How to Use|How-to-Use]] for track controls, note timing, SoundFonts, live MIDI input, and more.
+Head over to [[How to Use|How-to-Use]] for track controls, [[Chord Pads|How-to-Use#play-chords]], [[Guitar Modes|How-to-Use#play-guitar]], note timing, SoundFonts, live MIDI input, and more.
 
 <a name='platforms'/>
 
@@ -67,7 +67,7 @@ AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean
 - **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
 - **Linux Wayland:** game keys need the XDG RemoteDesktop keyboard portal and an authorized MIDI input session opened by selecting a device on **Instrument**. The portal sends keys to whichever app has focus and cannot check that it's your game. Returning to AMP suspends output. Try X11 or Listen Mode if your desktop doesn't provide the portal.
 
-See the [native MIDI input notes](https://github.com/Jed556/AutoMidiPlayer/blob/main/docs/native-midi-input.md) for platform details. Automated builds and tests don't replace checking a real MIDI device or desktop session.
+See [[MIDI Devices|How-to-Use#play-midi-input]] and [[SoundFonts and Live MIDI|How-it-Works#audio-and-live-midi]] for live MIDI input details and platform behavior. Automated builds and tests don't replace checking a real MIDI device or desktop session.
 
 <a name='build'/>
 
@@ -129,7 +129,7 @@ Use **Settings → Locations** to open **Games Folder** or **Keyboard Layouts**.
 | macOS | `~/Library/Application Support/Jed556/AutoMIDIPlayer` |
 | Linux | `$XDG_DATA_HOME/Jed556/AutoMIDIPlayer`, or `~/.local/share/Jed556/AutoMIDIPlayer` when unset |
 
-AMP fills in missing bundled files at startup without overwriting existing ones. It watches your active config folders for changes and reports malformed or duplicate definitions. If a save is malformed, an already loaded valid mapping is kept where possible; a deleted mapping becomes unavailable.
+AMP fills in missing bundled files at startup without overwriting existing ones. When bundled defaults change or duplicate IDs are detected on launch, a configuration review screen lets you inspect JSON diffs and choose whether to adopt updates or back up and remove duplicates before the player initializes. AMP also watches your active config folders for changes and reports malformed or duplicate definitions. If a save is malformed, an already loaded valid mapping is kept where possible; a deleted mapping becomes unavailable.
 
 Stop playback and live MIDI input before editing, keep IDs unique, and back up your custom files before resetting configurations.
 
@@ -161,13 +161,22 @@ Create `Games/My Game/Instruments/Strings/MyHarp.json`:
   "category": "Strings",
   "layoutStyle": "genshin",
   "keys": [[60, 62, 64, 65, 67, 69, 71]],
-  "supportedLayouts": ["MyGame_QWERTY"]
+  "keyboardLayouts": ["MyGame_QWERTY"],
+  "chordLayouts": [],
+  "fretLayouts": []
 }
 ```
 
-`keys` contains rows of MIDI pitches (`60` is C4). Their order pairs pitches with the keyboard bindings, so it doesn't have to run from lowest to highest. A `null` cell leaves a visual gap. Pitches must be unique and between 0 and 127. A flat `notes` array also works for older rewrite configs. Categories can come from the instrument's subfolder.
+`keys` contains rows of MIDI pitches (`60` is C4). Their order pairs pitches with the keyboard bindings, so it doesn't have to run from lowest to highest. A `null` cell leaves a visual gap. Pitches must be unique and between 0 and 127. Categories can come from the instrument's subfolder.
 
-### 3. Add a keyboard layout
+Instruments declare three layout groups:
+- `keyboardLayouts`: standard note-key layouts (melody/chromatic grids).
+- `chordLayouts`: pad-only chord layouts (`chordMode: "pads"`) or calibrated chord-wheel layouts (`chordMode: "wheel"`).
+- `fretLayouts`: guitar string bindings and fret wheel references.
+
+Older `supportedLayouts` and `chordPads` fields are still readable for existing user configs, while canonical configs use `keyboardLayouts` / `chordLayouts` / `fretLayouts` and `chords`.
+
+### 3. Add a keyboard, chord, or fret layout
 
 Create `KeyboardLayouts/MyGame_QWERTY.json`:
 
@@ -189,6 +198,9 @@ Match the instrument and keyboard matrices by row and column. A flat key array a
 
 Optional pedal fields are `sustainKey`, `sostenutoKey`, and `unaCordaKey`. Pedal bindings belong to the layout, so every instrument using it shares them.
 
-For a game instrument with chord buttons, add `chordPads` to its instrument JSON and `chordKeys` to its layout in the same order. For example, `{ "name": "C", "pitchClasses": [0, 4, 7] }` pairs with the first chord key. These stay separate from individual note keys. The bundled Lingering Euphonia and Ukulele files are useful examples.
+#### Chord-pad and guitar-wheel configs
 
-See [[Support]] for bundled mappings and [[How it Works|How-it-Works]] for what happens during playback.
+- **Pad-only chords (`chordMode: "pads"`):** Add `chords` (for example `{ "name": "C", "pitchClasses": [0, 4, 7] }`) and `chordLayouts` to the instrument JSON, then create a chord layout with `"keys": []` and `"chordKeys": ["q", "w", "e", ...]` in the same order. See Genshin's bundled `Ukulele.json` and `Genshin_QWERTY_Chords.json`.
+- **Guitar chord & fret wheels (`chordMode: "wheel"`, `layoutStyle: "guitar"`):** Add `"guitar": { "tuning": [64, 59, 55, 50, 45, 40], "fretCount": 24 }` (ordered high string 1 to low string 6) and `chords` (optionally with `bassPitchClass` for slash chords and `stringPitches` for individual string plucks). Reference a `chordWheel` layout (cursor `positions`, `strumPosition`, `pageKeys`, and timings in thousandths of the game client area) in `chordLayouts`, and a `fretboard` layout (`stringKeys`, `wheelLayout`, `modeKey`, `pageKeys`) in `fretLayouts`. See NTE's bundled `Guitar.json`, `NTE_Chord_Wheel.json`, and `NTE_Fret_Wheel.json`.
+
+See [[Support]] for bundled mappings, [[How to Use|How-to-Use#play-guitar]] for guitar mode setup, and [[How it Works|How-it-Works]] for what happens during playback.

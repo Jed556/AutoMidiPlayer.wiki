@@ -118,8 +118,41 @@
     "width": 1032,
     "height": 386.234375
   },
+  "guitarChords": {
+    "capturedOn": "2026-11-25",
+    "appVersion": "8.19.3",
+    "game": "NTE",
+    "instrument": "nte-guitar",
+    "mode": "chords",
+    "stage": "game"
+  },
+  "guitarFrets": {
+    "capturedOn": "2026-11-25",
+    "appVersion": "8.19.3",
+    "game": "NTE",
+    "instrument": "nte-guitar",
+    "mode": "mixed",
+    "physicalMode": "frets",
+    "stage": "game"
+  },
+  "guitarFretboard": {
+    "capturedOn": "2026-11-25",
+    "appVersion": "8.19.3",
+    "game": "NTE",
+    "instrument": "nte-guitar",
+    "mode": "frets",
+    "stage": "piano"
+  },
+  "chordPads": {
+    "capturedOn": "2026-11-25",
+    "appVersion": "8.19.3",
+    "game": "Genshin Impact",
+    "instrument": "ukulele",
+    "mode": "chords",
+    "stage": "both"
+  },
   "errors": [],
-  "capturedOn": "2026-11-16",
+  "capturedOn": "2026-11-25",
   "timeZone": "Asia/Manila",
-  "appVersion": "8.10.4"
+  "appVersion": "8.19.3"
 }

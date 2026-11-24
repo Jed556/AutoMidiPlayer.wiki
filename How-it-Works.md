@@ -6,7 +6,7 @@ This page takes a look under the hood of AMP's Svelte 5 / Tauri v2 / Rust deskto
 2. [Playback pipeline](#pipeline)
 3. [Key offsets and automatic detection](#key-offset)
 4. [Transposition](#transpose)
-5. [Note timing, merging, and chord pads](#note-timing)
+5. [Note timing, merging, chord pads, and guitar arrangement](#note-timing)
 6. [Game keys and focus](#keypress-backends)
 7. [Library and file changes](#advanced-file-handling)
 8. [SoundFonts and live MIDI](#audio-and-live-midi)
@@ -16,7 +16,7 @@ This page takes a look under the hood of AMP's Svelte 5 / Tauri v2 / Rust deskto
 
 The Svelte frontend handles the library, controls, Studio, Piano Sheet, Instrument page, and settings. Tauri commands and events connect it to Rust services:
 
-- `crates/amp-core` handles MIDI parsing, library data, pitch mapping, playback timing, synthesis, and ownership of notes and keys.
+- `crates/amp-core` handles MIDI and Guitar Pro parsing, library data, pitch mapping, chord/guitar arrangement, playback timing, synthesis, and ownership of notes and keys.
 - `src-tauri` connects those services to the desktop: MIDI devices, game process/window checks, tray actions, and media controls.
 
 Preferences live in `settings.json`. `AutoMidiPlayer.db` stores the library, queue/playlist records, and per-instrument song settings. Your game, instrument, and keyboard definitions are editable JSON files in `Games` and `KeyboardLayouts`. See [[Getting Started|Getting-Started]] for paths and examples.
@@ -27,13 +27,13 @@ The frontend calls the native backend rather than supplying a browser-only playe
 
 ## Playback Pipeline
 
-Here's the journey from a MIDI file to a note in your game:
+Here's the journey from a MIDI or Guitar Pro file to a note in your game:
 
-1. Parse the file's tracks, tempo changes, notes, controllers, and program changes.
-2. Load your selected instrument/layout and the song settings saved for that context.
+1. Parse the file's tracks, tempo changes, notes, controllers, and program changes. For Guitar Pro files (`.gp` ZIP/GPIF, `.gpx` BCFZ/BCFS/GPIF, and `.gp3`–`.gp5` binary; up to 64 MB, 25,000 bars, and 150,000 notes), AMP expands repeats, alternate endings, and Da Capo / Dal Segno / Coda jumps into a unified timeline while preserving written chord marks and brush/strum directions.
+2. Load your selected instrument, input mode (**Keyboard**, **Chords**, **Frets**, or **Mixed**), layout, and the song settings saved for that context.
 3. Apply track choices, volume, optional note merging, and playback speed.
-4. At each note, use the current key offset, transpose mode, and any enabled timeline marker to find a playable pitch.
-5. In game mode, press the matching key or chord button. In Listen Mode, play the raw or adapted pitch through the software synthesizer.
+4. At each note (or chord/guitar onset), use the current key offset, transpose mode, and any enabled timeline marker to find a playable pitch, chord pad, or guitar wheel/string action.
+5. In game mode, press the matching key, chord pad, or radial wheel selection + strum/string pluck. In Listen Mode, play the raw or adapted pitch through the software synthesizer.
 6. Release notes at the right time, update the player display, and move through the queue.
 
 Tempo events turn MIDI ticks into time; playback speed changes how quickly that time passes. Key markers can change the offset and transpose mode mid-song. Seeking or resuming restores notes that should still be held, without replaying old taps or chord-button attacks.
@@ -98,14 +98,15 @@ Smart checks seven musical modes internally: Ionian, Dorian, Phrygian, Lydian, M
 
 <a name='note-timing'/>
 
-## Note Timing, Merging, and Chord Pads
+## Note Timing, Merging, Chord Pads, and Guitar Arrangement
 
-- **Hold Notes** follows MIDI note lengths instead of tapping every note. With holds enabled, **Tap Threshold** can still turn short notes into taps; **Keypress Delay** sets the tap length. Playback speed is taken into account.
+- **Hold Notes** follows note lengths instead of tapping every note. With holds enabled, **Tap Threshold** can still turn short notes into taps; **Keypress Delay** sets the tap length. Playback speed is taken into account.
 - **Overlap behavior** handles another note arriving on an already-held key. Retriggering can add the configured repress gap so the game recognizes a fresh attack.
-- **Merge Notes** joins overlapping or nearby notes of the same pitch within the same track and MIDI channel. It keeps the first attack and furthest release, averaging the attack velocities. Repeated notes can sound quite different afterward, so try it on a song where it helps.
-- **Auto Chord** can replace a group of at least three note attacks with a game's chord button when their pitch-class set matches exactly within the detection window. It needs matching instrument `chordPads` and layout `chordKeys`. Chord replacement affects game output; the synthesizer still plays note pitches.
+- **Merge Notes** joins overlapping or nearby notes of the same pitch within the same track and channel. It keeps the first attack and furthest release, averaging the attack velocities. Repeated notes can sound quite different afterward, so try it on a song where it helps.
+- **Chord Pads mode (`chordMode: "pads"`)** replaces individual melody keys with dedicated pad-only accompaniment (e.g., Genshin's Ukulele and Lingering Euphonia). Exact chord pitch-class matches within **Strum tolerance** trigger their matching pad directly; beats without an exact match automatically select the closest-fitting pad from the instrument's chord palette using sounding pitch weights, bass weight, and neighboring-beat context.
+- **Guitar Chord, Fret, and Mixed modes (`chordMode: "wheel"`)** run a bounded-lookahead beam search across available chord strums (down via right-click, up via left-click), individual string plucks, shared-fret voicings, and (in **Mixed** mode) mode switches (`Z` in NTE). The planner accounts for real-time page-turn and mode-switch timing budgets at the current playback speed, prefers written Guitar Pro chord marks and brush directions when present, and prepares the wheel page and selector click ahead of each musical onset.
 
-These settings change playback data without rewriting your MIDI file. Live MIDI input doesn't use song-only merging, Auto Chord, key offsets, or timeline markers.
+These settings change playback data without rewriting your source file. Live MIDI input doesn't use song-only merging, pad/guitar arrangement, key offsets, or timeline markers.
 
 <a name='keypress-backends'/>
 
@@ -125,15 +126,15 @@ Song notes, song pedals, live input, and local previews keep separate ownership.
 
 ## Library and File Changes
 
-Your library references MIDI files at their original paths. Folder scans look through `.mid` and `.midi` files, read their metadata, and compare paths and file hashes. Filesystem watchers wait for a burst of changes to settle before rescanning.
+Your library references MIDI and Guitar Pro files at their original paths. Folder scans look through `.mid`, `.midi`, `.gp`, `.gpx`, `.gp5`, `.gp4`, and `.gp3` files, read their metadata, and compare paths and file hashes. Filesystem watchers wait for a burst of changes to settle before rescanning.
 
 | What changes? | What AMP does |
 |---|---|
-| A new valid MIDI appears in the scan folder | Imports it unless it's excluded or another existing file already has the same hash. |
+| A new valid MIDI or Guitar Pro file appears in the scan folder | Imports it unless it's excluded or another existing file already has the same hash. |
 | A known file's contents change | Refreshes its hash, duration, and native BPM while keeping the song record. |
 | The same content moves and the old path no longer exists | Can update the existing record to the new path, preserving its identity and settings. |
 | Two existing files have identical contents | Lists the extra file as a duplicate for review. |
-| A file can't be parsed | Lists an invalid-file issue instead of treating it as playable MIDI. |
+| A file can't be parsed | Lists an invalid-file issue instead of treating it as a playable song. |
 | A referenced file disappears | Marks it missing and reconciles unavailable library and queue entries. |
 | You remove a song but leave its file in the scan folder | Excludes it from automatic reimport until you restore it through File Issues. |
 | You restore or delete a File Issues entry | Applies that entry's action. Deleting a source file requires confirmation. |
@@ -150,12 +151,12 @@ On **Instrument**, picking a MIDI device remembers your choice and connects auto
 
 You can play live alongside a backing song. Changing pages, minimizing, or closing to the tray doesn't end the session. A disconnected device releases its output. After reconnecting, reselect it or use Refresh to connect again. With Hold Notes enabled, live holds follow Note Off. The song Tap Threshold can't apply because the note's length isn't known until you release it.
 
-See the [native MIDI notes](https://github.com/Jed556/AutoMidiPlayer/blob/main/docs/native-midi-input.md) for platform requirements and the real-device acceptance checklist.
+See [[MIDI Devices|How-to-Use#play-midi-input]] and [[Platform requirements|Getting-Started#platforms]] for live MIDI controls and OS permission requirements.
 
 <a name='discovery-architecture'/>
 
 ## Discovery Status
 
-**Discover** and **New Playlist** show under-construction screens. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
+**Discover** shows an under-construction screen. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
 
-For now, use local MIDI imports, folder scanning, and the queue. [[How to Use|How-to-Use]] walks through the available controls.
+For now, use local MIDI or Guitar Pro imports, folder scanning, playlists, and the queue. [[How to Use|How-to-Use]] walks through the available controls.

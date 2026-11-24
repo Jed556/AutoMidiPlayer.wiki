@@ -30,13 +30,15 @@ This wiki documents the current desktop app, built with Svelte 5, Tauri v2, and 
 
 ## How do I download songs directly in the app?
 
-**Discover is still under construction.** Online search, previews, and downloads aren't available through that page yet. Download a `.mid` or `.midi` file yourself, then use **Import MIDI** in Songs. [[How To Use|How-to-Use#add]] has the steps.
+**Discover is still under construction.** Online search, previews, and downloads aren't available through that page yet. Download a MIDI (`.mid`, `.midi`) or Guitar Pro (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`) file yourself, then use **Import MIDI / Guitar Pro files** in Songs (or drag and drop it onto the app). [[How To Use|How-to-Use#add]] has the steps.
 
 <a name='midi'/>
 
-## What kinds of MIDI files work best?
+## What kinds of song files work best?
 
-Cleanly separated melody and accompaniment tracks make things easier. Start with a few tracks, listen, and add more if the result sounds good. A full orchestral MIDI can get pretty noisy and inaccurate on a small in-game instrument 😅
+AMP plays both **MIDI** (`.mid`, `.midi`) and **Guitar Pro** (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`) files. Cleanly separated melody and accompaniment tracks make things easier. Start with a few tracks, listen, and add more if the result sounds good. A full orchestral file can get pretty noisy and inaccurate on a small in-game instrument 😅
+
+For guitar instruments like NTE's Guitar, **Guitar Pro tabs** often work even better than generic MIDI files because AMP reads their written chord marks and brush/strum directions (up vs. down) when arranging **Chords** and **Mixed** playback. See [[Guitar Modes|How-to-Use#play-guitar]] and [[Chord Pads|How-to-Use#play-chords]] for mode setup.
 
 Use key offsets, Auto Correct, and transposition to fit the notes to your instrument. **Full Chromatic (Raw)** Listen Mode plays the original pitches; **Game Preview (Adapted)** helps you hear what fits the selected instrument. These tools help with the arrangement, but they can't give an instrument notes it doesn't have.
 

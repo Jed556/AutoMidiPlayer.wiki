@@ -9,7 +9,7 @@ The list describes bundled mappings, not a promise that every game or MIDI devic
 - Each key pairs with the note in the same position. Notes follow the configuration's row order, which may run from high octaves to low ones.
 - Uppercase letters and shifted symbols use **Shift**. For example, `Q` means Shift+Q and `!` means Shift+1.
 - A prefix such as `^a` means **Ctrl+A**. A lone `^` is the caret key, **Shift+6**.
-- Chord buttons and pedal bindings are listed separately below; they do not add individual playable pitches.
+- Chord pads, chord/fret wheels, and pedal bindings are listed separately below; they do not add individual melody-keyboard pitches.
 - Some Sky instrument names include **𝄐** (Fermata) to indicate extended hold-note support.
 
 ## Bundled Instruments
@@ -818,14 +818,30 @@ The list describes bundled mappings, not a promise that every game or MIDI devic
 </tbody>
 </table>
 
-## Chord Buttons
+## Chord Pads (Pad-Only Chords Mode)
 
-These layouts provide separate game chord buttons. Auto Chord can use them when the song matches a defined chord.
+These instruments have a dedicated **Chords** mode that uses chord pads instead of melody keys. Switch to **Chords** in the Instrument view to use these bindings.
 
 | Game | Instrument | Layout | Chord = key |
 |---|---|---|---|
-| Genshin Impact | Lingering Euphonia | QWERTY (Melody) | C = q; Dm = w; Em = e; F = r; G = t; Am = y; G7 = u |
-| Genshin Impact | Ukulele | QWERTY (Melody) | C = q; Dm = w; Em = e; F = r; G = t; Am = y; G7 = u |
+| Genshin Impact | Lingering Euphonia | QWERTY (Chords) | C = `q`; Dm = `w`; Em = `e`; F = `r`; G = `t`; Am = `y`; G7 = `u` |
+| Genshin Impact | Ukulele | QWERTY (Chords) | C = `q`; Dm = `w`; Em = `e`; F = `r`; G = `t`; Am = `y`; G7 = `u` |
+
+## Chord & Fret Wheels
+
+These instruments support radial chord and fret wheels (with **Keyboard**, **Chords**, **Frets**, and **Mixed** modes). See [[Guitar Modes|How-to-Use#play-guitar]] for setup, synchronization, and limitations.
+
+### Neverness to Everness — Guitar
+
+- **Chord layout:** Chord Wheel (`NTE_Chord_Wheel`) — 24 chords across 4 pages (6 per page), page keys `R` / `T`.
+- **Fret layout:** Fret Wheel (`NTE_Fret_Wheel`) — frets 1–24 (4 pages) + Open (page 5), mode key `Z`, string keys: String 1 (E4) = `6`; String 2 (B3) = `5`; String 3 (G3) = `4`; String 4 (D3) = `3`; String 5 (A2) = `2`; String 6 (E2) = `1`.
+
+| Page | Chords (clockwise from top) |
+|---|---|
+| 1 | G, Am, Bm, C, D, Em |
+| 2 | Cmaj7, C7, Cm7, G7, C9, Cm9 |
+| 3 | C5, D5, G5, A5, Cmaj9, Cadd9 |
+| 4 | G/B, Am7/G, D/F#, F/A, A, Dm |
 
 ## Pedal Bindings
 
