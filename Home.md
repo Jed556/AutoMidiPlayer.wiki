@@ -91,7 +91,7 @@ Head over to **[[Getting Started|Getting-Started]]**.
 Already have the app?  
 Skip ahead to **[[How To Use|How-to-Use]]** for a full guide on playing songs.
 
-And yeah—make sure to read the **[[Disclaimer|Disclaimer]]** before using the app 👀
+And yeah... make sure to read the **[[Disclaimer|Disclaimer]]** before using the app 👀
 
 <a name='special-thanks'/>
 

@@ -831,10 +831,10 @@ These instruments have a dedicated **Chords** mode that uses chord pads instead 
 
 These instruments support radial chord and fret wheels (with **Keyboard**, **Chords**, **Frets**, and **Mixed** modes). See [[Guitar Modes|How-to-Use#play-guitar]] for setup, synchronization, and limitations.
 
-### Neverness to Everness — Guitar
+### Neverness to Everness - Guitar
 
-- **Chord layout:** Chord Wheel (`NTE_Chord_Wheel`) — 24 chords across 4 pages (6 per page), page keys `R` / `T`.
-- **Fret layout:** Fret Wheel (`NTE_Fret_Wheel`) — frets 1–24 (4 pages) + Open (page 5), mode key `Z`, string keys: String 1 (E4) = `6`; String 2 (B3) = `5`; String 3 (G3) = `4`; String 4 (D3) = `3`; String 5 (A2) = `2`; String 6 (E2) = `1`.
+- **Chord layout:** Chord Wheel (`NTE_Chord_Wheel`) - 24 chords across 4 pages (6 per page), page keys `R` / `T`.
+- **Fret layout:** Fret Wheel (`NTE_Fret_Wheel`) - frets 1–24 (4 pages) + Open (page 5), mode key `Z`, string keys: String 1 (E4) = `6`; String 2 (B3) = `5`; String 3 (G3) = `4`; String 4 (D3) = `3`; String 5 (A2) = `2`; String 6 (E2) = `1`.
 
 | Page | Chords (clockwise from top) |
 |---|---|
@@ -849,7 +849,7 @@ These are the bundled defaults. You can edit pedals in AMP; changes are shared b
 
 | Layout ID | Layout | Sustain | Sostenuto | Soft / una corda |
 |---|---|---|---|---|
-| `QWERTY_61Keys` | QWERTY | space | — | — |
-| `QWERTY_88Keys` | QWERTY | space | — | — |
+| `QWERTY_61Keys` | QWERTY | space | - | - |
+| `QWERTY_88Keys` | QWERTY | space | - | - |
 
 Other bundled layouts not selected by a current instrument: `Sky_QWERTY_4`.

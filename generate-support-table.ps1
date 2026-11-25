@@ -35,38 +35,38 @@ foreach ($file in $layoutFiles) {
 }
 
 $games = @(foreach ($folder in Get-ChildItem -LiteralPath $gamesRoot -Directory) {
-    $game = Get-Content -LiteralPath (Join-Path $folder.FullName 'game.json') -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
-    $instruments = @(Get-ChildItem -LiteralPath (Join-Path $folder.FullName 'Instruments') -File -Recurse -Filter '*.json' |
-        ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable } |
-        Sort-Object { $_.name })
-    [pscustomobject]@{ Name = $game.displayName; Instruments = $instruments }
-}) | Sort-Object Name
+        $game = Get-Content -LiteralPath (Join-Path $folder.FullName 'game.json') -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+        $instruments = @(Get-ChildItem -LiteralPath (Join-Path $folder.FullName 'Instruments') -File -Recurse -Filter '*.json' |
+            ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable } |
+            Sort-Object { $_.name })
+        [pscustomobject]@{ Name = $game.displayName; Instruments = $instruments }
+    }) | Sort-Object Name
 
 $usedLayouts = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $chordPadRows = [System.Collections.Generic.List[string]]::new()
 $wheelSections = [System.Collections.Generic.List[string]]::new()
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.AddRange([string[]]@(
-    '# Supported Games, Instruments, and Keyboard Layouts',
-    '',
-    'Looking for the right instrument or bindings? These tables come from AMP''s bundled JSON files under `src-tauri/resources/defaults/`. Your own edited configurations can differ.',
-    '',
-    'The list describes bundled mappings, not a promise that every game or MIDI device has been tested on every operating system. See [[Getting Started|Getting-Started]] for platform requirements.',
-    '',
-    '## Reading the Key Maps',
-    '',
-    '- Each key pairs with the note in the same position. Notes follow the configuration''s row order, which may run from high octaves to low ones.',
-    '- Uppercase letters and shifted symbols use **Shift**. For example, `Q` means Shift+Q and `!` means Shift+1.',
-    '- A prefix such as `^a` means **Ctrl+A**. A lone `^` is the caret key, **Shift+6**.',
-    '- Chord pads, chord/fret wheels, and pedal bindings are listed separately below; they do not add individual melody-keyboard pitches.',
-    '- Some Sky instrument names include **𝄐** (Fermata) to indicate extended hold-note support.',
-    '',
-    '## Bundled Instruments',
-    '',
-    '<table>',
-    '<thead><tr><th>Game</th><th>Instrument</th><th>Playable Keys</th><th>Keyboard Layout</th><th>Key Map</th><th>Notes</th></tr></thead>',
-    '<tbody>'
-))
+        '# Supported Games, Instruments, and Keyboard Layouts',
+        '',
+        'Looking for the right instrument or bindings? These tables come from AMP''s bundled JSON files under `src-tauri/resources/defaults/`. Your own edited configurations can differ.',
+        '',
+        'The list describes bundled mappings, not a promise that every game or MIDI device has been tested on every operating system. See [[Getting Started|Getting-Started]] for platform requirements.',
+        '',
+        '## Reading the Key Maps',
+        '',
+        '- Each key pairs with the note in the same position. Notes follow the configuration''s row order, which may run from high octaves to low ones.',
+        '- Uppercase letters and shifted symbols use **Shift**. For example, `Q` means Shift+Q and `!` means Shift+1.',
+        '- A prefix such as `^a` means **Ctrl+A**. A lone `^` is the caret key, **Shift+6**.',
+        '- Chord pads, chord/fret wheels, and pedal bindings are listed separately below; they do not add individual melody-keyboard pitches.',
+        '- Some Sky instrument names include **𝄐** (Fermata) to indicate extended hold-note support.',
+        '',
+        '## Bundled Instruments',
+        '',
+        '<table>',
+        '<thead><tr><th>Game</th><th>Instrument</th><th>Playable Keys</th><th>Keyboard Layout</th><th>Key Map</th><th>Notes</th></tr></thead>',
+        '<tbody>'
+    ))
 
 function Get-InstrumentKeyboardLayouts([hashtable]$Instrument) {
     if ($Instrument.ContainsKey('keyboardLayouts')) { return @($Instrument.keyboardLayouts) }
@@ -131,13 +131,14 @@ foreach ($game in $games) {
                     "$($chords[$index].name) = ``$($layout.chordKeys[$index])``"
                 }
                 $chordPadRows.Add("| $($game.Name) | $($instrument.name) | $($layout.name) | $($pairs -join '; ') |")
-            } elseif ($chordMode -eq 'wheel' -and $chords.Count -and $layout.chordWheel) {
+            }
+            elseif ($chordMode -eq 'wheel' -and $chords.Count -and $layout.chordWheel) {
                 $wheel = $layout.chordWheel
                 $slotsPerPage = [math]::Max(1, @($wheel.positions).Count)
-                $pageKeys = if ($wheel.pageKeys.Count -ge 2) { "``$($wheel.pageKeys[0].ToUpper())`` / ``$($wheel.pageKeys[1].ToUpper())``" } else { '—' }
-                $wheelSections.Add("### $($game.Name) — $($instrument.name)")
+                $pageKeys = if ($wheel.pageKeys.Count -ge 2) { "``$($wheel.pageKeys[0].ToUpper())`` / ``$($wheel.pageKeys[1].ToUpper())``" } else { '-' }
+                $wheelSections.Add("### $($game.Name) - $($instrument.name)")
                 $wheelSections.Add('')
-                $wheelSections.Add("- **Chord layout:** $($layout.name) (``$layoutId``) — $($chords.Count) chords across $($wheel.pageCount) pages ($slotsPerPage per page), page keys $pageKeys.")
+                $wheelSections.Add("- **Chord layout:** $($layout.name) (``$layoutId``) - $($chords.Count) chords across $($wheel.pageCount) pages ($slotsPerPage per page), page keys $pageKeys.")
                 if ($fretLayouts.Count) {
                     foreach ($fretId in $fretLayouts) {
                         if (!$layouts.ContainsKey($fretId)) { throw "Missing fret layout '$fretId' for $($instrument.name)" }
@@ -148,9 +149,9 @@ foreach ($game in $games) {
                         $stringPairs = for ($s = 0; $s -lt [math]::Min($tuningNames.Count, @($fb.stringKeys).Count); $s++) {
                             "String $($s + 1) ($($tuningNames[$s])) = ``$($fb.stringKeys[$s])``"
                         }
-                        $modeKeyLabel = if ($fb.modeKey) { "``$($fb.modeKey.ToUpper())``" } else { '—' }
+                        $modeKeyLabel = if ($fb.modeKey) { "``$($fb.modeKey.ToUpper())``" } else { '-' }
                         $fretCount = if ($instrument.guitar.fretCount) { $instrument.guitar.fretCount } else { 24 }
-                        $wheelSections.Add("- **Fret layout:** $($fretLayout.name) (``$fretId``) — frets 1–$fretCount (4 pages) + Open (page 5), mode key $modeKeyLabel, string keys: $($stringPairs -join '; ').")
+                        $wheelSections.Add("- **Fret layout:** $($fretLayout.name) (``$fretId``) - frets 1–$fretCount (4 pages) + Open (page 5), mode key $modeKeyLabel, string keys: $($stringPairs -join '; ').")
                     }
                 }
                 $wheelSections.Add('')
@@ -167,22 +168,22 @@ foreach ($game in $games) {
     }
 }
 $lines.AddRange([string[]]@('</tbody>', '</table>', '', '## Chord Pads (Pad-Only Chords Mode)', '',
-    'These instruments have a dedicated **Chords** mode that uses chord pads instead of melody keys. Switch to **Chords** in the Instrument view to use these bindings.', '',
-    '| Game | Instrument | Layout | Chord = key |', '|---|---|---|---|'))
+        'These instruments have a dedicated **Chords** mode that uses chord pads instead of melody keys. Switch to **Chords** in the Instrument view to use these bindings.', '',
+        '| Game | Instrument | Layout | Chord = key |', '|---|---|---|---|'))
 $lines.AddRange($chordPadRows)
 if ($wheelSections.Count) {
     $lines.AddRange([string[]]@('', '## Chord & Fret Wheels', '',
-        'These instruments support radial chord and fret wheels (with **Keyboard**, **Chords**, **Frets**, and **Mixed** modes). See [[Guitar Modes|How-to-Use#play-guitar]] for setup, synchronization, and limitations.', ''))
+            'These instruments support radial chord and fret wheels (with **Keyboard**, **Chords**, **Frets**, and **Mixed** modes). See [[Guitar Modes|How-to-Use#play-guitar]] for setup, synchronization, and limitations.', ''))
     $lines.AddRange($wheelSections)
 }
 $lines.AddRange([string[]]@('## Pedal Bindings', '',
-    'These are the bundled defaults. You can edit pedals in AMP; changes are shared by instruments using the same layout. A binding still needs support from the game instrument.', '',
-    '| Layout ID | Layout | Sustain | Sostenuto | Soft / una corda |', '|---|---|---|---|---|'))
+        'These are the bundled defaults. You can edit pedals in AMP; changes are shared by instruments using the same layout. A binding still needs support from the game instrument.', '',
+        '| Layout ID | Layout | Sustain | Sostenuto | Soft / una corda |', '|---|---|---|---|---|'))
 foreach ($layout in @($layouts.Values | Sort-Object { $_.id })) {
     if (!$layout.sustainKey -and !$layout.sostenutoKey -and !$layout.unaCordaKey) { continue }
-    $sustain = if ($layout.sustainKey) { $layout.sustainKey } else { '—' }
-    $sostenuto = if ($layout.sostenutoKey) { $layout.sostenutoKey } else { '—' }
-    $soft = if ($layout.unaCordaKey) { $layout.unaCordaKey } else { '—' }
+    $sustain = if ($layout.sustainKey) { $layout.sustainKey } else { '-' }
+    $sostenuto = if ($layout.sostenutoKey) { $layout.sostenutoKey } else { '-' }
+    $soft = if ($layout.unaCordaKey) { $layout.unaCordaKey } else { '-' }
     $lines.Add("| ``$($layout.id)`` | $($layout.name) | $sustain | $sostenuto | $soft |")
 }
 $unused = @($layouts.Keys | Where-Object { !$usedLayouts.Contains($_) } | Sort-Object)

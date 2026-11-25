@@ -12,7 +12,7 @@ Ready to play? Start with a local MIDI or Guitar Pro file, check the tracks in L
 
 AMP supports standard **MIDI** files (`.mid`, `.midi`) and **Guitar Pro** tabs (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`).
 
-1. Use **Import MIDI / Guitar Pro files** (**+**) in **Songs** — or drag and drop supported files directly onto **Songs** or a playlist — to import one or more songs.
+1. Use **Import MIDI / Guitar Pro files** (**+**) in **Songs** or drag and drop supported files directly onto **Songs** or a playlist to import one or more songs.
 2. For a whole library, choose **Settings > Locations > MIDI Library Folder**, then scan the folder. Enable **Auto Scan MIDI Folder** to keep the library synchronized with file changes across both MIDI and Guitar Pro files.
 3. Select a song, choose the tracks you want, and preview it in [Listen Mode](#listen).
 
@@ -214,9 +214,9 @@ For custom game, instrument, and keyboard configuration, see [[Getting Started|G
 
 Supported instruments can map these MIDI controls to game keys:
 
-* **Sustain / Damper** — CC 64.
-* **Sostenuto** — CC 66.
-* **Soft / Una Corda** — CC 67.
+* **Sustain / Damper** - CC 64.
+* **Sostenuto** - CC 66.
+* **Soft / Una Corda** - CC 67.
 
 Choose the game, instrument, and layout, then click the gear beside **Pedals** in the Instrument footer. Record each game's pedal key in **Pedal Bindings**. Edits save immediately; **Clear** removes a binding, and **Reset** restores the bundled pedal bindings for that layout.
 
@@ -226,7 +226,7 @@ Bindings belong to the keyboard layout and are shared by instruments using that 
 
 ### Chord Pads Mode (Pad-Only Chords)
 
-Instruments with dedicated chord pads — such as **Genshin Impact → Ukulele** and **Lingering Euphonia** — offer a separate **Chords** input mode that uses only chord pads instead of individual melody keys.
+Instruments with dedicated chord pads such as **Genshin Impact → Ukulele** and **Lingering Euphonia** offer a separate **Chords** input mode that uses only chord pads instead of individual melody keys.
 
 1. Select the instrument in **Instrument** (for example, **Genshin Impact → Ukulele**).
 2. In the top-right **Mode** selector, switch from **Keyboard** to **Chords** (pause playback before switching modes). AMP automatically selects the chord-pad layout (such as **QWERTY (Chords)**).
@@ -242,7 +242,7 @@ During playback in pad-only **Chords** mode, AMP matches exact chord pitch class
 
 ### Guitar Modes (Keyboard, Chords, Frets, and Mixed)
 
-Guitar instruments with chord and fret wheels — such as **Neverness to Everness (NTE) → Guitar** — provide up to four input modes in the top-right **Mode** switcher:
+Guitar instruments with chord and fret wheels such as **Neverness to Everness (NTE) → Guitar** provide up to four input modes in the top-right **Mode** switcher:
 
 | Mode | Layout | How it plays |
 | --- | --- | --- |
@@ -279,7 +279,7 @@ Use the **View** toggle (**In-game** / **Guitar**) at the top right to switch be
 
 * **Windows-only mouse output:** Radial wheel cursor movement and strum clicks are currently supported on Windows only.
 * **Manual re-synchronization:** AMP does not read the game screen. Re-sync the current page (and **Current game mode** in Mixed mode) if you change pages or modes directly in-game, reopen the instrument, or interrupt a page switch.
-* **Shared-fret constraint:** In **Frets** mode, simultaneous notes at the same onset must fit on distinct strings at one shared fret. Notes that cannot be voiced together — or cannot be reached within page/mode transition timings at the current speed — are skipped (reported beneath the fretboard) or pause playback. Lower playback **Speed** for dense passages.
+* **Shared-fret constraint:** In **Frets** mode, simultaneous notes at the same onset must fit on distinct strings at one shared fret. Notes that cannot be voiced together (or cannot be reached within page/mode transition timings at the current speed) are skipped (reported beneath the fretboard) or pause playback. Lower playback **Speed** for dense passages.
 * **Guitar Pro advantage:** Importing `.gp` / `.gpx` / `.gp5` / `.gp4` / `.gp3` tabs provides written chord marks and brush/strum directions, which AMP uses to pick matching chord shapes and choose down-strums vs. up-strums.
 * **Screen calibration and timing:** Wheel coordinates and timings are stored in `KeyboardLayouts/NTE_Chord_Wheel.json` (and string/mode keys in `NTE_Fret_Wheel.json`). Coordinates use thousandths of the foreground game window's client width and height (`[693, 255]` means 69.3% across, 25.5% down). Defaults target a 16:9 game area; adjust them if your aspect ratio or UI layout differs, then reload configs in **Settings → Locations**.
 
