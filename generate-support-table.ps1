@@ -136,9 +136,11 @@ foreach ($game in $games) {
                 $wheel = $layout.chordWheel
                 $slotsPerPage = [math]::Max(1, @($wheel.positions).Count)
                 $pageKeys = if ($wheel.pageKeys.Count -ge 2) { "``$($wheel.pageKeys[0].ToUpper())`` / ``$($wheel.pageKeys[1].ToUpper())``" } else { '-' }
+                $timbreKey = if ($wheel.timbreKey) { ", timbre key ``$($wheel.timbreKey.ToUpper())``" } else { '' }
+                $strumBindings = if ($wheel.strumButtons) { ", strum up/down ``$($wheel.strumButtons.up)`` / ``$($wheel.strumButtons.down)``" } else { '' }
                 $wheelSections.Add("### $($game.Name) - $($instrument.name)")
                 $wheelSections.Add('')
-                $wheelSections.Add("- **Chord layout:** $($layout.name) (``$layoutId``) - $($chords.Count) chords across $($wheel.pageCount) pages ($slotsPerPage per page), page keys $pageKeys.")
+                $wheelSections.Add("- **Chord layout:** $($layout.name) (``$layoutId``) - $($chords.Count) chords across $($wheel.pageCount) pages ($slotsPerPage per page), page keys $pageKeys$timbreKey$strumBindings.")
                 if ($fretLayouts.Count) {
                     foreach ($fretId in $fretLayouts) {
                         if (!$layouts.ContainsKey($fretId)) { throw "Missing fret layout '$fretId' for $($instrument.name)" }
@@ -149,9 +151,10 @@ foreach ($game in $games) {
                         $stringPairs = for ($s = 0; $s -lt [math]::Min($tuningNames.Count, @($fb.stringKeys).Count); $s++) {
                             "String $($s + 1) ($($tuningNames[$s])) = ``$($fb.stringKeys[$s])``"
                         }
-                        $modeKeyLabel = if ($fb.modeKey) { "``$($fb.modeKey.ToUpper())``" } else { '-' }
+                        $modeKeyLabel = if ($fb.modeKey) { "``$($fb.modeKey.ToUpper())``" } elseif ($wheel.modeKey) { "``$($wheel.modeKey.ToUpper())``" } else { '-' }
+                        $fretTimbreKey = if ($fb.timbreKey) { ", timbre key ``$($fb.timbreKey.ToUpper())``" } elseif ($wheel.timbreKey) { ", timbre key ``$($wheel.timbreKey.ToUpper())``" } else { '' }
                         $fretCount = if ($instrument.guitar.fretCount) { $instrument.guitar.fretCount } else { 24 }
-                        $wheelSections.Add("- **Fret layout:** $($fretLayout.name) (``$fretId``) - frets 1–$fretCount (4 pages) + Open (page 5), mode key $modeKeyLabel, string keys: $($stringPairs -join '; ').")
+                        $wheelSections.Add("- **Fret layout:** $($fretLayout.name) (``$fretId``) - frets 1–$fretCount (4 pages) + Open (page 5), mode key $modeKeyLabel$fretTimbreKey, string keys: $($stringPairs -join '; ').")
                     }
                 }
                 $wheelSections.Add('')

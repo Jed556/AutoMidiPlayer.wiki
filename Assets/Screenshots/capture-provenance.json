@@ -120,7 +120,7 @@
   },
   "guitarChords": {
     "capturedOn": "2026-11-25",
-    "appVersion": "8.19.3",
+    "appVersion": "8.20.0",
     "game": "NTE",
     "instrument": "nte-guitar",
     "mode": "chords",
@@ -128,7 +128,7 @@
   },
   "guitarFrets": {
     "capturedOn": "2026-11-25",
-    "appVersion": "8.19.3",
+    "appVersion": "8.20.0",
     "game": "NTE",
     "instrument": "nte-guitar",
     "mode": "mixed",
@@ -137,7 +137,7 @@
   },
   "guitarFretboard": {
     "capturedOn": "2026-11-25",
-    "appVersion": "8.19.3",
+    "appVersion": "8.20.0",
     "game": "NTE",
     "instrument": "nte-guitar",
     "mode": "frets",
@@ -154,5 +154,5 @@
   "errors": [],
   "capturedOn": "2026-11-25",
   "timeZone": "Asia/Manila",
-  "appVersion": "8.19.3"
+  "appVersion": "8.20.0"
 }
