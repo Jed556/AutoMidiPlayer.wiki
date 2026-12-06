@@ -90,7 +90,7 @@ const examples = [
       { point: [540, 134], box: [110, 184, 1020, 42], title: 'Browse, Recents, search, and sources', text: 'Switch enabled catalogs, search, sort results, or revisit cached Recents.' },
       { point: [393, 535], box: [357, 432, 72, 36], title: 'Preview or add a song', text: 'Listen to a full preview right away or save the MIDI and cover art to your library.' },
       { point: [1300, 445], box: [1170, 52, 260, 340], title: 'Inspect details and filter creators', text: 'Click a card to open Details (click again to close), or click a creator to filter.' },
-      { point: [120, 762], box: [12, 734, 56, 56], title: 'Manage catalogs in Settings', text: 'Add official or custom HTTPS sources under Settings → MIDI Sources.' },
+      { point: [115, 767], box: [22, 742, 52, 50], title: 'Manage catalogs in Settings', text: 'Add official or custom HTTPS sources under Settings → MIDI Sources.' },
     ],
   },
   {
