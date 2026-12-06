@@ -10,7 +10,7 @@ This page takes a look under the hood of AMP's Svelte 5 / Tauri v2 / Rust deskto
 6. [Game keys and focus](#keypress-backends)
 7. [Library and file changes](#advanced-file-handling)
 8. [SoundFonts and live MIDI](#audio-and-live-midi)
-9. [Discovery status](#discovery-architecture)
+9. [Discovery architecture](#discovery-architecture)
 
 ## Application Architecture
 
@@ -155,8 +155,13 @@ See [[MIDI Devices|How-to-Use#play-midi-input]] and [[Platform requirements|Gett
 
 <a name='discovery-architecture'/>
 
-## Discovery Status
+## Discovery Architecture
 
-**Discover** shows an under-construction screen. The native online-MIDI adapter currently returns empty searches and doesn't implement provider downloads or previews. Legacy account rotation, encrypted provider credentials, and remote preview/cache features haven't been ported here yet.
+**Discover** connects AMP's Rust backend and Svelte UI to external MIDI catalogs through a read-only version 1 JSON HTTP manifest contract shared by official directory presets and user-installed custom add-ons (`Settings → MIDI Sources`):
 
-For now, use local MIDI or Guitar Pro imports, folder scanning, playlists, and the queue. [[How to Use|How-to-Use]] walks through the available controls.
+- **Manifest & origin enforcement:** Custom sources require a public HTTPS URL (`manifest.json`), disallow embedded credentials, URL fragments, redirects, and private/loopback DNS targets, and restrict all catalog, preview, and download endpoints to the manifest origin. Official presets may declare reviewed media CDN origins.
+- **Byte & media validation:** Downloaded MIDI payloads are checked for valid headers (`MThd`) and image assets for supported formats before playback, display, or library import.
+- **Streaming preview & Recents cache:** Previews stream synthesized PCM chunks from Rust (`MidiPreview`) through a WebAudio lookahead queue with seeking support without replacing the main library track, and recent previews cache locally for offline replay under **Recents**.
+- **Persistent downloads & Album Art:** Downloaded songs write directly to the configured MIDI library folder (or app-data `MIDIs` when unset/disabled), store cover artwork under an `Album Art` subfolder, and populate title/artist metadata automatically in `AutoMidiPlayer.db`.
+
+For the exact HTTP endpoint contract and add-on builder guide, see the [AMP Discovery Source Template](https://github.com/Jed556/amp-source-template). For everyday controls, see [[Discover Songs|How-to-Use#discover]].

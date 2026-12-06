@@ -49,7 +49,7 @@ On macOS 14 and earlier, you can also right-click the app and choose **Open**.
 5. Turn on **Listen Mode** to try it through your speakers. **Raw** plays the original pitches; **Adapted** previews pitches mapped to your selected instrument.
 6. Ready to play in-game? Turn Listen Mode off, open the game's instrument screen, and press Play. On Windows, macOS, and X11, AMP tries to focus your selected game and pauses when that game loses focus.
 
-**Discover** (online search/downloads) is still under construction. Local MIDI and Guitar Pro files are the way to get started.
+Or enable a catalog in [[Settings → MIDI Sources|How-to-Use#settings-midi-sources]] and browse, preview, and download songs directly from [[Discover|How-to-Use#discover]].
 
 Head over to [[How to Use|How-to-Use]] for track controls, [[Chord Pads|How-to-Use#play-chords]], [[Guitar Modes|How-to-Use#play-guitar]], note timing, SoundFonts, live MIDI input, and more.
 

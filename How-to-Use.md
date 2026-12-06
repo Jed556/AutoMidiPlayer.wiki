@@ -25,7 +25,40 @@ Imported songs retain a link to their source files. Keep those files available w
 
 ## Discover Songs (Online MIDI)
 
-**Discover** currently shows an under-construction page. Online search, previews, downloads, repository selection, and account management are not available through this page yet. Download MIDI or Guitar Pro files using your browser and import them locally.
+Use **Discover** to browse online MIDI catalogs, preview full arrangements with SoundFonts, and add downloaded `.mid` files straight into your library.
+
+### Before you start
+
+Enable at least one catalog under **[Settings → MIDI Sources](#settings-midi-sources)** first. If no sources are enabled yet, Discover shows a prompt pointing you back to Settings.
+
+### Browse, search, and filter
+
+- **Switch sources**: Use the source dropdown in the toolbar to change between enabled catalogs.
+- **Browse vs. Recents**: **Browse** loads pages from the selected catalog; **Recents** shows songs you previewed recently (playable offline from local cache).
+- **Search & sort**: Use the search box to query the active catalog, and use **Sort** to reorder loaded results by default order, title, artist, duration, BPM, popularity, or downloads.
+
+### Preview before downloading
+
+Click the circular play button on any card (white by default; turns green while that card is playing) to stream a full SoundFont preview right inside AMP:
+
+- The lower-left player bar displays a **PREVIEWING** badge along with the preview song's title, artist/uploader credit, and cover art without overwriting your main library queue.
+- The seekbar becomes green-tinted so you can scrub anywhere inside the preview, and a compact green preview play/pause bubble appears beside the main Play button.
+
+### Inspect details and filter by creator
+
+Click any card to open the **Details** sidebar; click the same card again (or use the sidebar toggle) to close it. When a source provides **Artist**, **Arranger**, or **Uploader** entries alongside search support, click any name in Details to filter the catalog for more MIDIs by that creator.
+
+### Download and save to your library
+
+Click the **Download button** on a card to save the MIDI and automatically import it into **Songs**:
+
+- AMP saves downloaded MIDIs into your selected **MIDI Library Folder** when **Save Discovery downloads to the MIDI library folder** is enabled in **Settings → Locations**; otherwise they go into the `MIDIs` folder inside [app data](#settings-folder-data).
+- Source-provided **title**, **artist**, and **cover art** are saved to the new song entry automatically, with downloaded cover images stored in an `Album Art` subfolder alongside your MIDIs.
+- If a file with the same name already exists, choose **Overwrite**, **Keep both (add a number)**, or **Cancel**. Downloaded MIDIs remain safe during cache cleanups and **Clear Data**, and can be re-imported later.
+
+![Discover walkthrough: source switcher, search, preview and download actions, and song details](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-discover-annotated.svg)
+
+Want to publish or connect your own catalog add-on? Follow the **[AMP Discovery Source Template](https://github.com/Jed556/amp-source-template)** guide on GitHub.
 
 <a name='song-list'/>
 
@@ -347,7 +380,7 @@ What? you already forgot? No worries, here's a link to the [Control Panel](#cont
 
 # Settings
 
-Use the Settings navigation to jump between Player, Audio, Hotkeys, New Song Defaults, Style, System, Updates, Locations, Storage, Crash Reporting, Alerts, and Debug.
+Use the Settings navigation to jump between Player, Audio, Hotkeys, New Song Defaults, MIDI Sources, Style, System, Updates, Locations, Storage, Crash Reporting, Alerts, and Debug.
 
 <a name='settings-player'/>
 
@@ -406,6 +439,29 @@ With **Gap Filling** disabled, select one SoundFont. With it enabled, drag the S
 
 Set the starting key offsets, transpose mode, playback speed, key-change-marker preference, Hold Notes and tap threshold, and Merge Notes and tolerance for newly imported songs. Reset controls restore the app's default choices. Edit existing songs individually to change their saved playback settings.
 
+<a name='settings-midi-sources'/>
+
+## MIDI Sources
+
+Add and manage the catalog add-ons shown on the **Discover** page from **Settings → MIDI Sources**.
+
+### Add an official preset or custom add-on
+
+1. Open **Settings → MIDI Sources**.
+2. Click the **Source manifest URL** box to pick an **Official** directory preset from suggestions, or paste a public HTTPS URL for a custom add-on (either an origin like `https://example.com` or a direct `https://example.com/manifest.json` link). Bare origins automatically check `/manifest.json`.
+3. Click **+** (**Add source**). AMP fetches and validates the version 1 manifest before adding the entry.
+4. Confirm the status indicators under the added entry:
+   - **Official** (verified directory preset) or **Custom** (self-added manifest URL).
+   - **Connected** when the manifest endpoint responds cleanly.
+5. Use the toggle switch on any row to show or hide that source in **Discover**, or click the trash button to remove it.
+
+![MIDI Sources walkthrough: manifest URL input, add button, trust badges and connection status, and enable or remove controls](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-midi-sources-annotated.svg)
+
+> [!CAUTION]
+> **Source trust and network rules:** Only add Custom MIDI sources from hosts you trust. AMP accepts public HTTPS URLs only—manifest and endpoint URLs cannot use HTTP, local/private IP addresses, embedded credentials, URL fragments, or HTTP redirects, and custom sources are locked to their manifest origin. Downloaded MIDI and image bytes are validated before playback, display, or import.
+
+To create and host your own Discovery add-on, use the **[AMP Discovery Source Template](https://github.com/Jed556/amp-source-template)**.
+
 <a name='settings-hotkeys'/>
 
 ## Hotkeys
@@ -428,7 +484,9 @@ The configuration controls let you open the app's game and keyboard-layout folde
 
 ### MIDI Library Folder
 
-Choose the root folder for your MIDI collection. Scan it on demand or enable automatic scanning. The library can then reflect file additions, renames, and removals. Use **File Issues** when files are missing or a removed library entry needs attention.
+Choose the root folder for your MIDI collection. Scan it on demand or enable automatic scanning so the library reflects file additions, renames, and removals. Use **File Issues** when files are missing or a removed library entry needs attention.
+
+Enable **Save Discovery downloads to the MIDI library folder** to store songs downloaded from **Discover** directly in this folder (with cover art saved in an `Album Art` subfolder). When disabled or when no folder is chosen, downloads go to the `MIDIs` and `Album Art` folders inside app data instead.
 
 <a name='settings-folder-data'/>
 
@@ -444,7 +502,7 @@ The application data folder contains the library database, saved settings, game/
 
 **Storage** shows disk usage and provides cache cleanup and **Clear Data**. Read Clear Data's confirmation carefully: it clears library records, settings, queue, custom game/layout configurations, and app-owned downloads/cache, then returns to setup. Original MIDI files outside app storage and installed SoundFonts are preserved.
 
-Discover-related cache controls refer to that feature's storage; the Discover page itself remains under construction.
+**Clear Cache** moves temporary **Discover** catalog, preview, and artwork cache files to the Recycle Bin while keeping your downloaded MIDIs and saved `Album Art`. Enable **Auto-clean cache** to trim old temporary Discovery cache data automatically.
 
 <a name='settings-updates'/>
 

@@ -30,7 +30,10 @@ This wiki documents the current desktop app, built with Svelte 5, Tauri v2, and 
 
 ## How do I download songs directly in the app?
 
-**Discover is still under construction.** Online search, previews, and downloads aren't available through that page yet. Download a MIDI (`.mid`, `.midi`) or Guitar Pro (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`) file yourself, then use **Import MIDI / Guitar Pro files** in Songs (or drag and drop it onto the app). [[How To Use|How-to-Use#add]] has the steps.
+1. Open **Settings → MIDI Sources** and enable an official preset or paste the HTTPS `manifest.json` URL for a custom MIDI Source add-on.
+2. Open **Discover** in the left sidebar to browse, search, preview with SoundFonts, and download MIDIs straight into your library (complete with auto-filled title, artist, and cover art).
+
+See [[Discover Songs|How-to-Use#discover]] and [[MIDI Sources|How-to-Use#settings-midi-sources]] for step-by-step details. Want to make your own source add-on? Check out the [AMP Discovery Source Template](https://github.com/Jed556/amp-source-template). You can also still import local `.mid`, `.midi`, or Guitar Pro files manually as described in [[Add songs|How-to-Use#add]].
 
 <a name='midi'/>
 

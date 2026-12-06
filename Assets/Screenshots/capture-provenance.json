@@ -151,8 +151,20 @@
     "mode": "chords",
     "stage": "both"
   },
+  "discover": {
+    "capturedOn": "2026-12-06",
+    "appVersion": "8.24.0",
+    "tab": "discover",
+    "note": "Dummy AMP Demo Catalog and Community Piano Vault fixtures; no external catalog repo referenced."
+  },
+  "midiSources": {
+    "capturedOn": "2026-12-06",
+    "appVersion": "8.24.0",
+    "section": "section-midi-sources",
+    "clip": { "x": 380, "y": 288, "width": 1024, "height": 292 }
+  },
   "errors": [],
-  "capturedOn": "2026-11-25",
+  "capturedOn": "2026-12-06",
   "timeZone": "Asia/Manila",
-  "appVersion": "8.20.0"
+  "appVersion": "8.24.0"
 }

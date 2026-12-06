@@ -35,7 +35,7 @@
 
 <b>[[Add songs|How-to-Use#add]]</b>
 
-<b>[[Discover (WIP)|How-to-Use#discover]]</b>
+<b>[[Discover Songs|How-to-Use#discover]]</b>
 
 <b>[[Song List & Edit|How-to-Use#song-list]]</b>
 
@@ -98,6 +98,8 @@
 
   [[Song Defaults|How-to-Use#settings-defaults]]
 
+  [[MIDI Sources|How-to-Use#settings-midi-sources]]
+
   [[Audio and SoundFonts|How-to-Use#settings-audio]]
 
   [[Hotkeys|How-to-Use#settings-hotkeys]]
@@ -158,7 +160,7 @@
 
 <b>[[SoundFonts and Live MIDI|How-it-Works#audio-and-live-midi]]</b>
 
-<b>[[Discovery Status|How-it-Works#discovery-architecture]]</b>
+<b>[[Discovery Architecture|How-it-Works#discovery-architecture]]</b>
 
 <b>[[Playback Safety and Focus|How-it-Works#safety]]</b>
 

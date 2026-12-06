@@ -84,6 +84,24 @@ const examples = [
       { point: [380, 742], box: [118, 770, 215, 36], title: 'Adjust strum tolerance', text: 'Sets the window for grouping simultaneous notes into a chord.' },
     ],
   },
+  {
+    name: 'discover', title: 'Discover - browse, preview, and add online MIDIs', width: 1440, height: 900,
+    notes: [
+      { point: [540, 134], box: [110, 184, 1020, 42], title: 'Browse, Recents, search, and sources', text: 'Switch enabled catalogs, search, sort results, or revisit cached Recents.' },
+      { point: [393, 535], box: [357, 432, 72, 36], title: 'Preview or add a song', text: 'Listen to a full preview right away or save the MIDI and cover art to your library.' },
+      { point: [1300, 445], box: [1170, 52, 260, 340], title: 'Inspect details and filter creators', text: 'Click a card to open Details (click again to close), or click a creator to filter.' },
+      { point: [120, 762], box: [12, 734, 56, 56], title: 'Manage catalogs in Settings', text: 'Add official or custom HTTPS sources under Settings → MIDI Sources.' },
+    ],
+  },
+  {
+    name: 'midi-sources', title: 'MIDI Sources - add and manage Discovery catalogs', width: 1024, height: 292,
+    notes: [
+      { point: [490, 50], box: [20, 77, 944, 39], title: 'Paste a manifest URL', text: 'Enter an HTTPS URL or pick an Official preset.' },
+      { point: [986, 50], box: [968, 78, 36, 36], title: 'Add the source', text: 'Click + to validate and install the source.' },
+      { point: [275, 266], box: [56, 256, 156, 21], title: 'Check trust and connection', text: 'See Official vs Custom trust and live status.' },
+      { point: [865, 171], box: [918, 151, 88, 40], title: 'Enable or remove anytime', text: 'Toggle a catalog on/off or remove it anytime.' },
+    ],
+  },
 ];
 
 function xml(value) {
