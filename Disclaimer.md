@@ -32,3 +32,13 @@ Start with the official terms and support channels for the game you're using. Th
 * For Harry Potter: Magic Awakened, check the User Conduct section in NetEase's [Terms of Use](https://protocol.unisdk.easebar.com/release/latest_v487.html).
 
 For other games, or if a link changes, use the game's official website or support page to find its current rules.
+
+<a name='addons-dmca'/>
+
+## MIDI Source Add-ons & Takedowns (DMCA)
+
+Only MIDI Source add-ons explicitly marked as **Official** in Auto MIDI Player are created and maintained by Jed556. All **Custom** or third-party add-ons (including add-ons added by URL or built using the add-on template) are independently developed, hosted, and operated by their respective owners and are not made, hosted, affiliated with, or endorsed by Auto MIDI Player or Jed556.
+
+Auto MIDI Player does not host or distribute third-party MIDI catalogs or files. Each add-on owner is solely responsible for the catalogs, MIDI files, artwork, metadata, and copyright compliance of their service.
+
+Rights holders with copyright, DMCA, or content takedown requests should contact the respective add-on owner (or the upstream catalog/host serving the files) directly. For requests specifically concerning an **Official** add-on maintained by Jed556, contact Jed556 via the [Auto MIDI Player GitHub repository](https://github.com/Jed556/AutoMidiPlayer).

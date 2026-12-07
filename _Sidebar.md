@@ -14,6 +14,7 @@
   <summary><h2>[[Disclaimer|Disclaimer]]</h2></summary>
 
 - [[Can this get me banned?|Disclaimer#ban]]
+- [[MIDI Source Add-ons & DMCA|Disclaimer#addons-dmca]]
 
 </details>
 

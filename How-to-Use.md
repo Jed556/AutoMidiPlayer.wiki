@@ -460,6 +460,8 @@ Add and manage the catalog add-ons shown on the **Discover** page from **Setting
 > [!CAUTION]
 > **Source trust and network rules:** Only add Custom MIDI sources from hosts you trust. AMP accepts public HTTPS URLs only—manifest and endpoint URLs cannot use HTTP, local/private IP addresses, embedded credentials, URL fragments, or HTTP redirects, and custom sources are locked to their manifest origin. Downloaded MIDI and image bytes are validated before playback, display, or import.
 
+Only add-ons marked as **Official** are made and maintained by Jed556; all other sources are independently operated by their respective owners. Direct copyright, DMCA, or takedown requests to the respective add-on owner — see [[MIDI Source Add-ons & DMCA|Disclaimer#addons-dmca]] for details.
+
 To create and host your own Discovery add-on, use the **[AMP Discovery Source Template](https://github.com/Jed556/amp-source-template)**.
 
 <a name='settings-hotkeys'/>

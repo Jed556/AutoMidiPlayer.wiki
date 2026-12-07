@@ -167,7 +167,7 @@ Create `Games/My Game/Instruments/Strings/MyHarp.json`:
 }
 ```
 
-`keys` contains rows of MIDI pitches (`60` is C4). Their order pairs pitches with the keyboard bindings, so it doesn't have to run from lowest to highest. A `null` cell leaves a visual gap. Pitches must be unique and between 0 and 127. Categories can come from the instrument's subfolder.
+`keys` contains rows of MIDI pitches (`60` is C4). Their order pairs pitches with the keyboard bindings, so it doesn't have to run from lowest to highest. A `null` cell leaves a visual gap. Pitches must be unique and between 0 and 127. Categories can come from the instrument's subfolder. Valid `layoutStyle` values are `genshin`, `sky`, `heartopia`, `drums`, `guitar`, and `none`. Instruments with switchable pages or playing styles omit top-level `keys` and use `pages` and `defaultPage` instead (see [Paged and toggle-style instruments](#paged-and-toggle-style-instruments)).
 
 Instruments declare three layout groups:
 - `keyboardLayouts`: standard note-key layouts (melody/chromatic grids).
@@ -195,12 +195,172 @@ Match the instrument and keyboard matrices by row and column. A flat key array a
 - `Q` or `!`: Shift+Q or Shift+1.
 - `^a`: Ctrl+A. `^` by itself means the caret key (Shift+6).
 - `Space` or `Enter`: named keys.
+- `mouseLeft`, `mouseRight`, or `mouseMiddle` (Windows only; aliases `LMB`/`RMB`/`MMB`, `leftClick`/`rightClick`/`middleClick`): mouse-button note triggers. Clicks are skipped while AMP itself has focus.
 
 Optional pedal fields are `sustainKey`, `sostenutoKey`, and `unaCordaKey`. Pedal bindings belong to the layout, so every instrument using it shares them.
 
+#### Paged and toggle-style instruments
+
+Use `pages` (instead of top-level `keys`) when an instrument switches octaves, banks, or playing styles in-game—for example, a multi-page piano or a percussion instrument with a style toggle key:
+
+```json
+{
+  "id": "my-percussion",
+  "name": "My Percussion",
+  "category": "Percussion",
+  "layoutStyle": "drums",
+  "defaultPage": 0,
+  "pages": [
+    { "id": "style-1", "name": "Style 1", "slot": 0, "keys": [[60, 62, 64]] },
+    { "id": "style-2", "name": "Style 2", "slot": 1, "keys": [[65, 67, 69]] }
+  ],
+  "keyboardLayouts": ["MyGame_Percussion"]
+}
+```
+
+- Each entry in `pages` defines `id`, display `name`, optional ascending `slot` index (defaults to array order), and its own `keys` matrix.
+- Every MIDI pitch across all pages must be unique and between `0` and `127`. `defaultPage` is the 0-based page index assumed on load.
+
+Pair the instrument with a `keyPages` block in the matching `KeyboardLayouts/*.json`:
+
+```json
+{
+  "id": "MyGame_Percussion",
+  "name": "QWERTY + Mouse",
+  "keys": [["f", "j", "mouseLeft"]],
+  "keyPages": {
+    "mode": "relative",
+    "cycleKey": "t",
+    "wrap": true,
+    "pageHoldMs": 20,
+    "pageWaitMs": 25
+  }
+}
+```
+
+- `mode`: `"direct"` (default; uses `directKeys` when available) or `"relative"` (steps with `pageKeys` or `cycleKey`).
+- `directKeys`: per-slot direct jump keys (e.g. `["F1", "F2", "F3"]`, mapped by each page's `slot`).
+- `pageKeys`: `[previousKey, nextKey]` pair (e.g. `[",", "."]`).
+- `cycleKey`: single forward-wrapping toggle/cycle key (e.g. `"t"`). When cycling across 3 or more pages without `pageKeys`, AMP always steps forward.
+- `wrap`: whether `pageKeys` wrap past the first/last page (`true`/`false`).
+- `pageHoldMs` / `pageWaitMs`: hold duration and post-switch settle delay (`0`–`1000` ms; defaults `20` and `25`).
+
+AMP automatically switches pages during song playback and live MIDI input, and displays page/style tabs (plus a Switch button when `cycleKey` is set) in **Instrument** across both In-Game and Piano views. See BPSR's bundled `PianoLv4.json` and `BPSR_QWERTY_Piano.json` for a multi-page `directKeys` + `pageKeys` example.
+
 #### Chord-pad and guitar-wheel configs
 
-- **Pad-only chords (`chordMode: "pads"`):** Add `chords` (for example `{ "name": "C", "pitchClasses": [0, 4, 7] }`) and `chordLayouts` to the instrument JSON, then create a chord layout with `"keys": []` and `"chordKeys": ["q", "w", "e", ...]` in the same order. See Genshin's bundled `Ukulele.json` and `Genshin_QWERTY_Chords.json`.
-- **Guitar chord & fret wheels (`chordMode: "wheel"`, `layoutStyle: "guitar"`):** Add `"guitar": { "tuning": [64, 59, 55, 50, 45, 40], "fretCount": 24 }` (ordered high string 1 to low string 6) and `chords` (optionally with `bassPitchClass` for slash chords and `stringPitches` for individual string plucks). Reference a `chordWheel` layout (cursor `positions`, `strumPosition`, `pageKeys`, `strumButtons`, `modeKey`, `timbreKey`, and timings in thousandths of the game client area) in `chordLayouts`, and a `fretboard` layout (`stringKeys`, `wheelLayout`, and optional overrides for `modeKey`, `pageKeys`, `strumButtons`, `timbreKey`) in `fretLayouts`. See NTE's bundled `Guitar.json`, `NTE_Chord_Wheel.json`, and `NTE_Fret_Wheel.json`.
+##### Pad-only chords (`chordMode: "pads"`)
+
+Add `chords` and `chordLayouts` to the instrument JSON:
+
+```json
+{
+  "id": "my-ukulele",
+  "name": "My Ukulele",
+  "category": "Strings",
+  "layoutStyle": "genshin",
+  "keys": [[60, 62, 64, 65, 67, 69, 71]],
+  "keyboardLayouts": ["MyGame_QWERTY"],
+  "chordLayouts": ["MyGame_QWERTY_Chords"],
+  "fretLayouts": [],
+  "chordMode": "pads",
+  "pluckStrings": false,
+  "chords": [
+    { "name": "C", "pitchClasses": [0, 4, 7] },
+    { "name": "Dm", "pitchClasses": [2, 5, 9] },
+    { "name": "G7", "pitchClasses": [2, 5, 7, 11] }
+  ]
+}
+```
+
+Then pair it with a chord-pad layout in `KeyboardLayouts/` (`"keys": []` with `"chordKeys"` in the same order as `chords`):
+
+```json
+{
+  "id": "MyGame_QWERTY_Chords",
+  "name": "QWERTY (Chords)",
+  "keys": [],
+  "chordKeys": ["q", "w", "e"]
+}
+```
+
+- `pitchClasses` uses semitones relative to C (`0` = C, `1` = C#, ..., `11` = B).
+- See Genshin's bundled `Ukulele.json` / `Genshin_QWERTY_Chords.json` and Petit Planet's `Guitar.json` / `PetitPlanet_QWERTY_Chords.json`.
+
+##### Guitar chord & fret wheels (`chordMode: "wheel"`, `layoutStyle: "guitar"`)
+
+Instrument JSON with `guitar` tuning, `chords` (including optional `bassPitchClass` for slash chords and `stringPitches` for individual string plucks), and wheel/fret layout references:
+
+```json
+{
+  "id": "my-guitar",
+  "name": "My Guitar",
+  "category": "Strings",
+  "layoutStyle": "guitar",
+  "guitar": { "tuning": [64, 59, 55, 50, 45, 40], "fretCount": 24 },
+  "keys": [
+    [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87],
+    [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
+    [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+  ],
+  "keyboardLayouts": ["MyGame_QWERTY_Guitar"],
+  "chordLayouts": ["MyGame_Chord_Wheel"],
+  "fretLayouts": ["MyGame_Fret_Wheel"],
+  "chordMode": "wheel",
+  "pluckStrings": true,
+  "pagedChords": true,
+  "pagedFrets": true,
+  "chords": [
+    { "name": "C", "pitchClasses": [0, 4, 7], "stringPitches": [64, 60, 55, 52, 48, "muted"] },
+    { "name": "G/B", "pitchClasses": [2, 7, 11], "bassPitchClass": 11, "stringPitches": [67, 62, 55, 50, 47, "muted"] }
+  ]
+}
+```
+
+Chord-wheel layout (`KeyboardLayouts/MyGame_Chord_Wheel.json`) with mouse coordinates (`0`–`1000`, thousandths of the game client area) and delays (`1`–`1000` ms):
+
+```json
+{
+  "id": "MyGame_Chord_Wheel",
+  "name": "Chord Wheel",
+  "keys": [],
+  "chordWheel": {
+    "positions": [[693, 255], [786, 352], [786, 532], [693, 631], [599, 532], [599, 352]],
+    "strumPosition": [910, 670],
+    "moveDelayMs": 30,
+    "selectHoldMs": 15,
+    "afterSelectMs": 15,
+    "pageCount": 4,
+    "pageKeys": ["r", "t"],
+    "pageHoldMs": 35,
+    "pageWaitMs": 145,
+    "strumButtons": { "up": "mouseLeft", "down": "mouseRight" },
+    "modeKey": "z",
+    "timbreKey": "v"
+  }
+}
+```
+
+Fretboard layout (`KeyboardLayouts/MyGame_Fret_Wheel.json`) linking to the wheel and binding strings 1–6 (highest to lowest pitch, matching `guitar.tuning`):
+
+```json
+{
+  "id": "MyGame_Fret_Wheel",
+  "name": "Fret Wheel",
+  "keys": [],
+  "fretboard": {
+    "stringKeys": ["6", "5", "4", "3", "2", "1"],
+    "wheelLayout": "MyGame_Chord_Wheel",
+    "modeKey": "z",
+    "pageKeys": ["r", "t"],
+    "strumButtons": { "up": "mouseLeft", "down": "mouseRight" },
+    "timbreKey": "v"
+  }
+}
+```
+
+- `stringPitches` and `stringKeys` are ordered from string 1 (highest open pitch) to string 6 (lowest); `stringPitches` accepts a MIDI pitch (`0`–`127`), `null` (unknown), or `"muted"`.
+- In `fretboard`, `modeKey`, `pageKeys`, `strumButtons`, and `timbreKey` are optional overrides—omit them to inherit from the linked `wheelLayout` (though at least one of the two must define `modeKey`).
+- See NTE's bundled `Guitar.json`, `NTE_Chord_Wheel.json`, and `NTE_Fret_Wheel.json`.
 
 See [[Support]] for bundled mappings, [[How to Use|How-to-Use#play-guitar]] for guitar mode setup, and [[How it Works|How-it-Works]] for what happens during playback.
