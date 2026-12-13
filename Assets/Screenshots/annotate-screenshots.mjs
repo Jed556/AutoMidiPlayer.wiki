@@ -26,17 +26,17 @@ const examples = [
     notes: [
       { point: [628, 99], box: [550, 58, 49, 27], title: 'Mid-song key changes', text: 'Markers can change key offset and transposition by section.' },
       { point: [1300, 260], box: [1160, 43, 272, 55], title: 'Tracks, song settings, and markers', text: 'Use the side panel to choose parts and fine-tune playback.' },
-      { point: [1013, 684], box: [103, 724, 822, 40], title: 'Scrub and zoom', text: 'Use the overview to move through the song and inspect notes.' },
-      { point: [665, 685], box: [281, 772, 421, 33], title: 'Edit or detect key markers', text: 'Add markers yourself or scan for key changes in the MIDI.' },
+      { point: [770, 655], box: [103, 724, 822, 40], title: 'Scrub and zoom', text: 'Use the overview to move through the song and inspect notes.' },
+      { point: [774, 789], box: [281, 772, 421, 33], title: 'Edit or detect key markers', text: 'Add markers yourself or scan for key changes in the MIDI.' },
     ],
   },
   {
     name: 'sheet', title: 'Piano Sheet - turn notes into keyboard notation', width: 1440, height: 900,
     notes: [
       { point: [935, 83], box: [108, 52, 775, 65], title: 'Set the notation', text: 'Choose a layout and spacing. Open Legend to check a symbol.' },
-      { point: [1045, 148], box: [1136, 130, 175, 36], title: 'Follow the active row', text: 'Lock the view to follow playback. Fit the sheet to the window or adjust zoom.' },
-      { point: [1164, 208], box: [1312, 130, 103, 36], title: 'Copy the sheet', text: 'Copy the complete notation, including lines outside the visible area.' },
-      { point: [714, 431], box: [749, 420, 110, 25], title: 'Read the highlighted keys', text: 'Green letters show the active keys. Play bracketed keys together.' },
+      { point: [1224, 215], box: [1136, 130, 175, 36], title: 'Follow the active row', text: 'Lock the view to follow playback. Fit the sheet to the window or adjust zoom.' },
+      { point: [1364, 215], box: [1312, 130, 103, 36], title: 'Copy the sheet', text: 'Copy the complete notation, including lines outside the visible area.' },
+      { point: [714, 437], box: [749, 424, 110, 26], title: 'Read the highlighted keys', text: 'Green letters show the active keys. Play bracketed keys together.' },
     ],
   },
   {
