@@ -1,6 +1,6 @@
 # Documentation Screenshots
 
-These images show AMP's Svelte interface with a small, self-authored **AMP Demo** song and **AMP Demo Catalog** / **Community Piano Vault** Discovery fixtures. They are renderer walkthrough captures, not native game or MIDI-device acceptance tests. MIDI input is set to **None**; no real user library, device, game input, or third-party catalog repository was used.
+These images show AMP's Svelte interface with original demo songs and two fictional catalogs, **AMP Demo Catalog** and **Community Piano Vault**. The playlist and sheet examples use **Moonlight Etude**, a 128-bar demo arrangement from the **After Hours** playlist. The captures use simulated playback with MIDI input set to **None**. They contain no personal library data and do not exercise native game or MIDI-device input.
 
 The `*-annotated.svg` files are the images embedded in the README and Wiki. They embed the original screenshot, keep the numbered callouts editable, and use a rounded clipping mask with transparent outer corners. The source PNGs stay separate from these annotated versions. The audio screenshot is cropped to the real **Audio Synthesizer** section, and the guitar and chord-pad screenshots show the NTE Guitar radial wheel, fretboard view, and Genshin Impact Ukulele pad-only chord layout. `capture-provenance.json` records the capture date, app version, and other details.
 

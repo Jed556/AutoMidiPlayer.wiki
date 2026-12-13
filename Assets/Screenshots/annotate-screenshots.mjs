@@ -33,10 +33,19 @@ const examples = [
   {
     name: 'sheet', title: 'Piano Sheet - turn notes into keyboard notation', width: 1440, height: 900,
     notes: [
-      { point: [444, 96], box: [107, 52, 321, 63], title: 'Choose the notation', text: 'Set the delimiter and the keyboard layout used for the sheet.' },
-      { point: [738, 114], box: [460, 51, 264, 65], title: 'Group and space the notes', text: 'Adjust bars, beats, and shortening to make it easier to read.' },
-      { point: [908, 73], box: [765, 54, 88, 30], title: 'Need a symbol explained?', text: 'Open Legend for a guide to the sheet notation.' },
-      { point: [1262, 145], box: [1311, 128, 102, 31], title: 'Copy the result', text: 'Share the notation or keep it nearby while you practice.' },
+      { point: [935, 83], box: [108, 52, 775, 65], title: 'Set the notation', text: 'Choose a layout and spacing. Open Legend to check a symbol.' },
+      { point: [1045, 148], box: [1136, 130, 175, 36], title: 'Follow the active row', text: 'Lock the view to follow playback. Fit the sheet to the window or adjust zoom.' },
+      { point: [1164, 208], box: [1312, 130, 103, 36], title: 'Copy the sheet', text: 'Copy the complete notation, including lines outside the visible area.' },
+      { point: [714, 431], box: [749, 420, 110, 25], title: 'Read the highlighted keys', text: 'Green letters show the active keys. Play bracketed keys together.' },
+    ],
+  },
+  {
+    name: 'playlist', title: 'Playlists - organize and play your library', width: 1440, height: 900,
+    notes: [
+      { point: [224, 70], box: [297, 51, 42, 39], title: 'Resize the library', text: 'Collapse the sidebar with the arrow or drag its edge to show more playlists.' },
+      { point: [318, 205], box: [301, 236, 39, 37], title: 'Create a playlist', text: 'Use the plus button next to search, then choose a name, icon, and color.' },
+      { point: [503, 264], box: [368, 237, 52, 50], title: 'Play the playlist', text: 'Start or pause playback. The current song appears in green.' },
+      { point: [1357, 191], box: [1302, 242, 121, 40], title: 'Choose the order', text: 'Select Custom order and clear the search field to drag songs into place.' },
     ],
   },
   {
@@ -87,9 +96,9 @@ const examples = [
   {
     name: 'discover', title: 'Discover - browse, preview, and add online MIDIs', width: 1440, height: 900,
     notes: [
-      { point: [540, 134], box: [110, 184, 1020, 42], title: 'Browse, Recents, search, and sources', text: 'Switch enabled catalogs, search, sort results, or revisit cached Recents.' },
-      { point: [393, 535], box: [357, 432, 72, 36], title: 'Preview or add a song', text: 'Listen to a full preview right away or save the MIDI and cover art to your library.' },
-      { point: [1300, 445], box: [1170, 52, 260, 340], title: 'Inspect details and filter creators', text: 'Click a card to open Details (click again to close), or click a creator to filter.' },
+      { point: [540, 134], box: [106, 182, 1028, 46], title: 'Browse all enabled catalogs', text: 'Search across sources, sort the results, or revisit previews in Recents.' },
+      { point: [393, 263], box: [354, 300, 78, 43], title: 'Preview or add a song', text: 'Use Play for a preview or the download arrow to add the song to your library.' },
+      { point: [1300, 506], box: [1169, 51, 262, 407], title: 'Inspect details and filter creators', text: 'Select a card to open Details. Choose a creator to see more of their songs.' },
       { point: [115, 767], box: [22, 742, 52, 50], title: 'Manage catalogs in Settings', text: 'Add official or custom HTTPS sources under Settings → MIDI Sources.' },
     ],
   },

@@ -33,9 +33,9 @@ Enable at least one catalog under **[Settings → MIDI Sources](#settings-midi-s
 
 ### Browse, search, and filter
 
-- **Switch sources**: Use the source dropdown in the toolbar to change between enabled catalogs.
-- **Browse vs. Recents**: **Browse** loads pages from the selected catalog; **Recents** shows songs you previewed recently (playable offline from local cache).
-- **Search & sort**: Use the search box to query the active catalog, and use **Sort** to reorder loaded results by default order, title, artist, duration, BPM, popularity, or downloads.
+- **Browse** combines songs from all enabled catalogs. The header shows the number of active sources. To change which catalogs appear, open [Settings → MIDI Sources](#settings-midi-sources).
+- **Recents** shows songs you previewed recently.
+- **Search** queries all catalogs that support it. The **Sort** menu lets you order results by title, date, likes, views, or downloads when the results include those details.
 
 ### Preview before downloading
 
@@ -56,7 +56,7 @@ Click the **Download button** on a card to save the MIDI and automatically impor
 - Source-provided **title**, **artist**, and **cover art** are saved to the new song entry automatically, with downloaded cover images stored in an `Album Art` subfolder alongside your MIDIs.
 - If a file with the same name already exists, choose **Overwrite**, **Keep both (add a number)**, or **Cancel**. Downloaded MIDIs remain safe during cache cleanups and **Clear Data**, and can be re-imported later.
 
-![Discover walkthrough: source switcher, search, preview and download actions, and song details](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-discover-annotated.svg)
+![Discover showing two active catalogs, search and sort controls, song previews, downloads, and creator details](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-discover-annotated.svg)
 
 Want to publish or connect your own catalog add-on? Follow the **[AMP Discovery Source Template](https://github.com/Jed556/amp-source-template)** guide on GitHub.
 
@@ -68,7 +68,9 @@ Use **Songs** to search your library, organize songs into **Playlists** or **Lik
 
 The edit dialog also lets you keep different playback settings for each instrument. **Save** applies them to the selected instrument; open its arrow menu to save for the whole game or all games instead. Song details such as title, artist, and album are shared across these choices.
 
-Sort by custom order, title, artist, date added, or duration. To drag songs into a custom order, select **Custom** and clear the search filter. The library remembers that order. Removing a song from the library does not delete its original file.
+Sort by custom order, title, artist, date added, or duration. To drag songs into a custom order, select **Custom order** and clear the search filter. The library remembers that order. Removing a song from the library does not delete its original file.
+
+![After Hours demo playlist with the library expanded, playback controls, and custom song order](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-playlist-annotated.svg)
 
 <a name='tuning'/>
 
@@ -175,9 +177,9 @@ Markers and song settings are saved with the song. They do not modify the source
 * **Legend** explains the notation and lists the current key-to-note bindings, including modifiers.
 * **Copy** copies the generated text to the clipboard. **Reset** restores the formatting defaults.
 
-The sheet highlights notes during playback, so you can follow along. Open the legend if a symbol looks unfamiliar, then use **Copy** when you are happy with the sheet.
+The sheet highlights active keys in green during playback. Turn on **Follow active row** to keep the playing line in view. Use **Fit sheet to width** to fit the notation to the window, or adjust the zoom with the minus and plus buttons.
 
-![Piano Sheet walkthrough: delimiter and layout, grouping, symbol legend, and copying the result](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-sheet-annotated.svg)
+![Piano Sheet with highlighted keys, row following, zoom controls, and Copy sheet](https://raw.githubusercontent.com/wiki/Jed556/AutoMidiPlayer/Assets/Screenshots/rewrite-sheet-annotated.svg)
 
 <a name='listen'/>
 

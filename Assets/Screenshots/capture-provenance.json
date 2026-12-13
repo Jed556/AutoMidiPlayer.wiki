@@ -152,10 +152,22 @@
     "stage": "both"
   },
   "discover": {
-    "capturedOn": "2026-12-06",
-    "appVersion": "8.24.0",
+    "capturedOn": "2026-12-13",
+    "appVersion": "8.29.2",
     "tab": "discover",
-    "note": "Dummy AMP Demo Catalog and Community Piano Vault fixtures; no external catalog repo referenced."
+    "note": "30 demo songs across AMP Demo Catalog and Community Piano Vault. Library collapsed, Details open."
+  },
+  "playlist": {
+    "capturedOn": "2026-12-13",
+    "appVersion": "8.29.2",
+    "tab": "songs",
+    "note": "After Hours with 12 demo songs in custom order and the library expanded."
+  },
+  "sheet": {
+    "capturedOn": "2026-12-13",
+    "appVersion": "8.29.2",
+    "tab": "sheet",
+    "note": "Moonlight Etude, 128 bars at 120 BPM, QWERTY layout. Simulated playback at 44.58 seconds with row following and Fit sheet to width."
   },
   "midiSources": {
     "capturedOn": "2026-12-06",
@@ -164,7 +176,7 @@
     "clip": { "x": 380, "y": 288, "width": 1024, "height": 292 }
   },
   "errors": [],
-  "capturedOn": "2026-12-06",
+  "capturedOn": "2026-12-13",
   "timeZone": "Asia/Manila",
-  "appVersion": "8.24.0"
+  "appVersion": "8.29.2"
 }
