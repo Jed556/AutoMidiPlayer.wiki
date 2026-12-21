@@ -184,7 +184,7 @@
     "capturedOn": "2026-12-21",
     "appVersion": "8.38.5",
     "framesPerSecond": 50,
-    "directory": "https://jed556.github.io/AutoMidiPlayer/gifs/",
+    "directory": "https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/",
     "note": "Recorded from AMP’s Svelte renderer with sample songs and simulated catalogs, local file choices, system calls and MIDI input. The screen picker samples the demo screen. The source responses and health measurements are examples. No user library, account, game or device was used. The looping GIFs include an animated pointer, zooms and step captions.",
     "files": {
       "about.gif": "Find the app version and read license terms from the About page.",

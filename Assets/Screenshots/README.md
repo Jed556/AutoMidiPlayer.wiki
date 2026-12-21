@@ -8,7 +8,7 @@ The project README and wiki guides use GIF walkthroughs. The README links to the
 
 [Getting Started](../../Getting-Started.md) and [How to Use](../../How-to-Use.md) embed [animated GIFs](https://github.com/Jed556/AutoMidiPlayer/tree/pages/docs/gifs) inside **Watch** sections. Each demo shows one task with numbered captions, an animated pointer, click feedback and camera movement. The samples use simulated file choices, catalogs, game state, MIDI input and device responses. The eyedropper samples the example screen.
 
-Publish walkthroughs in `docs/gifs/` on the `pages` branch. Use `https://jed556.github.io/AutoMidiPlayer/gifs/<name>.gif` for both the wiki and the project README. Keep unpublished recordings local and list their descriptions under `walkthroughs.unpublished` in the capture metadata.
+Publish walkthroughs in `docs/gifs/` on the `pages` branch. Use `https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/<name>.gif` for both the wiki and the project README. Direct branch links let GitHub display large GIFs that its image proxy rejects. Keep unpublished recordings local and list their descriptions under `walkthroughs.unpublished` in the capture metadata.
 
 Keep each GIF at 50 frames per second (20 ms per frame), with a repeating loop and transparent corners.
 

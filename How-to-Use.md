@@ -23,7 +23,7 @@ AMP supports standard **MIDI** files (`.mid`, `.midi`) and **Guitar Pro** tabs (
 <details>
 <summary><strong>Watch · Import songs into your library</strong></summary>
 
-![Add local music files and find the imported songs in All Songs.](https://jed556.github.io/AutoMidiPlayer/gifs/import.gif)
+![Add local music files and find the imported songs in All Songs.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/import.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#import)
 
@@ -51,7 +51,7 @@ When two catalogs offer the same verified MIDI, AMP groups them on one card. The
 <details open>
 <summary><strong>Watch · Compare versions of a song</strong></summary>
 
-![Switch catalogs on a song card to compare the artwork and credits in the Details panel.](https://jed556.github.io/AutoMidiPlayer/gifs/discover.gif)
+![Switch catalogs on a song card to compare the artwork and credits in the Details panel.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/discover.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#discover)
 
@@ -68,7 +68,7 @@ When two catalogs offer the same verified MIDI, AMP groups them on one card. The
 <details>
 <summary><strong>Watch · Search and sort songs</strong></summary>
 
-![Use a keyword to find songs in a catalog. Sort the results by title or another available field.](https://jed556.github.io/AutoMidiPlayer/gifs/search-catalog.gif)
+![Use a keyword to find songs in a catalog. Sort the results by title or another available field.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/search-catalog.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#search-catalog)
 
@@ -83,7 +83,7 @@ Select an **Artist**, **Arranger**, or **Uploader** in **Details** to see more o
 <details>
 <summary><strong>Watch · Find more songs by the same artist</strong></summary>
 
-![Use the artist’s name in Details to filter a catalog, then clear the filter to browse all results.](https://jed556.github.io/AutoMidiPlayer/gifs/creator.gif)
+![Use the artist’s name in Details to filter a catalog, then clear the filter to browse all results.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/creator.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#creator)
 
@@ -105,7 +105,7 @@ Click the **download arrow** (**Add to library**). AMP saves the MIDI and import
 <details>
 <summary><strong>Watch · Preview and save a song</strong></summary>
 
-![Listen to a catalog preview, skip to a passage and save the song to your library.](https://jed556.github.io/AutoMidiPlayer/gifs/preview.gif)
+![Listen to a catalog preview, skip to a passage and save the song to your library.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/preview.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#preview)
 
@@ -122,7 +122,7 @@ Open **All Songs** to see your library. Use the magnifying glass to search by ti
 <details>
 <summary><strong>Watch · Search a playlist</strong></summary>
 
-![Filter a playlist by song title without changing which songs it contains.](https://jed556.github.io/AutoMidiPlayer/gifs/library-search.gif)
+![Filter a playlist by song title without changing which songs it contains.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/library-search.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#library-search)
 
@@ -139,7 +139,7 @@ Use **Add to Liked Songs** to mark a favorite. Removing a song from a playlist l
 <details>
 <summary><strong>Watch · Create a playlist</strong></summary>
 
-![Give a playlist a name, banner color and icon so it’s easy to spot in your library.](https://jed556.github.io/AutoMidiPlayer/gifs/new-playlist.gif)
+![Give a playlist a name, banner color and icon so it’s easy to spot in your library.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/new-playlist.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#new-playlist)
 
@@ -148,7 +148,7 @@ Use **Add to Liked Songs** to mark a favorite. Removing a song from a playlist l
 <details>
 <summary><strong>Watch · Add a song to a playlist</strong></summary>
 
-![Use a song’s menu to add it to an existing playlist.](https://jed556.github.io/AutoMidiPlayer/gifs/playlist-add.gif)
+![Use a song’s menu to add it to an existing playlist.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/playlist-add.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#playlist-add)
 
@@ -163,7 +163,7 @@ Choose **Title**, **Artist**, **Duration**, or **Date Added** to sort the curren
 <details>
 <summary><strong>Watch · Sort a playlist or use a custom order</strong></summary>
 
-![Sort by song title or return to Custom order to arrange songs by dragging.](https://jed556.github.io/AutoMidiPlayer/gifs/sort-library.gif)
+![Sort by song title or return to Custom order to arrange songs by dragging.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/sort-library.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#sort-library)
 
@@ -180,7 +180,7 @@ Choose **Title**, **Artist**, **Duration**, or **Date Added** to sort the curren
 <details>
 <summary><strong>Watch · Change a song’s cover</strong></summary>
 
-![Replace the artwork for a library song across games and instruments.](https://jed556.github.io/AutoMidiPlayer/gifs/cover.gif)
+![Replace the artwork for a library song across games and instruments.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/cover.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#cover)
 
@@ -213,7 +213,7 @@ Use **Auto Detect Base Key** for new songs or edit the base key yourself. See [[
 <details>
 <summary><strong>Watch · Set a song’s key and transpose mode</strong></summary>
 
-![Adjust the song’s pitch in Studio and choose how to handle notes outside the instrument’s range.](https://jed556.github.io/AutoMidiPlayer/gifs/tune-key.gif)
+![Adjust the song’s pitch in Studio and choose how to handle notes outside the instrument’s range.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/tune-key.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#tune-key)
 
@@ -234,7 +234,7 @@ Use **Speed** in the bottom control panel or song settings to slow down or speed
 <details>
 <summary><strong>Watch · Set tempo and playback speed</strong></summary>
 
-![Change the tempo in beats per minute or use a multiplier to adjust playback independently.](https://jed556.github.io/AutoMidiPlayer/gifs/tune-speed.gif)
+![Change the tempo in beats per minute or use a multiplier to adjust playback independently.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/tune-speed.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#tune-speed)
 
@@ -259,7 +259,7 @@ A threshold around **400–460 ms** is a suggested starting point. Adjust it for
 <details>
 <summary><strong>Watch · Adjust tap and merge timing for a song</strong></summary>
 
-![Decide when AMP holds a note and how closely repeated notes must fall to merge.](https://jed556.github.io/AutoMidiPlayer/gifs/tune-notes.gif)
+![Decide when AMP holds a note and how closely repeated notes must fall to merge.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/tune-notes.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#tune-notes)
 
@@ -296,7 +296,7 @@ Open **Tracks** with a song loaded. Start with the melody and add one part at a 
 <details>
 <summary><strong>Watch · Mute and restore tracks</strong></summary>
 
-![Control which parts of a song play without removing their notes.](https://jed556.github.io/AutoMidiPlayer/gifs/tracks.gif)
+![Control which parts of a song play without removing their notes.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/tracks.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#tracks)
 
@@ -305,7 +305,7 @@ Open **Tracks** with a song loaded. Start with the melody and add one part at a 
 <details>
 <summary><strong>Watch · Compare track ranges</strong></summary>
 
-![See when each part plays and how high or low its notes go.](https://jed556.github.io/AutoMidiPlayer/gifs/track-details.gif)
+![See when each part plays and how high or low its notes go.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/track-details.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#track-details)
 
@@ -314,7 +314,7 @@ Open **Tracks** with a song loaded. Start with the melody and add one part at a 
 <details>
 <summary><strong>Watch · Show or hide empty tracks</strong></summary>
 
-![Include tracks with no playable notes when reviewing a file, or hide them for a shorter list.](https://jed556.github.io/AutoMidiPlayer/gifs/empty-tracks.gif)
+![Include tracks with no playable notes when reviewing a file, or hide them for a shorter list.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/empty-tracks.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#empty-tracks)
 
@@ -333,7 +333,7 @@ Open a song and select **Studio** to inspect its notes on a piano roll.
 <details>
 <summary><strong>Watch · Isolate a track in Studio</strong></summary>
 
-![Use Solo to hear a single part and see its notes on the piano roll.](https://jed556.github.io/AutoMidiPlayer/gifs/studio.gif)
+![Use Solo to hear a single part and see its notes on the piano roll.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/studio.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#studio)
 
@@ -342,7 +342,7 @@ Open a song and select **Studio** to inspect its notes on a piano roll.
 <details>
 <summary><strong>Watch · Zoom and fit the piano roll</strong></summary>
 
-![Adjust the timeline and note height to examine a passage or fit the song’s pitch range on screen.](https://jed556.github.io/AutoMidiPlayer/gifs/studio-zoom.gif)
+![Adjust the timeline and note height to examine a passage or fit the song’s pitch range on screen.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/studio-zoom.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#studio-zoom)
 
@@ -370,7 +370,7 @@ Markers and song settings are saved with the song. They do not modify the source
 <details>
 <summary><strong>Watch · Add a key change at the playhead</strong></summary>
 
-![Place a marker where the key should change, then move between markers to review each section.](https://jed556.github.io/AutoMidiPlayer/gifs/add-marker.gif)
+![Place a marker where the key should change, then move between markers to review each section.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/add-marker.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#add-marker)
 
@@ -379,7 +379,7 @@ Markers and song settings are saved with the song. They do not modify the source
 <details>
 <summary><strong>Watch · Navigate key change markers</strong></summary>
 
-![Use the Markers list to jump to a different section or select a key change for editing.](https://jed556.github.io/AutoMidiPlayer/gifs/markers.gif)
+![Use the Markers list to jump to a different section or select a key change for editing.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/markers.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#markers)
 
@@ -398,7 +398,7 @@ Markers and song settings are saved with the song. They do not modify the source
 <details>
 <summary><strong>Watch · Adjust sheet spacing and line length</strong></summary>
 
-![Make the sheet more compact by shortening runs of timing marks and changing the number of bars per line.](https://jed556.github.io/AutoMidiPlayer/gifs/sheet-format.gif)
+![Make the sheet more compact by shortening runs of timing marks and changing the number of bars per line.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/sheet-format.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#sheet-format)
 
@@ -409,7 +409,7 @@ Choose the keyboard **Layout** you use in the game, then open **Legend**. It map
 <details>
 <summary><strong>Watch · Read the piano sheet legend</strong></summary>
 
-![Look up symbols, modifier keys and the notes assigned to each key in the current layout.](https://jed556.github.io/AutoMidiPlayer/gifs/sheet-legend.gif)
+![Look up symbols, modifier keys and the notes assigned to each key in the current layout.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/sheet-legend.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#sheet-legend)
 
@@ -422,7 +422,7 @@ Click **Copy sheet** to put the generated text on the clipboard. Look for **Copi
 <details>
 <summary><strong>Watch · Zoom, fit and copy a sheet</strong></summary>
 
-![Set a comfortable text size, control whether the sheet follows playback and copy the generated text.](https://jed556.github.io/AutoMidiPlayer/gifs/sheet-tools.gif)
+![Set a comfortable text size, control whether the sheet follows playback and copy the generated text.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/sheet-tools.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#sheet-tools)
 
@@ -437,7 +437,7 @@ Turn on the **headphones** in the bottom bar before pressing **Play** to hear th
 <details>
 <summary><strong>Watch · Switch between Listen Mode and game output</strong></summary>
 
-![Check the headphones before you play. Listen Mode uses the local synthesizer, and game output sends notes to the selected game.](https://jed556.github.io/AutoMidiPlayer/gifs/listen.gif)
+![Check the headphones before you play. Listen Mode uses the local synthesizer, and game output sends notes to the selected game.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/listen.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#listen)
 
@@ -461,7 +461,7 @@ Choose **Play Next** on a song to put it next in line, or **Add to Queue** to ap
 <details>
 <summary><strong>Watch · Search the queue</strong></summary>
 
-![Find a queued song by title without rearranging the playback order.](https://jed556.github.io/AutoMidiPlayer/gifs/queue-filter.gif)
+![Find a queued song by title without rearranging the playback order.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/queue-filter.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#queue-filter)
 
@@ -470,7 +470,7 @@ Choose **Play Next** on a song to put it next in line, or **Add to Queue** to ap
 <details>
 <summary><strong>Watch · Use a queued song’s menu</strong></summary>
 
-![Set a song to play next or open it in Studio to inspect its notes.](https://jed556.github.io/AutoMidiPlayer/gifs/queue-menu.gif)
+![Set a song to play next or open it in Studio to inspect its notes.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/queue-menu.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#queue-menu)
 
@@ -499,7 +499,7 @@ While a [Discover preview](#discover-preview) is playing, the seek bar follows t
 <details open>
 <summary><strong>Watch · Play, pause and seek</strong></summary>
 
-![Use the playback controls and timeline to start a song, pause or jump to another passage.](https://jed556.github.io/AutoMidiPlayer/gifs/transport.gif)
+![Use the playback controls and timeline to start a song, pause or jump to another passage.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/transport.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#transport)
 
@@ -510,7 +510,7 @@ While a [Discover preview](#discover-preview) is playing, the seek bar follows t
 <details>
 <summary><strong>Watch · Move between queued songs</strong></summary>
 
-![Use Next and Previous to move through the queue. The title and artwork identify the current song.](https://jed556.github.io/AutoMidiPlayer/gifs/next-track.gif)
+![Use Next and Previous to move through the queue. The title and artwork identify the current song.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/next-track.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#next-track)
 
@@ -531,7 +531,7 @@ If **Autoplay** is dimmed, cycle **Loop** back to **Off**. AMP remembers whether
 <details>
 <summary><strong>Watch · Autoplay, Shuffle and Loop</strong></summary>
 
-![Choose how AMP orders songs, repeats them and continues when the queue ends.](https://jed556.github.io/AutoMidiPlayer/gifs/order.gif)
+![Choose how AMP orders songs, repeats them and continues when the queue ends.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/order.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#order)
 
@@ -546,7 +546,7 @@ Hover over **Pedals** to check soft, sostenuto, and sustain activity. Click the 
 <details>
 <summary><strong>Watch · Control pedal output</strong></summary>
 
-![Check pedal activity and choose whether playback includes pedal events.](https://jed556.github.io/AutoMidiPlayer/gifs/pedal-output.gif)
+![Check pedal activity and choose whether playback includes pedal events.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/pedal-output.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#pedal-output)
 
@@ -561,7 +561,7 @@ Open the **note name** beside the pedals to shift the song in semitones. From **
 <details>
 <summary><strong>Watch · Shift the key of a song</strong></summary>
 
-![Move all notes up or down by a number of semitones from the playback bar.](https://jed556.github.io/AutoMidiPlayer/gifs/offset.gif)
+![Move all notes up or down by a number of semitones from the playback bar.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/offset.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#offset)
 
@@ -572,7 +572,7 @@ Open the **transpose mode** beside Speed to choose how AMP handles notes outside
 <details>
 <summary><strong>Watch · Handle out-of-range notes</strong></summary>
 
-![Choose how AMP handles pitches beyond the range of your instrument.](https://jed556.github.io/AutoMidiPlayer/gifs/transpose.gif)
+![Choose how AMP handles pitches beyond the range of your instrument.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/transpose.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#transpose)
 
@@ -587,7 +587,7 @@ Select the **1×** multiplier to change playback speed. Choose **0.5×** to play
 <details>
 <summary><strong>Watch · Adjust playback speed</strong></summary>
 
-![Slow down a dense passage or speed up a song with the multiplier on the playback bar.](https://jed556.github.io/AutoMidiPlayer/gifs/speed.gif)
+![Slow down a dense passage or speed up a song with the multiplier on the playback bar.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/speed.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#speed)
 
@@ -604,7 +604,7 @@ Master Volume changes synthesized audio. Use the game’s own audio controls for
 <details>
 <summary><strong>Watch · Adjust or mute the volume</strong></summary>
 
-![Set the volume for local playback and mute the synthesizer without losing your volume setting.](https://jed556.github.io/AutoMidiPlayer/gifs/volume.gif)
+![Set the volume for local playback and mute the synthesizer without losing your volume setting.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/volume.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#volume)
 
@@ -625,7 +625,7 @@ Select the game icon near the bottom of the left sidebar, or open **Instrument**
 <details>
 <summary><strong>Watch · Choose a game and instrument</strong></summary>
 
-![Select the game you’re playing and the instrument you want AMP to control. The keyboard shows the matching layout.](https://jed556.github.io/AutoMidiPlayer/gifs/games.gif)
+![Select the game you’re playing and the instrument you want AMP to control. The keyboard shows the matching layout.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/games.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#games)
 
@@ -642,7 +642,7 @@ For **Blue Protocol: Star Resonance**, choose the piano level that matches your 
 <details>
 <summary><strong>Watch · Switch between instrument ranges</strong></summary>
 
-![On instruments with multiple pages, check which notes each page maps to the same keys.](https://jed556.github.io/AutoMidiPlayer/gifs/key-pages.gif)
+![On instruments with multiple pages, check which notes each page maps to the same keys.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/key-pages.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#key-pages)
 
@@ -659,7 +659,7 @@ For custom game, instrument, and keyboard configuration, see [[Getting Started|G
 <details>
 <summary><strong>Watch · Choose a keyboard layout</strong></summary>
 
-![Match AMP’s key labels to the physical keyboard you use with the game.](https://jed556.github.io/AutoMidiPlayer/gifs/layouts.gif)
+![Match AMP’s key labels to the physical keyboard you use with the game.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/layouts.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#layouts)
 
@@ -680,7 +680,7 @@ Every instrument using that layout shares the bindings. Use the [pedal button on
 <details>
 <summary><strong>Watch · Assign a pedal key</strong></summary>
 
-![Map a MIDI pedal to the key your game uses for that pedal.](https://jed556.github.io/AutoMidiPlayer/gifs/pedal-bindings.gif)
+![Map a MIDI pedal to the key your game uses for that pedal.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/pedal-bindings.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#pedal-bindings)
 
@@ -708,7 +708,7 @@ Try **Q → R → T → Q** on the Ukulele for **C → F → G → C**. Watch th
 <details>
 <summary><strong>Watch · Preview chords with chord pads</strong></summary>
 
-![Switch a supported instrument to Chords and see which notes each pad plays on the piano strip.](https://jed556.github.io/AutoMidiPlayer/gifs/pads.gif)
+![Switch a supported instrument to Chords and see which notes each pad plays on the piano strip.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/pads.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#pads)
 
@@ -742,7 +742,7 @@ Guitar instruments with chord and fret wheels such as **Neverness to Everness (N
 <details>
 <summary><strong>Watch · Preview chords and strum directions</strong></summary>
 
-![Explore the chord wheel and hear how the order of the strings changes with each strum direction.](https://jed556.github.io/AutoMidiPlayer/gifs/chords.gif)
+![Explore the chord wheel and hear how the order of the strings changes with each strum direction.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/chords.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#chords)
 
@@ -751,7 +751,7 @@ Guitar instruments with chord and fret wheels such as **Neverness to Everness (N
 <details>
 <summary><strong>Watch · Explore frets and open strings</strong></summary>
 
-![Select a fret on the guitar wheel, preview individual strings and use Open to hear unfretted notes.](https://jed556.github.io/AutoMidiPlayer/gifs/frets.gif)
+![Select a fret on the guitar wheel, preview individual strings and use Open to hear unfretted notes.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/frets.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#frets)
 
@@ -760,7 +760,7 @@ Guitar instruments with chord and fret wheels such as **Neverness to Everness (N
 <details>
 <summary><strong>Watch · Keep Mixed mode in sync with the game</strong></summary>
 
-![Tell AMP which guitar wheel is active in the game so it can switch between chords and frets during playback.](https://jed556.github.io/AutoMidiPlayer/gifs/mixed.gif)
+![Tell AMP which guitar wheel is active in the game so it can switch between chords and frets during playback.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/mixed.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#mixed)
 
@@ -769,7 +769,7 @@ Guitar instruments with chord and fret wheels such as **Neverness to Everness (N
 <details>
 <summary><strong>Watch · Choose a guitar tone</strong></summary>
 
-![Set the tone you want to hear and tell AMP which tone is already active in the game.](https://jed556.github.io/AutoMidiPlayer/gifs/timbre.gif)
+![Set the tone you want to hear and tell AMP which tone is already active in the game.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/timbre.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#timbre)
 
@@ -798,7 +798,7 @@ For the first chord on page one of the NTE guitar, switch to **Guitar** view and
 <details>
 <summary><strong>Watch · Read the guitar fretboard</strong></summary>
 
-![See the notes, strings and fret positions that make up a chord.](https://jed556.github.io/AutoMidiPlayer/gifs/fretboard.gif)
+![See the notes, strings and fret positions that make up a chord.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/fretboard.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#fretboard)
 
@@ -827,7 +827,7 @@ Use the song edit dialog or **Studio > Song Settings** for per-song note, timing
 <details>
 <summary><strong>Watch · Group notes into a strum</strong></summary>
 
-![Use Strum tolerance to control how close together notes must start to count as one strum.](https://jed556.github.io/AutoMidiPlayer/gifs/strum-window.gif)
+![Use Strum tolerance to control how close together notes must start to count as one strum.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/strum-window.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#strum-window)
 
@@ -847,7 +847,7 @@ A time that has already passed is scheduled for the next day. The countdown cont
 <details>
 <summary><strong>Watch · Schedule playback</strong></summary>
 
-![Set a local start time for playback and cancel a pending timer if your plans change.](https://jed556.github.io/AutoMidiPlayer/gifs/timer.gif)
+![Set a local start time for playback and cancel a pending timer if your plans change.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/timer.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#timer)
 
@@ -862,7 +862,7 @@ Connect a MIDI keyboard or controller and choose it from **MIDI Input** in the I
 <details>
 <summary><strong>Watch · Connect a MIDI input device</strong></summary>
 
-![Choose a MIDI keyboard, check that AMP receives its notes and disconnect it when you’re finished.](https://jed556.github.io/AutoMidiPlayer/gifs/input.gif)
+![Choose a MIDI keyboard, check that AMP receives its notes and disconnect it when you’re finished.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/input.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#input)
 
@@ -902,7 +902,7 @@ Choose a section from **Quick Navigation** on the left. The sections below follo
 <details>
 <summary><strong>Watch · Find a setting with Quick Navigation</strong></summary>
 
-![Jump directly to a section in Settings using the list on the left.](https://jed556.github.io/AutoMidiPlayer/gifs/navigation.gif)
+![Jump directly to a section in Settings using the list on the left.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/navigation.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#navigation)
 
@@ -929,7 +929,7 @@ This controls which instruments receive pitch auto-correction with **Smart** tra
 <details>
 <summary><strong>Watch · Set the pitch correction threshold</strong></summary>
 
-![Choose which instrument layouts get automatic pitch correction when Smart transpose is active.](https://jed556.github.io/AutoMidiPlayer/gifs/threshold.gif)
+![Choose which instrument layouts get automatic pitch correction when Smart transpose is active.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/threshold.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#threshold)
 
@@ -950,7 +950,7 @@ The native app uses the platform's keyboard simulation backend. Windows SendInpu
 <details>
 <summary><strong>Watch · Adjust key release timing</strong></summary>
 
-![Choose whether AMP sends key releases for short presses and set the delay before release.](https://jed556.github.io/AutoMidiPlayer/gifs/key-delay.gif)
+![Choose whether AMP sends key releases for short presses and set the delay before release.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/key-delay.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#key-delay)
 
@@ -964,7 +964,7 @@ Under **Overlap Behavior**, watch the silent previews to compare what happens wh
 <details>
 <summary><strong>Watch · Handle overlapping notes</strong></summary>
 
-![Compare a continuous hold with separate presses and adjust the gap between repeated notes.](https://jed556.github.io/AutoMidiPlayer/gifs/overlap.gif)
+![Compare a continuous hold with separate presses and adjust the gap between repeated notes.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/overlap.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#overlap)
 
@@ -979,7 +979,7 @@ In **Settings → Audio Synthesizer**, choose how [Listen Mode](#listen) plays t
 <details>
 <summary><strong>Watch · Compare Game Preview and Full Chromatic</strong></summary>
 
-![Hear the original MIDI pitches or preview how the selected instrument handles the notes and their duration.](https://jed556.github.io/AutoMidiPlayer/gifs/synthesis.gif)
+![Hear the original MIDI pitches or preview how the selected instrument handles the notes and their duration.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/synthesis.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#synthesis)
 
@@ -990,7 +990,7 @@ In **Settings → Audio Synthesizer**, choose how [Listen Mode](#listen) plays t
 <details>
 <summary><strong>Watch · Balance and mute synthesized audio</strong></summary>
 
-![Use normalization to even out volume and Master Volume to mute or restore local audio.](https://jed556.github.io/AutoMidiPlayer/gifs/normalization.gif)
+![Use normalization to even out volume and Master Volume to mute or restore local audio.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/normalization.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#normalization)
 
@@ -1005,7 +1005,7 @@ With **Automatic gap filling** disabled, select one SoundFont. With it enabled, 
 <details>
 <summary><strong>Watch · Set SoundFont priority</strong></summary>
 
-![Choose one SoundFont or combine several so lower-priority fonts can supply missing sounds.](https://jed556.github.io/AutoMidiPlayer/gifs/soundfonts.gif)
+![Choose one SoundFont or combine several so lower-priority fonts can supply missing sounds.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/soundfonts.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#soundfonts)
 
@@ -1022,7 +1022,7 @@ You can reassign **Play / Pause**, the next and previous song controls, the spee
 <details>
 <summary><strong>Watch · Assign a playback shortcut</strong></summary>
 
-![Record a key combination for a playback action or cancel an edit to keep the existing shortcut.](https://jed556.github.io/AutoMidiPlayer/gifs/hotkeys.gif)
+![Record a key combination for a playback action or cancel an edit to keep the existing shortcut.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/hotkeys.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#hotkeys)
 
@@ -1033,7 +1033,7 @@ Under **Stop Playback on Mouse Click**, choose **Left Click**, **Right Click**, 
 <details>
 <summary><strong>Watch · Stop playback with a mouse click</strong></summary>
 
-![Choose which mouse buttons can stop playback or disable the shortcut.](https://jed556.github.io/AutoMidiPlayer/gifs/stop-click.gif)
+![Choose which mouse buttons can stop playback or disable the shortcut.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/stop-click.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#stop-click)
 
@@ -1048,7 +1048,7 @@ Choose the starting key offsets, transpose mode, playback speed, marker preferen
 <details>
 <summary><strong>Watch · Set default note timing</strong></summary>
 
-![Choose how new songs handle short taps, sustained notes and repeated pitches.](https://jed556.github.io/AutoMidiPlayer/gifs/defaults.gif)
+![Choose how new songs handle short taps, sustained notes and repeated pitches.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/defaults.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#defaults)
 
@@ -1066,7 +1066,7 @@ Use **Key Change Markers** to choose whether new songs follow recorded key chang
 <details>
 <summary><strong>Watch · Set key preferences for new songs</strong></summary>
 
-![Choose whether AMP detects a song’s base key and follows key change markers on import.](https://jed556.github.io/AutoMidiPlayer/gifs/default-key.gif)
+![Choose whether AMP detects a song’s base key and follows key change markers on import.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/default-key.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#default-key)
 
@@ -1086,7 +1086,7 @@ Both options under **Settings → New Song Defaults → Song Details** start ena
 <details>
 <summary><strong>Watch · Choose where song details come from</strong></summary>
 
-![Let AMP look up song information in catalogs, read it from filenames or use both sources for new imports.](https://jed556.github.io/AutoMidiPlayer/gifs/metadata.gif)
+![Let AMP look up song information in catalogs, read it from filenames or use both sources for new imports.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/metadata.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#metadata)
 
@@ -1107,7 +1107,7 @@ Open **Settings → MIDI Sources** to manage the catalogs used by [Discover](#di
 <details>
 <summary><strong>Watch · Add a catalog from Default sources</strong></summary>
 
-![Find official catalogs that are missing from your source list and add them to Discover.](https://jed556.github.io/AutoMidiPlayer/gifs/presets.gif)
+![Find official catalogs that are missing from your source list and add them to Discover.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/presets.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#presets)
 
@@ -1122,7 +1122,7 @@ Drag the handle beside a source’s number to move it up or down. For keyboard c
 <details>
 <summary><strong>Watch · Set catalog priority</strong></summary>
 
-![Change which source AMP checks first when multiple catalogs have a match.](https://jed556.github.io/AutoMidiPlayer/gifs/priority.gif)
+![Change which source AMP checks first when multiple catalogs have a match.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/priority.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#priority)
 
@@ -1139,7 +1139,7 @@ Drag the handle beside a source’s number to move it up or down. For keyboard c
 <details>
 <summary><strong>Watch · Check catalog health</strong></summary>
 
-![Compare the add-on’s response time with the catalog’s to see where a delay might occur.](https://jed556.github.io/AutoMidiPlayer/gifs/health.gif)
+![Compare the add-on’s response time with the catalog’s to see where a delay might occur.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/health.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#health)
 
@@ -1175,7 +1175,7 @@ Open **Theme Mode** and choose **Light** or **Dark**. Choose the system option t
 <details>
 <summary><strong>Watch · Choose a theme</strong></summary>
 
-![Use a light or dark appearance, or let AMP follow your system theme.](https://jed556.github.io/AutoMidiPlayer/gifs/theme.gif)
+![Use a light or dark appearance, or let AMP follow your system theme.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/theme.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#theme)
 
@@ -1190,7 +1190,7 @@ Choose **English (US)** or **简体中文** under **Language**. The labels chang
 <details>
 <summary><strong>Watch · Change the display language</strong></summary>
 
-![Choose the language for menus, labels and settings, and switch back at any time.](https://jed556.github.io/AutoMidiPlayer/gifs/language.gif)
+![Choose the language for menus, labels and settings, and switch back at any time.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/language.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#language)
 
@@ -1205,7 +1205,7 @@ Click a preset swatch for a quick change. To make your own color, open the **gea
 <details>
 <summary><strong>Watch · Create a custom accent color</strong></summary>
 
-![Mix a color for buttons, highlights and playback progress, then save it for reuse.](https://jed556.github.io/AutoMidiPlayer/gifs/accent.gif)
+![Mix a color for buttons, highlights and playback progress, then save it for reuse.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/accent.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#accent)
 
@@ -1220,7 +1220,7 @@ In the custom color picker, choose **HEX**, **RGB**, or **HSL**. Enter a value, 
 <details>
 <summary><strong>Watch · Set an exact accent color</strong></summary>
 
-![Enter a color value and switch between HEX, RGB and HSL to see the same color in different formats.](https://jed556.github.io/AutoMidiPlayer/gifs/exact-color.gif)
+![Enter a color value and switch between HEX, RGB and HSL to see the same color in different formats.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/exact-color.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#exact-color)
 
@@ -1238,7 +1238,7 @@ In the custom color picker, choose **HEX**, **RGB**, or **HSL**. Enter a value, 
 <details open>
 <summary><strong>Watch · Pick a color from the screen</strong></summary>
 
-![Use the eyedropper to sample a color from anywhere on screen and apply it as AMP’s accent.](https://jed556.github.io/AutoMidiPlayer/gifs/eyedropper.gif)
+![Use the eyedropper to sample a color from anywhere on screen and apply it as AMP’s accent.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/eyedropper.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#eyedropper)
 
@@ -1255,7 +1255,7 @@ In the custom color picker, choose **HEX**, **RGB**, or **HSL**. Enter a value, 
 <details>
 <summary><strong>Watch · Adjust animations and scrolling</strong></summary>
 
-![Control how quickly the interface moves, simplify piano roll effects and choose how lists scroll.](https://jed556.github.io/AutoMidiPlayer/gifs/motion.gif)
+![Control how quickly the interface moves, simplify piano roll effects and choose how lists scroll.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/motion.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#motion)
 
@@ -1270,7 +1270,7 @@ Check **System** for the operating system, architecture, and availability of aud
 <details>
 <summary><strong>Watch · Control system tray behavior</strong></summary>
 
-![Choose separately what happens when you minimize the player or close its window.](https://jed556.github.io/AutoMidiPlayer/gifs/tray.gif)
+![Choose separately what happens when you minimize the player or close its window.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/tray.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#tray)
 
@@ -1287,7 +1287,7 @@ Select **Check for updates** for a manual check. Turn on **Auto-check** to choos
 <details>
 <summary><strong>Watch · Schedule update checks</strong></summary>
 
-![Set how often AMP checks for updates and decide whether to download them automatically.](https://jed556.github.io/AutoMidiPlayer/gifs/updates.gif)
+![Set how often AMP checks for updates and decide whether to download them automatically.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/updates.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#updates)
 
@@ -1306,7 +1306,7 @@ Set an installation or executable location for a supported game when needed by i
 <details>
 <summary><strong>Watch · Set a game’s location</strong></summary>
 
-![Point AMP to the executable for a supported game on your computer.](https://jed556.github.io/AutoMidiPlayer/gifs/game-folders.gif)
+![Point AMP to the executable for a supported game on your computer.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/game-folders.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#game-folders)
 
@@ -1325,7 +1325,7 @@ Enable **Save Discovery downloads to the MIDI library folder** to store songs do
 <details>
 <summary><strong>Watch · Choose library and download folders</strong></summary>
 
-![Set a music folder, scan it for new songs and choose where Discover saves downloads.](https://jed556.github.io/AutoMidiPlayer/gifs/folders.gif)
+![Set a music folder, scan it for new songs and choose where Discover saves downloads.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/folders.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#folders)
 
@@ -1340,7 +1340,7 @@ Check the usage bar to see which data takes up space. Choose an interval under *
 <details>
 <summary><strong>Watch · Manage the Discover cache</strong></summary>
 
-![Set a cleanup schedule and storage limit for temporary files without removing saved songs.](https://jed556.github.io/AutoMidiPlayer/gifs/storage.gif)
+![Set a cleanup schedule and storage limit for temporary files without removing saved songs.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/storage.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#storage)
 
@@ -1390,7 +1390,7 @@ Review **Settings → Crash Reporting & Analytics** before choosing what to shar
 <details>
 <summary><strong>Watch · Review crash and usage reporting</strong></summary>
 
-![Check what AMP shares, change your reporting choice and see which installation data is still sent.](https://jed556.github.io/AutoMidiPlayer/gifs/privacy.gif)
+![Check what AMP shares, change your reporting choice and see which installation data is still sent.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/privacy.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#privacy)
 
@@ -1444,7 +1444,7 @@ When reporting a problem, include the app version, platform, selected game/instr
 <details>
 <summary><strong>Watch · View license details</strong></summary>
 
-![Find the app version and read license terms from the About page.](https://jed556.github.io/AutoMidiPlayer/gifs/about.gif)
+![Find the app version and read license terms from the About page.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/about.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#about)
 

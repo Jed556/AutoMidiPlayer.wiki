@@ -48,7 +48,7 @@ Choose a **MIDI Library Folder** if you already have music to import. Turn on au
 <details open>
 <summary><strong>Watch · Choose a language and music folder</strong></summary>
 
-![Set up your library and decide whether AMP should look for new files automatically.](https://jed556.github.io/AutoMidiPlayer/gifs/first-run.gif)
+![Set up your library and decide whether AMP should look for new files automatically.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/first-run.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#first-run)
 
@@ -61,7 +61,7 @@ Both demos use sample files. The game, device, and folder choices on your comput
 <details>
 <summary><strong>Watch · Review playback, updates and appearance</strong></summary>
 
-![Choose how AMP starts playback, checks for updates and displays your accent color.](https://jed556.github.io/AutoMidiPlayer/gifs/finish-setup.gif)
+![Choose how AMP starts playback, checks for updates and displays your accent color.](https://raw.githubusercontent.com/Jed556/AutoMidiPlayer/pages/docs/gifs/finish-setup.gif)
 
 [Step through this demo](https://jed556.github.io/AutoMidiPlayer/#finish-setup)
 
