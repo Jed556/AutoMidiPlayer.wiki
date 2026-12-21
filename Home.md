@@ -1,7 +1,7 @@
 <div align="center">
   <br>
   <p>
-    <a href="https://github.com/Jed556/AutoMidiPlayer"><img src="Assets/Branding.png" width="500" alt="Auto MIDI Player【AMP】" /></a> 
+    <a href="https://github.com/Jed556/AutoMidiPlayer"><img src="https://jed556.github.io/AutoMidiPlayer/branding.png" width="500" alt="Auto MIDI Player【AMP】" /></a>
   </p>
 <p>
     <a href="https://github.com/Jed556/AutoMidiPlayer/releases"><img alt="Beta" src="https://img.shields.io/github/v/release/Jed556/AutoMidiPlayer?include_prereleases&color=35566D&label=Beta&logo=data:image/svg+xml;base64,PCFET0NUWVBFIHN2ZyBQVUJMSUMgIi0vL1czQy8vRFREIFNWRyAxLjEvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KDTwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIFRyYW5zZm9ybWVkIGJ5OiBTVkcgUmVwbyBNaXhlciBUb29scyAtLT4KPHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHJva2U9IiNmZmZmZmYiPgoNPGcgaWQ9IlNWR1JlcG9fYmdDYXJyaWVyIiBzdHJva2Utd2lkdGg9IjAiLz4KDTxnIGlkPSJTVkdSZXBvX3RyYWNlckNhcnJpZXIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgoNPGcgaWQ9IlNWR1JlcG9faWNvbkNhcnJpZXIiPiA8cGF0aCBkPSJNNyA4TDMgMTEuNjkyM0w3IDE2TTE3IDhMMjEgMTEuNjkyM0wxNyAxNk0xNCA0TDEwIDIwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+IDwvZz4KDTwvc3ZnPg=="></a>
@@ -16,7 +16,7 @@
 A friendly MIDI and Guitar Pro player for in-game instruments, built with **Svelte 5, Tauri v2, and Rust**. Load a song, pick the tracks you want, and let AMP handle the keys, chord pads, or guitar wheel. You can also listen through your speakers or play along with a MIDI keyboard.
 
 <div align="center">
-  <i>If you liked this project, consider <a href="CONTRIBUTING.md">contributing</a> or giving a 🌟 star. Thank you~</i>
+  <i>If you liked this project, consider <a href="https://github.com/Jed556/AutoMidiPlayer/blob/main/CONTRIBUTING.md">contributing</a> or giving a 🌟 star. Thank you~</i>
 </div>
 <br/>
 
@@ -88,8 +88,13 @@ If you want a deeper breakdown of how everything works under the hood, check out
 Alright, enough talk, let’s get you playing a song.  
 Head over to **[[Getting Started|Getting-Started]]**.
 
-Already have the app?  
-Skip ahead to **[[How To Use|How-to-Use]]** for a full guide on playing songs.
+Already have the app? Open **[[How to Use|How-to-Use]]** and expand a **Watch** section for a short demo.
+
+* [[Set up AMP|Getting-Started#first-run]], [[import a file|How-to-Use#add]], or [[compare catalogs in Discover|How-to-Use#discover]].
+* [[Organize playlists|How-to-Use#song-list]], [[manage the queue|How-to-Use#queue]], and [[use the bottom controls|How-to-Use#controls]].
+* [[Pick tracks|How-to-Use#tracks]], [[tune a song in Studio|How-to-Use#studio]], or [[read a piano sheet|How-to-Use#sheet]].
+* [[Choose an instrument|How-to-Use#play]], [[try chord pads|How-to-Use#play-chords]], or [[explore the guitar wheel|How-to-Use#play-guitar]].
+* [[Explore Settings|How-to-Use#settings]], [[switch themes|How-to-Use#settings-theme]], or [[sample a screen color|How-to-Use#settings-eyedropper]].
 
 And yeah... make sure to read the **[[Disclaimer|Disclaimer]]** before using the app 👀
 

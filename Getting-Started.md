@@ -13,7 +13,6 @@ Start with the project's [Releases](https://github.com/Jed556/AutoMidiPlayer/rel
 | macOS | DMG for Intel x64 or Apple silicon arm64 | Pick the one matching your Mac, then see [First launch on macOS](#macos-first-launch). |
 | Linux x64 | AppImage or deb | Pick the format suitable for your distribution. |
 
-
 > [!NOTE]
 > If you get a SmartScreen popup, click on "More info" and then "Run anyway"
 > The reason this appears is because the application is not signed. Signing costs money which can get very expensive.
@@ -38,20 +37,50 @@ On macOS 14 and earlier, you can also right-click the app and choose **Open**.
 > [!IMPORTANT]
 > Because the app isn't signed with an Apple Developer certificate, macOS may treat each update as a new app. If game keys stop working after an update, open **System Settings → Privacy & Security → Accessibility**, remove Auto MIDI Player with **−**, then add it again (or toggle it off and on).
 
+<a name='first-run'/>
+
+## Set up AMP on first launch
+
+Choose a language and review the optional [[diagnostic reports|How-to-Use#settings-reporting]]. If AMP finds data from an older installation, review the migration choices before continuing.
+
+Choose a **MIDI Library Folder** if you already have music to import. Turn on automatic scanning to keep it up to date. You can also choose a folder later under [[Locations|How-to-Use#settings-locations-midi]].
+
+<details open>
+<summary><strong>Watch · Choose a language and music folder</strong></summary>
+
+![Set up your library and decide whether AMP should look for new files automatically.](https://jed556.github.io/AutoMidiPlayer/gifs/first-run.gif)
+
+[Step through this demo](https://jed556.github.io/AutoMidiPlayer/#first-run)
+
+</details>
+
+Set the defaults for new songs, review the playback and update options, and choose your appearance. **Skip to finish** takes you to the review screen when available. Check the folder and preferences, then select **Finish**. AMP saves the choices before scanning the folder, so the new defaults apply to imported songs.
+
+Both demos use sample files. The game, device, and folder choices on your computer may differ.
+
+<details>
+<summary><strong>Watch · Review playback, updates and appearance</strong></summary>
+
+![Choose how AMP starts playback, checks for updates and displays your accent color.](https://jed556.github.io/AutoMidiPlayer/gifs/finish-setup.gif)
+
+[Step through this demo](https://jed556.github.io/AutoMidiPlayer/#finish-setup)
+
+</details>
+
 <a name='first-song'/>
 
 ## Play Your First Song
 
-1. Finish the first-run setup. If AMP finds legacy data, review the migration choice before importing it.
-2. Use **Import MIDI / Guitar Pro files** (**+**) in **Songs** (or drag and drop files) to add `.mid`, `.midi`, `.gp`, `.gpx`, `.gp5`, `.gp4`, or `.gp3` files, or set a MIDI folder in **Settings → Locations** for folder scanning.
+1. Complete [first-run setup](#first-run).
+2. Open **All Songs** and select **+** to import a MIDI or Guitar Pro file. You can also drop files onto a playlist or scan a folder under **Settings → Locations**. No file yet? Open [[Discover|How-to-Use#discover]], preview a song, and select **Add to library**. Fresh installs include **nanoMIDI** and **BitMidi**.
 3. Pick your game, instrument, mode (such as **Keyboard**, **Chords**, **Frets**, or **Mixed** where available), and layout. Open the matching instrument and mode in the game and check that its bindings match.
 4. Open **Tracks** and enable the parts you want. A melody track is a good starting point; every track in a full arrangement can get busy!
-5. Turn on **Listen Mode** to try it through your speakers. **Raw** plays the original pitches; **Adapted** previews pitches mapped to your selected instrument.
+5. Turn on **Listen Mode** with the headphones button and press **Play**. Under **Settings → Audio Synthesizer**, **Game Preview (Adapted)** maps pitches to your instrument. Choose **Full Chromatic (Raw)** to hear the original pitches.
 6. Ready to play in-game? Turn Listen Mode off, open the game's instrument screen, and press Play. On Windows, macOS, and X11, AMP tries to focus your selected game and pauses when that game loses focus.
 
-Or enable a catalog in [[Settings → MIDI Sources|How-to-Use#settings-midi-sources]] and browse, preview, and download songs directly from [[Discover|How-to-Use#discover]].
+On **Wayland**, approve keyboard access when prompted and switch to your game within **30 seconds**. Read the [platform notes](#platforms) before sending game keys.
 
-Head over to [[How to Use|How-to-Use]] for track controls, [[Chord Pads|How-to-Use#play-chords]], [[Guitar Modes|How-to-Use#play-guitar]], note timing, SoundFonts, live MIDI input, and more.
+Try the [[bottom controls|How-to-Use#controls]] and [[track controls|How-to-Use#tracks]]. The guide also covers [[Chord Pads|How-to-Use#play-chords]], [[Guitar Modes|How-to-Use#play-guitar]], note timing, SoundFonts, live MIDI input, and more.
 
 <a name='platforms'/>
 
@@ -63,9 +92,10 @@ AMP can build for Windows, macOS, and Linux. A bundled game profile doesn't mean
 > macOS and Linux support should work in theory, however it isn't tested due to my system's limitations, so help in testing would be appreciated!
 
 - **Windows:** the current build requests administrator permission at launch. Game input needs the appropriate privilege level, including when the game itself runs as administrator.
-- **macOS:** allow AMP in **System Settings → Privacy & Security → Accessibility** for game keys. Re-check this after updating, since unsigned updates can lose the permission (see [First launch on macOS](#macos-first-launch)). Profiles that match a window title may also need Screen Recording permission to read it. Listen Mode and MIDI device discovery don't require game key output.
+- On **macOS**, choose **Open System Settings** when AMP asks for Accessibility access. Under **Privacy & Security → Accessibility**, enable **Auto MIDI Player**. Use **+** to add it if needed. Return to AMP and press **Play** again. See [First launch on macOS](#macos-first-launch) if access stops working after an update. You can also cancel and use Listen Mode. Profiles that check window titles may need Screen Recording access. If a key is unavailable, match the active macOS input source to the layout in AMP.
 - **Linux X11:** game keys need a working X11 input connection; native MIDI device discovery uses ALSA.
-- **Linux Wayland:** game keys need the XDG RemoteDesktop keyboard portal and an authorized MIDI input session opened by selecting a device on **Instrument**. The portal sends keys to whichever app has focus and cannot check that it's your game. Returning to AMP suspends output. Try X11 or Listen Mode if your desktop doesn't provide the portal.
+- On **Linux Wayland**, press **Play** with Listen Mode off and allow keyboard access through the desktop's **Remote Desktop** prompt. A physical MIDI device is optional. Switch to the game within **30 seconds**. Playback waits for AMP to lose focus. **Keys go to whichever app has focus.** AMP cannot identify the game on Wayland. Return to AMP to suspend game output.
+- Wayland **global hotkeys** use a separate **Global Shortcuts** prompt. Check **Settings → Hotkeys** for the bindings your desktop approved. If either portal is unavailable, AMP reports which feature it cannot use. You can still preview songs in Listen Mode.
 
 See [[MIDI Devices|How-to-Use#play-midi-input]] and [[SoundFonts and Live MIDI|How-it-Works#audio-and-live-midi]] for live MIDI input details and platform behavior. Automated builds and tests don't replace checking a real MIDI device or desktop session.
 
@@ -78,7 +108,7 @@ See [[MIDI Devices|How-to-Use#play-midi-input]] and [[SoundFonts and Live MIDI|H
 ### What you'll need
 
 - [Git](https://git-scm.com).
-- [Node.js](https://nodejs.org) 24 or later and [pnpm](https://pnpm.io). The project's pnpm version is recorded in `package.json`.
+- [Node.js](https://nodejs.org) 24, as used by the release workflow, and the [pnpm](https://pnpm.io) version recorded in `package.json`.
 - A stable [Rust](https://www.rust-lang.org/tools/install) toolchain. On Windows, use MSVC and the C++ build tools.
 - The [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS, including WebView2 on Windows or WebKitGTK on Linux. Linux also needs the ALSA, udev, X11, and keyboard development libraries listed in the repository's release workflow.
 
@@ -111,7 +141,7 @@ cargo test --workspace --lib --locked
 node --test tests/*.test.mjs
 ```
 
-Pick the checks relevant to your change. The [release workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/release.yml) and [native MIDI workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/native-midi.yml) show the platform build matrix.
+Pick the checks relevant to your change. On Windows, the desktop test executable inherits AMP's administrator manifest. If you see **OS error 740**, Windows stopped the executable before any desktop tests ran. You can run the core tests separately with `cargo test -p amp-core --tests --locked`. The [release workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/release.yml) and [native MIDI workflow](https://github.com/Jed556/AutoMidiPlayer/blob/main/.github/workflows/native-midi.yml) show the platform build matrix.
 
 <a name='addding'/>
 
@@ -285,11 +315,11 @@ Then pair it with a chord-pad layout in `KeyboardLayouts/` (`"keys": []` with `"
 ```
 
 - `pitchClasses` uses semitones relative to C (`0` = C, `1` = C#, ..., `11` = B).
-- See Genshin's bundled `Ukulele.json` / `Genshin_QWERTY_Chords.json` and Petit Planet's `Guitar.json` / `PetitPlanet_QWERTY_Chords.json`.
+- For examples, see Genshin's bundled `Ukulele.json` and `Genshin_QWERTY_Chords.json`. Petit Planet’s Melody Mini Guitar uses an empty `keyboardLayouts` array with `PetitPlanet_QWERTY_Chords` in `chordLayouts` for a chords-only instrument.
 
 ##### Guitar chord & fret wheels (`chordMode: "wheel"`, `layoutStyle: "guitar"`)
 
-Instrument JSON with `guitar` tuning, `chords` (including optional `bassPitchClass` for slash chords and `stringPitches` for individual string plucks), and wheel/fret layout references:
+Create `Games/My Game/Instruments/Strings/MyGuitar.json`. This example defines two chords to show how to set the bass of a slash chord and the pitch of each string. Add the rest of your game's chords in wheel order.
 
 ```json
 {
@@ -317,7 +347,21 @@ Instrument JSON with `guitar` tuning, `chords` (including optional `bassPitchCla
 }
 ```
 
-Chord-wheel layout (`KeyboardLayouts/MyGame_Chord_Wheel.json`) with mouse coordinates (`0`–`1000`, thousandths of the game client area) and delays (`1`–`1000` ms):
+For **Keyboard** mode, save the matching 36-key layout as `KeyboardLayouts/MyGame_QWERTY_Guitar.json`.
+
+```json
+{
+  "id": "MyGame_QWERTY_Guitar",
+  "name": "QWERTY",
+  "keys": [
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="],
+    ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]"],
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "Enter"]
+  ]
+}
+```
+
+For **Chords** mode, save `KeyboardLayouts/MyGame_Chord_Wheel.json`. Mouse coordinates run from `0` to `1000` in thousandths of the game client area. Adjust the positions to match your game's wheel and set the delays in milliseconds.
 
 ```json
 {
@@ -341,7 +385,7 @@ Chord-wheel layout (`KeyboardLayouts/MyGame_Chord_Wheel.json`) with mouse coordi
 }
 ```
 
-Fretboard layout (`KeyboardLayouts/MyGame_Fret_Wheel.json`) linking to the wheel and binding strings 1–6 (highest to lowest pitch, matching `guitar.tuning`):
+For **Frets** mode, save `KeyboardLayouts/MyGame_Fret_Wheel.json`. Link it to the wheel and bind strings 1–6 from highest to lowest pitch, matching `guitar.tuning`.
 
 ```json
 {

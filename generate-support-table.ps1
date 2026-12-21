@@ -39,9 +39,11 @@ $games = @(foreach ($folder in Get-ChildItem -LiteralPath $gamesRoot -Directory)
         $instruments = @(Get-ChildItem -LiteralPath (Join-Path $folder.FullName 'Instruments') -File -Recurse -Filter '*.json' |
             ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable } |
             Sort-Object { $_.name })
-        [pscustomobject]@{ Name = $game.displayName; Instruments = $instruments }
+        $anchor = 'game-' + ($game.id.ToLowerInvariant() -replace '[^\p{L}\p{N}]+', '-').Trim('-')
+        [pscustomobject]@{ Name = $game.displayName; Anchor = $anchor; Instruments = $instruments }
     }) | Sort-Object Name
 
+$gameLinks = foreach ($game in $games) { "[$($game.Name)](#$($game.Anchor))" }
 $usedLayouts = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $chordPadRows = [System.Collections.Generic.List[string]]::new()
 $wheelSections = [System.Collections.Generic.List[string]]::new()
@@ -51,20 +53,23 @@ $lines.AddRange([string[]]@(
         '',
         'Looking for the right instrument or bindings? These tables come from AMP''s bundled JSON files under `src-tauri/resources/defaults/`. Your own edited configurations can differ.',
         '',
-        'The list describes bundled mappings, not a promise that every game or MIDI device has been tested on every operating system. See [[Getting Started|Getting-Started]] for platform requirements.',
+        'See [[Getting Started|Getting-Started#platforms]] for platform requirements. Testing varies by game, operating system, and MIDI device.',
+        '',
+        ($gameLinks -join ' · '),
         '',
         '## Reading the Key Maps',
         '',
         '- Each key pairs with the note in the same position. Notes follow the configuration''s row order, which may run from high octaves to low ones.',
         '- Uppercase letters and shifted symbols use **Shift**. For example, `Q` means Shift+Q and `!` means Shift+1.',
         '- A prefix such as `^a` means **Ctrl+A**. A lone `^` is the caret key, **Shift+6**.',
-        '- Chord pads, chord/fret wheels, and pedal bindings are listed separately below; they do not add individual melody-keyboard pitches.',
+        '- For a paged instrument, read the row for the active page. The playable key count covers all pages. A blank slot on the instrument has no key in the table.',
+        '- See [[Instrument setup|How-to-Use#play-instrument]] for page switching. [Chord pads](#chord-pads), [guitar wheels](#guitar-wheels), and [pedal bindings](#pedal-bindings) have separate tables below.',
         '- Some Sky instrument names include **𝄐** (Fermata) to indicate extended hold-note support.',
         '',
         '## Bundled Instruments',
         '',
         '<table>',
-        '<thead><tr><th>Game</th><th>Instrument</th><th>Playable Keys</th><th>Keyboard Layout</th><th>Key Map</th><th>Notes</th></tr></thead>',
+        '<thead><tr><th>Game</th><th>Instrument</th><th>Playable Keys</th><th>Layout / Page</th><th>Key Map</th><th>Notes</th></tr></thead>',
         '<tbody>'
     ))
 
@@ -80,41 +85,80 @@ function Get-InstrumentChords([hashtable]$Instrument) {
     return @()
 }
 
+function Get-InstrumentRowCount([hashtable]$Instrument) {
+    $count = @(Get-InstrumentKeyboardLayouts $Instrument).Count
+    return [math]::Max(1, $count) * [math]::Max(1, $Instrument.pages.Count)
+}
+
+function Get-PageBindings([object[]]$Rows, [hashtable]$Layout) {
+    # Matrix layouts pair cells by coordinates. Flat layouts advance only on a note.
+    if ($Layout.keys[0] -isnot [array] -or $Rows[0] -isnot [array]) {
+        return Get-Cells $Layout.keys
+    }
+    for ($row = 0; $row -lt $Rows.Count; $row++) {
+        for ($column = 0; $column -lt $Rows[$row].Count; $column++) {
+            if ($null -eq $Rows[$row][$column]) { continue }
+            $key = $Layout.keys[$row][$column]
+            if ([string]::IsNullOrWhiteSpace($key)) {
+                throw "Missing key at row $row, column $column in $($Layout.id)"
+            }
+            $key
+        }
+    }
+}
+
 foreach ($game in $games) {
     $gameRowCount = 0
-    foreach ($instrument in $game.Instruments) { $gameRowCount += (Get-InstrumentKeyboardLayouts $instrument).Count }
+    foreach ($instrument in $game.Instruments) { $gameRowCount += Get-InstrumentRowCount $instrument }
     $firstGameRow = $true
     foreach ($instrument in $game.Instruments) {
-        $pitches = if ($instrument.ContainsKey('keys')) { @(Get-Cells -Values $instrument.keys) } else { @($instrument.notes) }
-        if (!$pitches.Count) { throw "No pitches for $($game.Name) / $($instrument.name)" }
         $supported = @(Get-InstrumentKeyboardLayouts $instrument)
-        if (!$supported.Count) { throw "No explicit keyboard layouts for $($game.Name) / $($instrument.name)" }
+        $pages = @($instrument.pages)
+        if (!$instrument.pages.Count) {
+            $pages = @(@{ keys = $instrument['keys'] ?? $instrument.notes })
+        }
+        $rowCount = Get-InstrumentRowCount $instrument
+        $pitchCount = @($pages | ForEach-Object { Get-Cells $_.keys }).Count
+        if (!$pitchCount) { throw "No pitches for $($game.Name) / $($instrument.name)" }
+        if (!$supported.Count -and !$instrument.chordLayouts.Count) { throw "No layouts for $($game.Name) / $($instrument.name)" }
         $firstInstrumentRow = $true
-        foreach ($layoutId in $supported) {
-            if (!$layouts.ContainsKey($layoutId)) { throw "Missing layout '$layoutId' for $($instrument.name)" }
-            $layout = $layouts[$layoutId]
-            $bindings = @(Get-Cells -Values $layout.keys)
-            if ($bindings.Count -ne $pitches.Count) {
-                throw "Key/pitch count mismatch for $($instrument.name) / ${layoutId}: $($bindings.Count) keys, $($pitches.Count) notes"
+        foreach ($page in $pages) {
+            $pitches = @(Get-Cells $page.keys)
+            $firstPageRow = $true
+            foreach ($layoutId in ($supported.Count ? $supported : @(''))) {
+                $lines.Add('<tr>')
+                if ($firstGameRow) {
+                    $lines.Add("<td rowspan=`"$gameRowCount`" valign=`"top`"><a name=`"$($game.Anchor)`"></a><strong>$(ConvertTo-Html $game.Name)</strong></td>")
+                    $firstGameRow = $false
+                }
+                if ($firstInstrumentRow) {
+                    $lines.Add("<td rowspan=`"$rowCount`">$(ConvertTo-Html $instrument.name)</td>")
+                    $count = $supported.Count ? $pitchCount : 'Chords only'
+                    $lines.Add("<td rowspan=`"$rowCount`">$count</td>")
+                    $firstInstrumentRow = $false
+                }
+                if (!$supported.Count) {
+                    $lines.Add('<td colspan="3">See <a href="#chord-pads">Chord Pads</a> below.</td>')
+                    $lines.Add('</tr>')
+                    continue
+                }
+                if (!$layouts.ContainsKey($layoutId)) { throw "Missing layout '$layoutId' for $($instrument.name)" }
+                $layout = $layouts[$layoutId]
+                $bindings = @(Get-PageBindings $page.keys $layout)
+                if ($bindings.Count -ne $pitches.Count) {
+                    throw "Key/pitch count mismatch for $($instrument.name) / ${layoutId}: $($bindings.Count) keys, $($pitches.Count) notes"
+                }
+                [void]$usedLayouts.Add($layoutId)
+                $name = $page.name ? "$($layout.name) · $($page.name)" : $layout.name
+                $lines.Add("<td>$(ConvertTo-Html $name)</td>")
+                $lines.Add("<td>$(ConvertTo-Html ($bindings -join ' '))</td>")
+                if ($firstPageRow) {
+                    $noteNames = @($pitches | ForEach-Object { Convert-MidiToName $_ })
+                    $lines.Add("<td rowspan=`"$($supported.Count)`">$(ConvertTo-Html ($noteNames -join ' '))</td>")
+                    $firstPageRow = $false
+                }
+                $lines.Add('</tr>')
             }
-            [void]$usedLayouts.Add($layoutId)
-            $lines.Add('<tr>')
-            if ($firstGameRow) {
-                $lines.Add("<td rowspan=`"$gameRowCount`"><strong>$(ConvertTo-Html $game.Name)</strong></td>")
-                $firstGameRow = $false
-            }
-            if ($firstInstrumentRow) {
-                $lines.Add("<td rowspan=`"$($supported.Count)`">$(ConvertTo-Html $instrument.name)</td>")
-                $lines.Add("<td rowspan=`"$($supported.Count)`">$($pitches.Count)</td>")
-            }
-            $lines.Add("<td>$(ConvertTo-Html $layout.name)</td>")
-            $lines.Add("<td>$(ConvertTo-Html ($bindings -join ' '))</td>")
-            if ($firstInstrumentRow) {
-                $noteNames = @($pitches | ForEach-Object { Convert-MidiToName $_ })
-                $lines.Add("<td rowspan=`"$($supported.Count)`">$(ConvertTo-Html ($noteNames -join ' '))</td>")
-                $firstInstrumentRow = $false
-            }
-            $lines.Add('</tr>')
         }
 
         $chords = @(Get-InstrumentChords $instrument)
@@ -162,6 +206,7 @@ foreach ($game in $games) {
                 $wheelSections.Add('|---|---|')
                 for ($p = 0; $p -lt $wheel.pageCount; $p++) {
                     $start = $p * $slotsPerPage
+                    if ($start -ge $chords.Count) { break }
                     $slice = @($chords[$start..([math]::Min($chords.Count - 1, $start + $slotsPerPage - 1))] | ForEach-Object { $_.name })
                     $wheelSections.Add("| $($p + 1) | $($slice -join ', ') |")
                 }
@@ -170,17 +215,17 @@ foreach ($game in $games) {
         }
     }
 }
-$lines.AddRange([string[]]@('</tbody>', '</table>', '', '## Chord Pads (Pad-Only Chords Mode)', '',
-        'These instruments have a dedicated **Chords** mode that uses chord pads instead of melody keys. Switch to **Chords** in the Instrument view to use these bindings.', '',
+$lines.AddRange([string[]]@('</tbody>', '</table>', '', '<a name="chord-pads"></a>', '', '## Chord Pads (Pad-Only Chords Mode)', '',
+        'In **Instrument**, choose **Chords** when a mode selector is available. The Melody Mini Guitar uses these pads automatically. See [[Chord pad setup|How-to-Use#play-chords]].', '',
         '| Game | Instrument | Layout | Chord = key |', '|---|---|---|---|'))
 $lines.AddRange($chordPadRows)
 if ($wheelSections.Count) {
-    $lines.AddRange([string[]]@('', '## Chord & Fret Wheels', '',
+    $lines.AddRange([string[]]@('', '<a name="guitar-wheels"></a>', '', '## Chord & Fret Wheels', '',
             'These instruments support radial chord and fret wheels (with **Keyboard**, **Chords**, **Frets**, and **Mixed** modes). See [[Guitar Modes|How-to-Use#play-guitar]] for setup, synchronization, and limitations.', ''))
     $lines.AddRange($wheelSections)
 }
 $lines.AddRange([string[]]@('## Pedal Bindings', '',
-        'These are the bundled defaults. You can edit pedals in AMP; changes are shared by instruments using the same layout. A binding still needs support from the game instrument.', '',
+        'These are the bundled defaults. Pedal edits in AMP apply to every instrument using the same layout. A binding still needs support from the game instrument.', '',
         '| Layout ID | Layout | Sustain | Sostenuto | Soft / una corda |', '|---|---|---|---|---|'))
 foreach ($layout in @($layouts.Values | Sort-Object { $_.id })) {
     if (!$layout.sustainKey -and !$layout.sostenutoKey -and !$layout.unaCordaKey) { continue }

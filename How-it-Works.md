@@ -66,7 +66,7 @@ An enabled key marker supplies its own offset for that segment instead. It can a
 
 With **Auto Detect Base Key** enabled, new imports first use a MIDI key signature when available. Otherwise AMP estimates the tonic using pitch-class profiles. A successful detection sets the base correction and starts the extra Key Offset at zero.
 
-Studio's **Detect Key Changes** is a separate action. It reads key-signature changes or analyzes time windows to create timeline markers. Adding a song doesn't automatically fill its timeline with markers.
+Studio's **Scan Keys** is a separate action. It reads key-signature changes or analyzes time windows to create timeline markers. Adding a song doesn't automatically fill its timeline with markers.
 
 <a name='auto-correct'/>
 
@@ -94,7 +94,7 @@ AMP uses the pitches defined by the selected instrument:
 
 Smart checks seven musical modes internally: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, and Locrian. It builds candidates from the instrument's playable pitches around the target note, then favors nearby pitches with a small octave penalty. You don't have to choose these modes yourself.
 
-**Raw** Listen Mode keeps the original pitches. **Adapted** follows the instrument mapping, so notes can change or disappear where the game can't play them.
+**Full Chromatic (Raw)** keeps the original pitches in Listen Mode. **Game Preview (Adapted)** follows the instrument mapping, so notes can change or disappear where the game can't play them.
 
 <a name='note-timing'/>
 
@@ -116,7 +116,7 @@ AMP uses one shared native keyboard-output service. Windows, macOS, and X11 use 
 
 On Windows, macOS, and X11, AMP checks the selected game's process/window profile and foreground focus. It tries to activate the game before playing. Switching away pauses playback and releases its keys. An administrator-level Windows game may need AMP running at the same level. macOS needs Accessibility permission, and profiles that filter by window title may also need Screen Recording permission to read it.
 
-Wayland works differently: the RemoteDesktop portal can't identify or activate your game. Game keys need the authorized session opened by selecting a MIDI device on **Instrument**. They go to whichever application has focus. Returning to AMP suspends output and pauses backing game playback; ending or revoking the session stops authorization. AMP doesn't treat XWayland's active-window state as reliable Wayland focus information.
+On Wayland, song playback can request keyboard access through the Remote Desktop portal independently of live MIDI input. After authorization, AMP waits up to **30 seconds** for its window to lose focus. The portal cannot identify or activate the game, so **keys go to whichever application has focus**. Returning to AMP suspends game output. Global hotkeys use a separate Global Shortcuts portal. See [[Platform requirements|Getting-Started#platforms]].
 
 <a name='safety'/>
 
@@ -141,6 +141,12 @@ Your library references MIDI and Guitar Pro files at their original paths. Folde
 
 Manual scans and File Issues help you recover if automatic watching isn't available. A permission or traversal error is reported rather than treated as an empty folder. Changing a file's contents can prevent restoration by its old hash.
 
+### Song details and playback settings
+
+AMP keeps title, artist, album, and cover art with the library entry. You can save playback settings for an instrument, a whole game, or every game. A change to playback settings leaves **Last edited by** unchanged. **File source** records the add-on used for a download. Matching an existing local file to catalog metadata does not change its origin.
+
+The database stores songs, their custom order, playlists, and normal and shuffled queue positions. AMP keeps preferences and the current session in separate files. See [[Storage|How-to-Use#settings-folder-data]] for the file list and reset options.
+
 <a name='audio-and-live-midi'/>
 
 ## SoundFonts and Live MIDI
@@ -157,11 +163,14 @@ See [[MIDI Devices|How-to-Use#play-midi-input]] and [[Platform requirements|Gett
 
 ## Discovery Architecture
 
-**Discover** connects AMP's Rust backend and Svelte UI to external MIDI catalogs through a read-only version 1 JSON HTTP manifest contract shared by official directory presets and user-installed custom add-ons (`Settings → MIDI Sources`):
+**Discover** uses a version 1 JSON manifest to find each catalog’s supported operations. Official presets and custom add-ons share the same interface. AMP starts with nanoMIDI and BitMidi enabled.
 
 - **Manifest & origin enforcement:** Custom sources require a public HTTPS URL (`manifest.json`), disallow embedded credentials, URL fragments, redirects, and private/loopback DNS targets, and restrict all catalog, preview, and download endpoints to the manifest origin. Official presets may declare reviewed media CDN origins.
 - **Byte & media validation:** Downloaded MIDI payloads are checked for valid headers (`MThd`) and image assets for supported formats before playback, display, or library import.
-- **Streaming preview & Recents cache:** Previews stream synthesized PCM chunks from Rust (`MidiPreview`) through a WebAudio lookahead queue with seeking support without replacing the main library track, and recent previews cache locally for offline replay under **Recents**.
-- **Persistent downloads & Album Art:** Downloaded songs write directly to the configured MIDI library folder (or app-data `MIDIs` when unset/disabled), store cover artwork under an `Album Art` subfolder, and populate title/artist metadata automatically in `AutoMidiPlayer.db`.
+- AMP groups matching files on one card when it can confirm the same SHA-256 from a published hash, cached MIDI, or download. The highest-ranked enabled source appears first. Equal song titles alone do not establish a match.
+- With automatic song details enabled, AMP checks enabled catalogs in order for **each field**. It can use a title from one source and a cover from another. Matching uses public cached entries and published hashes without downloading extra previews. Manual edits and deliberately cleared covers take priority.
+- The Rust synthesizer streams preview audio to a separate Web Audio queue. Seeking in a preview leaves the library queue intact. AMP caches public previews locally for **Recents**. Previews from sources that use accounts stay in memory.
+- **Health** reports the add-on’s response and, when supplied, the upstream catalog’s status. A supported source may request an interactive verification window. Sign-in is a separate feature offered by some sources. See [[MIDI Sources|How-to-Use#settings-midi-sources]].
+- Downloads use the configured library folder when enabled, or `MIDIs` under app data. AMP saves artwork in `Album Art`. Downloaded MIDI files survive cache cleanup and **Clear Data**.
 
 For the exact HTTP endpoint contract and add-on builder guide, see the [AMP Discovery Source Template](https://github.com/Jed556/amp-source-template). For everyday controls, see [[Discover Songs|How-to-Use#discover]].

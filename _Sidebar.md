@@ -22,6 +22,7 @@
   <summary><h2>[[Getting Started|Getting-Started]]</h2></summary>
 
 - [[Download|Getting-Started#download]]
+- [[First-run setup|Getting-Started#first-run]]
 - [[Build from source|Getting-Started#build]]
 - [[Add notes/keyboard mappings|Getting-Started#addding]]
 - [[Play your first song|Getting-Started#first-song]]
@@ -38,7 +39,13 @@
 
 <b>[[Discover Songs|How-to-Use#discover]]</b>
 
-<b>[[Song List & Edit|How-to-Use#song-list]]</b>
+- [[Search and sort|How-to-Use#discover-search]]
+- [[Details and creators|How-to-Use#discover-details]]
+- [[Preview and download|How-to-Use#discover-preview]]
+
+<b>[[Song List and Playlists|How-to-Use#song-list]]</b>
+
+- [[Edit song details and cover|How-to-Use#song-details]]
 
 <details>
   <summary><b>[[Tuning|How-to-Use#tuning]]</b></summary>
@@ -56,7 +63,9 @@
 
 <b>[[Managing Tracks|How-to-Use#tracks]]</b>
 
-<b>[[Studio and Key Changes|How-to-Use#studio]]</b>
+<b>[[Studio|How-to-Use#studio]]</b>
+
+- [[Key changes and markers|How-to-Use#studio-markers]]
 
 <b>[[Piano Sheet|How-to-Use#sheet]]</b>
 
@@ -64,7 +73,17 @@
 
 <b>[[The Queue|How-to-Use#queue]]</b>
 
-<b>[[Control Panel|How-to-Use#controls]]</b>
+<details>
+  <summary><b>[[Bottom Control Panel|How-to-Use#controls]]</b></summary>
+
+- [[Play, seek and skip|How-to-Use#controls-transport]]
+- [[Autoplay, Shuffle and Loop|How-to-Use#controls-order]]
+- [[Pedal output|How-to-Use#controls-pedals]]
+- [[Pitch and transpose|How-to-Use#controls-key]]
+- [[Speed|How-to-Use#controls-speed]]
+- [[Volume|How-to-Use#controls-volume]]
+
+</details>
 
 <details>
     <summary><b>[[Playing a Song|How-to-Use#play]]</b></summary>
@@ -75,6 +94,7 @@
 - [[Pedal Bindings|How-to-Use#play-pedal-bindings]]
 - [[Chord Pads Mode|How-to-Use#play-chords]]
 - [[Guitar Modes (Chord/Fret/Mixed)|How-to-Use#play-guitar]]
+- [[Guitar fretboard|How-to-Use#play-guitar-board]]
 - [[Listening|How-to-Use#play-listening]]
 - [[Note Settings|How-to-Use#play-notes]]
 - [[Schedule a Playback|How-to-Use#play-schedule]]
@@ -90,43 +110,58 @@
     <summary><b>[[Player|How-to-Use#settings-player]]</b></summary>
 
   - [[Auto Listen Mode|How-to-Use#settings-auto-listen]]
-  - [[Auto Detect Base Key|How-to-Use#settings-auto-detect-base-key]]
   - [[Auto Correct Threshold|How-to-Use#settings-auto-correct-threshold]]
   - [[Keypress Method|How-to-Use#settings-keypress-method]]
-  - [[Key-up Events|How-to-Use#settings-keyup]]
+  - [[Key-up Events and Overlaps|How-to-Use#settings-keyup]]
 
   </details>
 
-  [[Song Defaults|How-to-Use#settings-defaults]]
-
-  [[MIDI Sources|How-to-Use#settings-midi-sources]]
-
-  [[Audio and SoundFonts|How-to-Use#settings-audio]]
+  [[Audio Synthesizer|How-to-Use#settings-audio]]
 
   [[Hotkeys|How-to-Use#settings-hotkeys]]
 
-  <br/>
+  [[New Song Defaults|How-to-Use#settings-defaults]]
+
+  - [[Auto Detect Base Key|How-to-Use#settings-auto-detect-base-key]]
+  - [[Automatic song details|How-to-Use#settings-song-details]]
 
   <details>
-    <summary><b>[[Locations|How-to-Use#settings-locations]]</b></summary>
+    <summary><b>[[MIDI Sources|How-to-Use#settings-midi-sources]]</b></summary>
 
-  - [[Game Executables|How-to-Use#settings-locations-game]]
-  - [[MIDI Folder|How-to-Use#settings-locations-midi]]
-  - [[App Data & Storage|How-to-Use#settings-folder-data]]
+  - [[Change source priority|How-to-Use#source-priority]]
+  - [[Health and verification|How-to-Use#source-health]]
+  - [[Manage a source account|How-to-Use#source-account]]
 
   </details>
 
-  [[Updates|How-to-Use#settings-updates]]
+  <details>
+    <summary><b>[[Style & Appearance|How-to-Use#settings-customization]]</b></summary>
 
-  [[Customization|How-to-Use#settings-customization]]
+  - [[Theme|How-to-Use#settings-theme]]
+  - [[Language|How-to-Use#settings-language]]
+  - [[Accent color|How-to-Use#settings-accent]]
+  - [[HEX, RGB and HSL|How-to-Use#settings-color-values]]
+  - [[Eyedropper|How-to-Use#settings-eyedropper]]
+  - [[Animation and scrolling|How-to-Use#settings-motion]]
+
+  </details>
 
   [[System and Tray|How-to-Use#settings-system]]
 
-  [[Diagnostics & Debug|How-to-Use#settings-diagnostics]]
+  [[Updates|How-to-Use#settings-updates]]
 
-  [[About Page|How-to-Use#about]]
+  [[Locations|How-to-Use#settings-locations]]
 
-  </details>
+  - [[Game Executables|How-to-Use#settings-locations-game]]
+  - [[MIDI Folder|How-to-Use#settings-locations-midi]]
+
+  [[Storage|How-to-Use#settings-folder-data]]
+
+  [[Crash Reporting & Analytics|How-to-Use#settings-reporting]]
+
+</details>
+
+<b>[[About Page|How-to-Use#about]]</b>
 
 </details>
 
@@ -175,9 +210,18 @@
 - [[Where does this project come from?|FAQ-General#history]]
 - [[Cool name? Where did it come from?|FAQ-General#cool-name]]
 - [[Which games/instruments are supported?|FAQ-General#supported]]
+- [[Why does my app look different?|FAQ-General#versions]]
 - [[How do I download songs in-app?|FAQ-General#discover]]
-- [[Can this get me banned?|FAQ-General#ban-risk]]
+- [[Why does a source need attention?|FAQ-General#source-issues]]
+- [[Why did a song get a new title or cover?|FAQ-General#song-details]]
 - [[What kinds of song files work best?|FAQ-General#midi]]
+- [[Why are game keys missing?|FAQ-General#no-keys]]
+- [[Can I use my own SoundFonts?|FAQ-General#soundfonts]]
+- [[Can I play with a MIDI keyboard?|FAQ-General#midi-input]]
+- [[Is AMP still in the tray?|FAQ-General#tray]]
+- [[Will clearing data delete downloads?|FAQ-General#reset]]
+- [[Can this get me banned?|FAQ-General#ban-risk]]
 - [[Where should I ask for help?|FAQ-General#help]]
+- [[Why does the interface glow on HDR?|FAQ-General#hdr-glow]]
 
 </details>

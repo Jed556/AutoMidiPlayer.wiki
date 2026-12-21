@@ -97,18 +97,18 @@ const examples = [
     name: 'discover', title: 'Discover - browse, preview, and add online MIDIs', width: 1440, height: 900,
     notes: [
       { point: [540, 134], box: [106, 182, 1028, 46], title: 'Browse all enabled catalogs', text: 'Search across sources, sort the results, or revisit previews in Recents.' },
-      { point: [393, 263], box: [354, 300, 78, 43], title: 'Preview or add a song', text: 'Use Play for a preview or the download arrow to add the song to your library.' },
+      { point: [374, 263], box: [321, 300, 110, 43], title: 'Switch, download, or preview', text: 'Compare matching catalogs with the two arrows, save the file, or play a preview.' },
       { point: [1300, 506], box: [1169, 51, 262, 407], title: 'Inspect details and filter creators', text: 'Select a card to open Details. Choose a creator to see more of their songs.' },
       { point: [115, 767], box: [22, 742, 52, 50], title: 'Manage catalogs in Settings', text: 'Add official or custom HTTPS sources under Settings → MIDI Sources.' },
     ],
   },
   {
-    name: 'midi-sources', title: 'MIDI Sources - add and manage Discovery catalogs', width: 1024, height: 292,
+    name: 'midi-sources', title: 'MIDI Sources - choose and prioritize catalogs', width: 1032, height: 311,
     notes: [
-      { point: [490, 50], box: [20, 77, 944, 39], title: 'Paste a manifest URL', text: 'Enter an HTTPS URL or pick an Official preset.' },
-      { point: [986, 50], box: [968, 78, 36, 36], title: 'Add the source', text: 'Click + to validate and install the source.' },
-      { point: [275, 266], box: [56, 256, 156, 21], title: 'Check trust and connection', text: 'See Official vs Custom trust and live status.' },
-      { point: [865, 171], box: [918, 151, 88, 40], title: 'Enable or remove anytime', text: 'Toggle a catalog on/off or remove it anytime.' },
+      { point: [445, 160], box: [19, 76, 819, 42], title: 'Add a custom catalog', text: 'Paste a public HTTPS manifest URL and click +.' },
+      { point: [907, 39], box: [842, 76, 130, 42], title: 'Restore a preset', text: 'Choose a missing catalog under Default sources.' },
+      { point: [45, 292], box: [15, 151, 61, 121], title: 'Change priority', text: 'Drag a handle or focus it and press the up or down arrow.' },
+      { point: [826, 177], box: [891, 150, 121, 48], title: 'Manage a source', text: 'Check health, connect or disconnect, or remove the entry.' },
     ],
   },
 ];
